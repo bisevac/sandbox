@@ -1,18 +1,20 @@
 # Sandbox
 
-Üç tek sayfalık uygulama. Hiçbirinde build adımı, sunucu, npm ya da API anahtarı yok.
+Three single-page apps. None of them has a build step, a server, npm or an API key.
 
-Yayında: <https://bisevac.github.io/sandbox/>
+Live at <https://bisevac.github.io/sandbox/>
 
-| Klasör | Proje | Kim |
-|---|---|---|
-| [`bis/`](bis/) | [Türkiye Hava Durumu Haritası](https://bisevac.github.io/sandbox/bis/) — 81 ilin güncel havası, SVG harita üzerinde | Murat |
-| [`bad/`](bad/) | [Dünya Okyanusları](https://bisevac.github.io/sandbox/bad/) — döndürülebilir küre, 5 okyanus, 40 tür | Bade |
-| [`den/`](den/) | [Ev Künyesi](https://bisevac.github.io/sandbox/den/) — ölçekli ev çizimi, 11 parçanın künyesi | Deniz |
+| Folder | Project |
+|---|---|
+| [`bis/`](bis/) | [Türkiye Weather Map](https://bisevac.github.io/sandbox/bis/) — current weather for all 81 provinces on an SVG map |
+| [`bad/`](bad/) | [Oceans of the World](https://bisevac.github.io/sandbox/bad/) — rotatable globe, 5 oceans, 40 species |
+| [`den/`](den/) | [Anatomy of a House](https://bisevac.github.io/sandbox/den/) — scale drawing of a house, 11 annotated parts |
 
-Her klasörün kendi README'si var; detaylar orada.
+Each folder has its own README with the details. The apps themselves have Turkish
+interfaces.
 
-## Çalıştırma
+## Running them
 
-İlgili klasördeki `index.html`'e çift tıkla. Hepsi `file://` üzerinden de açılır —
-tek istisna hava durumu haritası, o Open-Meteo API'sine istek attığı için internet ister.
+Double-click `index.html` in the folder you want. All three also work over
+`file://` — the one exception is the weather map, which needs a connection because
+it calls the Open-Meteo API.

@@ -1,31 +1,32 @@
-# Ev Künyesi
+# Anatomy of a House
 
-Ölçekli bir ev çizimi. Çizimdeki her parçanın üzerine gelince adı, ne işe yaradığı,
-hangi malzemelerden yapıldığı ve nasıl üretildiği sağdaki künye panelinde açılır.
+A scale drawing of a house. Hover any part of the drawing and its name, what it
+does, what it is made of and how it is built open in the spec panel on the right.
 
-## Çalıştırma
+The interface itself is in Turkish.
 
-`index.html`'e çift tıkla. Build adımı, sunucu, npm, API anahtarı yok — tek dosya.
+## Running it
 
-## Neler var
+Double-click `index.html`. No build step, no server, no npm, no API key — one file.
 
-- **İki görünüm** — sekmelerle geçiş: *Dış görünüm* (cephe, 6 parça) ve
-  *İç mekân* (oturma odası, 7 parça).
-- **11 künye kaydı** — çatı, baca, kapı, pencere, tuğla duvar, televizyon, koltuk,
-  masa, sandalye, zemin, iç duvar. Her biri için işlev, malzeme listesi ve
-  numaralı üretim adımları.
-- **Hover / tıkla-sabitle** — imleç bir parçanın üzerindeyken künye takip eder;
-  tıklayınca sabitlenir, `Esc` ile bırakılır.
-- **Klavye erişimi** — `Tab` ile parçalar arasında gezinme, `Enter`/`Space` ile
-  sabitleme.
-- **Açık/koyu tema** — sistem temasını izler, `data-theme` ile de zorlanabilir.
+## Features
 
-## Kaynak
+- **Two views**, switched by tabs: *exterior* (facade, 6 parts) and *interior*
+  (living room, 7 parts).
+- **11 entries** — roof, chimney, door, window, brick wall, television, armchair,
+  table, chair, floor, interior wall. Each with its function, a materials list and
+  numbered construction steps.
+- **Hover / click-to-pin** — the panel follows the cursor while it is over a part;
+  clicking pins it, `Esc` releases it.
+- **Keyboard access** — `Tab` moves between parts, `Enter`/`Space` pins.
+- **Light/dark theme** — follows the system theme, and can be forced via `data-theme`.
 
-Bu sayfa önce bir Claude artifact'ı olarak yayınlandı:
+## Origin
+
+This page was first published as a Claude artifact:
 <https://claude.ai/code/artifact/f5035740-5af8-4802-908e-9d75a575db38>
 
-Buradaki `index.html`, o artifact'ın standalone hâli — artifact'ın iframe runtime
-sarmalayıcısı çıkarıldı, düzgün bir `<head>` eklendi. İçerik (stil, SVG çizimler,
-künye veritabanı, etkileşim) birebir aynı. Artifact'ta değişiklik yaparsan bu
-dosya otomatik güncellenmez, ikisini elle senkron tutman gerekir.
+The `index.html` here is a standalone version of that artifact — the artifact's
+iframe runtime wrapper was stripped and a proper `<head>` added. The content
+(styles, SVG drawings, spec database, interactions) is identical. Edits made to
+the artifact do not propagate to this file; the two have to be kept in sync by hand.

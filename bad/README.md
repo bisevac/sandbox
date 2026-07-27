@@ -1,38 +1,41 @@
-# Dünya Okyanusları
+# Oceans of the World
 
-Döndürülebilir bir dünya küresi. Bir okyanusun üzerine gelince adı ve künyesi yazar,
-o okyanusta yaşayan canlılar kürede işaretlenir ve sağ panelde listelenir.
+A rotatable globe. Hover an ocean to see its name and stats; the species living in
+it are marked on the globe and listed in the side panel.
 
-## Çalıştırma
+The interface itself is in Turkish.
 
-`index.html`'e çift tıkla. Build adımı, sunucu, npm, API anahtarı yok.
+## Running it
 
-## Neler var
+Double-click `index.html`. No build step, no server, no npm, no API key.
 
-- **Beş okyanus** — Pasifik, Atlas, Hint, Güney, Arktik. Alan, en derin nokta,
-  ortalama derinlik ve kısa tanıtım metni.
-- **40 tür** — her biri emoji, Türkçe ad, latince ad, boy, yaşadığı derinlik ve
-  küre üzerinde konumuyla.
-- **Kıyı çizgisi** — Natural Earth 110m kara verisinden üretilmiş, harici harita
-  servisine bağımlılık yok.
+## Features
 
-## Dosyalar
+- **Five oceans** — Pacific, Atlantic, Indian, Southern, Arctic. Area, deepest
+  point, average depth and a short introduction for each.
+- **40 species** — each with an emoji, common name, Latin name, length, the depth
+  range it lives at, and a position on the globe.
+- **Coastlines** generated from Natural Earth 110m land data, so there is no
+  dependency on an external map service.
 
-| Dosya | Ne işe yarar |
+## Files
+
+| File | Purpose |
 |---|---|
-| `index.html` | Uygulamanın tamamı: okyanus + tür verisi, küre çizimi, panel |
-| `ocean-map-data.js` | **Üretilmiş dosya.** Kıyı çizgisi halkaları. Elle düzenlemeyin. |
-| `data/land-110m.json` | Kaynak TopoJSON (Natural Earth 110m kara) |
-| `tools/build_ocean_data.py` | `data/land-110m.json` → `ocean-map-data.js` dönüştürücüsü |
+| `index.html` | The whole app: ocean and species data, globe rendering, side panel |
+| `ocean-map-data.js` | **Generated file.** Coastline rings. Do not edit by hand. |
+| `data/land-110m.json` | Source TopoJSON (Natural Earth 110m land) |
+| `tools/build_ocean_data.py` | Converts `data/land-110m.json` → `ocean-map-data.js` |
 
-Kıyı çizgisini yeniden üretmek için — **proje kökünden** çalıştırın, script yolları
-çalışma dizinine göre çözer:
+To regenerate the coastlines, run this **from the project root** — the script
+resolves its paths relative to the working directory:
 
 ```bash
 python3 tools/build_ocean_data.py
 ```
 
-## Not
+## Note
 
-Bu proje eskiden `mrt-bis/okyanuslar.html` idi; kendi klasörüne ayrıldığında
-`index.html` olarak yeniden adlandırıldı ki yayınlandığında kök adreste açılsın.
+This project used to live as `okyanuslar.html` alongside the weather map. When it
+was split into its own folder it was renamed to `index.html` so that it resolves
+at the root of its published URL.

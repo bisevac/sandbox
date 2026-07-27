@@ -1,64 +1,69 @@
-# Türkiye Hava Durumu Haritası
+# Türkiye Weather Map
 
-81 ilin güncel hava durumunu Türkiye haritası üzerinde gösteren tek sayfalık uygulama.
-İl üzerine gelince özet, tıklayınca 7 günlük tahmin.
+A single-page app showing current weather for all 81 Turkish provinces on a map of
+Türkiye. Hover a province for a summary, click it for a 7-day forecast.
 
-## Çalıştırma
+The interface itself is in Turkish.
 
-`index.html`'e çift tıkla. Build adımı, sunucu, npm, API anahtarı yok.
+## Running it
 
-## Neler var
+Double-click `index.html`. No build step, no server, no npm, no API key.
 
-- **81 il** kendi çizdiğimiz SVG harita üzerinde (harici harita servisine bağımlılık yok)
-- **Hover** → sıcaklık, nem, yağış, rüzgar
-- **Tıklama** → 7 günlük tahmin (max/min, yağış olasılığı, rüzgar, hava ikonu)
-- **Üç mod** → Sıcaklık / Yağış / Rüzgar; harita renklendirmesi ve lejant değişir
-- **İl arama** → Türkçe karakterden bağımsız (`istanbul` → İstanbul, `sanli` → Şanlıurfa)
-- **Sıralama** → aktif moda göre ilk 5 / son 5 il, tıklanabilir
-- **Çevrimdışı davranışı** → harita gri çizilir, hata şeridi + "Tekrar dene" çıkar
+## Features
 
-## Dosyalar
+- **81 provinces** on a hand-built SVG map (no dependency on an external map service)
+- **Hover** → temperature, humidity, precipitation, wind
+- **Click** → 7-day forecast (max/min, chance of rain, wind, weather icon)
+- **Three modes** → temperature / precipitation / wind; map colouring and legend change with the mode
+- **Province search** → insensitive to Turkish diacritics (`istanbul` → İstanbul, `sanli` → Şanlıurfa)
+- **Ranking** → top 5 / bottom 5 provinces for the active mode, each clickable
+- **Offline behaviour** → the map renders in grey, with an error bar and a "retry" action
 
-| Dosya | Ne işe yarar |
+## Files
+
+| File | Purpose |
 |---|---|
-| `index.html` | Hava durumu uygulamasının tamamı: stil, state, veri katmanı, render |
-| `map-data.js` | **Üretilmiş dosya.** 81 ilin SVG path'i + merkez koordinatı. Elle düzenlemeyin. |
-| `data/tr-cities.json` | Kaynak GeoJSON (il sınırları) |
-| `tools/build_map_data.py` | `data/tr-cities.json` → `map-data.js` dönüştürücüsü |
-| `docs/superpowers/specs/` | Tasarım dokümanı |
-| `docs/superpowers/plans/` | Implementasyon planı |
+| `index.html` | The whole app: styles, state, data layer, rendering |
+| `map-data.js` | **Generated file.** SVG path + centre coordinate per province. Do not edit by hand. |
+| `data/tr-cities.json` | Source GeoJSON (province boundaries) |
+| `tools/build_map_data.py` | Converts `data/tr-cities.json` → `map-data.js` |
+| `docs/superpowers/specs/` | Design document (written in Turkish) |
+| `docs/superpowers/plans/` | Implementation plan (written in Turkish) |
 
-Haritayı yeniden üretmek için:
+To regenerate the map:
 
 ```bash
 python3 tools/build_map_data.py
 ```
 
-## Veri kaynağı
+## Data source
 
-[Open-Meteo](https://open-meteo.com/) Forecast API — ücretsiz, API anahtarı gerektirmez.
-Açılışta 81 ilin verisi **tek istekte** alınır; mod değiştirmek yeni istek atmaz.
+[Open-Meteo](https://open-meteo.com/) Forecast API — free, no API key required.
+On load, data for all 81 provinces is fetched in a **single request**; switching
+modes does not trigger another one.
 
-Eşleme il adı metniyle değil, isteğe gönderilen koordinat **sırasıyla** yapılır. Dönen
-dizinin uzunluğu gönderilen il sayısıyla uyuşmazsa hiç veri gösterilmez — kaydırılmış
-(yanlış ile ait) değer ekrana basılmasın diye.
+Provinces are matched to results by the **order** of the coordinates sent in the
+request, not by name. If the returned array length does not match the number of
+provinces sent, no data is displayed at all — this prevents a shifted (wrong
+province) value from ever reaching the screen.
 
-## Renk seçimi
+## Colour choices
 
-- **Sıcaklık** — diverging: 0 °C'de nötr gri (donma noktası), soğukta mavi, sıcakta
-  kırmızı. Koyu zeminde parlaklık sabit tutulur; sinyali hue ve doygunluk taşır
-  (doygunluk 0 °C'de en düşük, iki yana artar).
-- **Yağış / rüzgar** — sequential, tek hue (mavi / mor), sönük → parlak.
-- Eşikler **sabit**. Veriye göre yeniden ölçeklenmez, böylece aynı renk gün içinde
-  aynı anlamı korur.
-- Rampalar göz kararıyla değil OKLab'de ölçülerek seçildi: parlaklık adımları tek
-  yönlü ve en düşük durak zeminden ayrılabilecek kadar uzak (yağış 0 mm olduğunda
-  iller kaybolmasın diye).
+- **Temperature** — diverging: neutral grey at 0 °C (freezing point), blue when
+  colder, red when warmer. Lightness is held constant against the dark background;
+  hue and saturation carry the signal (saturation is lowest at 0 °C and rises in
+  both directions).
+- **Precipitation / wind** — sequential, single hue (blue / purple), muted → bright.
+- Thresholds are **fixed**. They are not rescaled to the data, so the same colour
+  keeps the same meaning throughout the day.
+- Ramps were measured in OKLab rather than eyeballed: lightness steps are
+  monotonic, and the lowest stop stays far enough from the background that
+  provinces do not disappear when precipitation is 0 mm.
 
-## Bilinen sınırlar
+## Known limitations
 
-- Otomatik test yok — kısa süreli bir çalışma olduğu için kapsam dışı bırakıldı.
-  `tools/build_map_data.py` çıktısı makine tarafından doğrulanıyor; arayüz elle
-  kontrol edildi.
-- Klavye ile haritada gezinme yok; her ile klavyeyle erişim arama kutusu üzerinden.
-- Masaüstü öncelikli. 900px altında detay paneli haritanın altına iner.
+- No automated tests — left out of scope as this was a short exercise. The output
+  of `tools/build_map_data.py` is machine-verified; the interface was checked by hand.
+- No keyboard navigation on the map itself; keyboard access to any province goes
+  through the search box.
+- Desktop-first. Below 900px the detail panel drops beneath the map.
