@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dünya Okyanusları — kim nerede yaşıyor?</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --surface-0: #0b1016;
+    --surface-1: #141b24;
+    --surface-2: #1c2530;
+    --line:      #263341;
+    --text-1:    #f2f5f7;
+    --text-2:    #a8b4c0;
+    --text-3:    #6f7d8a;
+    --accent:    #34d1bf;
+    --accent-tx: #5fe0d2;
+    --bar:       #3987e5;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--surface-0);
+    color: var(--text-1);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app { display: flex; flex-direction: column; min-height: 100%; }
+
+  header {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }
+  h1 { font-size: 19px; margin: 0; letter-spacing: -0.01em; font-weight: 650; }
+  .sub { color: var(--text-2); font-size: 13.5px; margin: 0; }
+  .hint {
+    margin-left: auto; color: var(--text-3); font-size: 12.5px;
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .hint kbd {
+    font: 11px/1.6 var(--mono); background: var(--surface-2); color: var(--text-2);
+    border: 1px solid var(--line); border-radius: 5px; padding: 0 5px;
+  }
+
+  main { flex: 1; display: flex; gap: 0; align-items: stretch; min-height: 0; }
+
+  .stage { position: relative; flex: 1 1 auto; min-width: 0; min-height: 420px; }
+  #globe { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #globe.dragging { cursor: grabbing; }
+  #globe:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .tip {
+    position: absolute; pointer-events: none; z-index: 3;
+    background: rgba(11, 16, 22, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 11px;
+    max-width: 260px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    opacity: 0; transform: translate(-50%, -118%);
+    transition: opacity .12s ease;
+  }
+  .tip.on { opacity: 1; }
+  .tip .t-name { font-size: 14px; font-weight: 650; letter-spacing: .01em; }
+  .tip .t-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .tip .t-latin { font-style: italic; color: var(--text-3); font-size: 11.5px; }
+
+  .badge {
+    position: absolute; left: 16px; bottom: 14px; z-index: 2;
+    display: flex; gap: 8px; align-items: center;
+    font-size: 12px; color: var(--text-3);
+  }
+  .badge button {
+    font: inherit; color: var(--text-2); background: var(--surface-1);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer;
+  }
+  .badge button:hover { color: var(--text-1); border-color: var(--accent); }
+
+  aside {
+    flex: 0 0 372px; width: 372px; border-left: 1px solid var(--line);
+    background: var(--surface-1); overflow-y: auto; padding: 18px;
+  }
+  .sec-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--text-3); margin: 0 0 10px;
+  }
+
+  /* Okyanus listesi: ad + yüzey alanı çubuğu (tek hue, magnitude) */
+  .list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 22px; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 10px;
+    align-items: center; width: 100%; text-align: left;
+    background: none; border: 0; border-radius: 9px; padding: 7px 9px;
+    color: var(--text-1); font: inherit; cursor: pointer;
+  }
+  .row:hover, .row:focus-visible { background: var(--surface-2); outline: none; }
+  .row[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--accent); }
+  .row[aria-pressed="true"] .r-name { color: var(--accent-tx); }
+  .r-name { font-size: 14px; font-weight: 550; }
+  .r-val { font: 11.5px/1 var(--mono); color: var(--text-2); }
+  .r-track { grid-column: 1 / -1; height: 4px; background: #223042; border-radius: 4px; overflow: hidden; }
+  .r-fill { height: 100%; background: var(--bar); border-radius: 4px; }
+
+  .detail h2 { font-size: 20px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .detail .en { color: var(--text-3); font-size: 12.5px; margin: 0 0 12px; }
+  .detail .lead { color: var(--text-2); font-size: 13.5px; margin: 0 0 14px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .fact { background: var(--surface-2); border-radius: 9px; padding: 8px 10px; }
+  .fact dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-3); }
+  .fact dd { margin: 3px 0 0; font: 13.5px/1.3 var(--mono); color: var(--text-1); }
+
+  .animals { display: flex; flex-direction: column; gap: 8px; }
+  .animal {
+    display: grid; grid-template-columns: 34px 1fr; gap: 10px;
+    background: var(--surface-2); border: 1px solid transparent;
+    border-radius: 10px; padding: 10px; width: 100%; text-align: left;
+    color: inherit; font: inherit; cursor: pointer;
+  }
+  .animal:hover, .animal:focus-visible { border-color: var(--accent); outline: none; }
+  .animal.on { border-color: var(--accent); background: #1d2c33; }
+  .a-emoji { font-size: 26px; line-height: 1.1; text-align: center; }
+  .a-name { font-size: 14px; font-weight: 550; }
+  .a-latin { font-style: italic; color: var(--text-3); font-size: 11.5px; }
+  .a-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 5px 0 0; }
+  .chip {
+    font: 11px/1.6 var(--mono); color: var(--text-2);
+    background: #16202b; border: 1px solid var(--line); border-radius: 5px; padding: 0 6px;
+  }
+  .a-fact { color: var(--text-2); font-size: 12.5px; margin: 6px 0 0; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 10px 24px;
+    color: var(--text-3); font-size: 12px;
+  }
+  footer a { color: var(--text-2); }
+
+  @media (max-width: 900px) {
+    main { flex-direction: column; }
+    aside { flex: none; width: auto; border-left: 0; border-top: 1px solid var(--line); }
+    .stage { min-height: 60vh; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Dünya Okyanusları</h1>
+    <p class="sub">Küreyi çevir, bir okyanusun üzerine gel: adı ve orada yaşayanlar.</p>
+    <div class="hint">
+      <span><kbd>sürükle</kbd> döndür</span>
+      <span><kbd>tekerlek</kbd> yakınlaş</span>
+      <span><kbd>tık</kbd> sabitle</span>
+      <span><kbd>← →</kbd> döndür</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <canvas id="globe" tabindex="0" role="img"
+        aria-label="Dünya küresi. Okyanusların üzerine gelince adı ve orada yaşayan hayvanlar gösterilir. Aynı bilgi sağdaki listeden de erişilebilir."></canvas>
+      <div class="tip" id="tip" aria-hidden="true"></div>
+      <div class="badge">
+        <button id="spin" type="button" aria-pressed="true">Dönmeyi durdur</button>
+        <span id="coords"></span>
+      </div>
+    </div>
+
+    <aside>
+      <p class="sec-title">Beş okyanus — yüzey alanı</p>
+      <div class="list" id="list"></div>
+      <div class="detail" id="detail"></div>
+    </aside>
+  </main>
+
+  <footer>
+    Kıyı çizgisi: Natural Earth 110m. Alan ve derinlik değerleri IHO / NOAA yaygın
+    değerleridir. Sınırlar öğretici amaçlı basitleştirildi — Akdeniz gibi kenar
+    denizler beş okyanus tanımına girmez.
+  </footer>
+</div>
+
+<script src="ocean-map-data.js"></script>
+<script>
+"use strict";
+
+/* ==========================================================================
+   1. VERİ — okyanuslar, sınır poligonları, hayvanlar
+   Poligonlar [lon, lat] sırasıyla verilir. Kara her zaman en üste çizildiği
+   için sınırlar kabaca kıyıyı takip etmek yeterlidir.
+   ========================================================================== */
+
+const OCEANS = [
+  {
+    id: "pasifik",
+    name: "Pasifik Okyanusu",
+    en: "Pacific Ocean · Büyük Okyanus",
+    areaM: 165.25,
+    deepest: "Challenger Çukuru",
+    deepM: 10935,
+    avgM: 4280,
+    lead: "Dünyanın en büyük ve en derin okyanusu; tüm karaların toplamından geniş. " +
+          "Çevresini yanardağ ve deprem kuşağı olan Ateş Çemberi sarar.",
+    labels: [[0, -150], [5, 165]],
+    polys: [
+      // Batı Pasifik: Asya kıyısından Yeni Gine ve Tasman Denizi'ne
+      [[100,66],[180,66],[180,-60],[147,-60],[147,-40],[141,-10],[130,-12],[105,-8],[100,0],[100,25]],
+      // Doğu Pasifik: Bering'den Amerika batı kıyısı boyunca Şili'ye
+      [[-180,66],[-168,66],[-160,60],[-150,58],[-135,55],[-125,45],[-118,33],[-110,24],
+       [-100,17],[-92,14],[-84,8],[-80,2],[-72,-18],[-70,-40],[-70,-60],[-180,-60]]
+    ],
+    animals: [
+      { e:"🐳", n:"Kambur balina", l:"Megaptera novaeangliae", size:"16 m", depth:"0–200 m",
+        pos:[20,-155], f:"Erkeklerin şarkısı 30 km öteden duyulur; kışı üremek için Hawaii sularında geçirir." },
+      { e:"🐋", n:"Mavi balina", l:"Balaenoptera musculus", size:"30 m", depth:"0–500 m",
+        pos:[-15,-120], f:"Yeryüzünde yaşamış en büyük hayvan. Kalbi bir otomobil ağırlığında." },
+      { e:"🦈", n:"Beyaz köpekbalığı", l:"Carcharodon carcharias", size:"6 m", depth:"0–1.200 m",
+        pos:[35,-125], f:"Kaliforniya kıyısından açık denizdeki 'Beyaz Köpekbalığı Kafesi' bölgesine göç eder." },
+      { e:"🐬", n:"Orka", l:"Orcinus orca", size:"9 m", depth:"0–300 m",
+        pos:[48,-129], f:"Her aile (pod) kendi avlanma tekniğini ve ses lehçesini kuşaklara aktarır." },
+      { e:"🐙", n:"Dev Pasifik ahtapotu", l:"Enteroctopus dofleini", size:"5 m kol açıklığı", depth:"0–100 m",
+        pos:[50,-142], f:"Bilinen en büyük ahtapot; derisinin rengini ve dokusunu değiştirip kayaya dönüşür." },
+      { e:"🦦", n:"Deniz samuru", l:"Enhydra lutris", size:"1,4 m", depth:"0–40 m",
+        pos:[57,-150], f:"Yağ tabakası yok: ısıyı cm²'de 100 bin kılla korur. Karnındaki taşla deniz kestanesi kırar." },
+      { e:"🐠", n:"Palyaço balığı", l:"Amphiprion ocellaris", size:"11 cm", depth:"1–15 m",
+        pos:[-15,148], f:"Deniz anemonunun zehirli dokunaçları arasında yaşar; mukusu onu iğnelerden korur." },
+      { e:"🐢", n:"Yeşil deniz kaplumbağası", l:"Chelonia mydas", size:"1,2 m", depth:"0–40 m",
+        pos:[5,160], f:"Yumurtadan çıktığı kumsalı manyetik alanla hatırlar, 30 yıl sonra yumurtlamaya döner." }
+    ]
+  },
+  {
+    id: "atlas",
+    name: "Atlas Okyanusu",
+    en: "Atlantic Ocean · Atlantik",
+    areaM: 85.13,
+    deepest: "Puerto Riko Çukuru",
+    deepM: 8376,
+    avgM: 3646,
+    lead: "S harfi biçiminde, iki kutup arasında uzanır. Ortasındaki Orta Atlantik " +
+          "Sırtı'nda yeni deniz tabanı doğar; okyanus her yıl birkaç santim genişler.",
+    labels: [[25, -38], [-25, -18]],
+    polys: [
+      [[-75,66],[12,66],[12,58],[0,50],[-6,44],[-10,36],[-6,34],[-10,28],[-17,21],[-17,14],
+       [-8,4],[5,4],[9,-1],[12,-17],[18,-34],[20,-40],[20,-60],[-68,-60],[-65,-55],[-58,-40],
+       [-48,-28],[-40,-20],[-35,-8],[-50,0],[-60,8],[-78,9],[-84,11],[-88,16],[-95,19],
+       [-97,26],[-90,29],[-82,25],[-80,25],[-76,35],[-70,42],[-60,45],[-55,50],[-58,60],[-70,66]]
+    ],
+    animals: [
+      { e:"🐬", n:"Şişe burunlu yunus", l:"Tursiops truncatus", size:"3,5 m", depth:"0–300 m",
+        pos:[32,-60], f:"Her birey kendine özgü bir 'imza ıslığı' taşır; birbirine adıyla seslenmeye en yakın şey." },
+      { e:"🐋", n:"Kuzey Atlantik sağ balinası", l:"Eubalaena glacialis", size:"15 m", depth:"0–200 m",
+        pos:[43,-63], f:"Yaklaşık 370 birey kaldı; gemi çarpması ve ağa dolanma en büyük tehdit." },
+      { e:"🦈", n:"Mavi köpekbalığı", l:"Prionace glauca", size:"3 m", depth:"0–350 m",
+        pos:[20,-40], f:"Akıntıları izleyerek Atlantik'i saat yönünde dolanır; yılda binlerce kilometre." },
+      { e:"🐟", n:"Atlantik morinası", l:"Gadus morhua", size:"1,5 m", depth:"30–500 m",
+        pos:[52,-48], f:"Yüzyıllarca Kuzey Atlantik'in ekmeği oldu; 1992'de Grand Banks stoğu çöktü." },
+      { e:"🐢", n:"Deri sırtlı kaplumbağa", l:"Dermochelys coriacea", size:"2 m", depth:"0–1.200 m",
+        pos:[5,-25], f:"Kabuğu kemik değil deri. Neredeyse yalnız denizanası yer, 1.200 m dalar." },
+      { e:"🦭", n:"Gri fok", l:"Halichoerus grypus", size:"2,5 m", depth:"0–300 m",
+        pos:[58,-9], f:"Okyanusun iki yakasında da ürer; erkekler 300 kg'ı aşar." },
+      { e:"🐠", n:"Papağan balığı", l:"Sparisoma viride", size:"60 cm", depth:"3–30 m",
+        pos:[18,-78], f:"Mercanı kemirir, kumunu üretir: Karayip kumsallarının bir bölümü onun eseri." },
+      { e:"🐟", n:"Orkinos", l:"Thunnus thynnus", size:"3 m", depth:"0–1.000 m",
+        pos:[38,-32], f:"Kasını çevre suyunun üstünde tutar, 70 km/s yüzer; yumurtlamaya Akdeniz'e girer." }
+    ]
+  },
+  {
+    id: "hint",
+    name: "Hint Okyanusu",
+    en: "Indian Ocean",
+    areaM: 70.56,
+    deepest: "Sunda (Java) Çukuru",
+    deepM: 7290,
+    avgM: 3741,
+    lead: "En sıcak okyanus. Akıntısının yönü mevsimde bir değişir: yazın ve kışın " +
+          "ters yönde esen muson rüzgârları yüzey suyunu birlikte çevirir.",
+    labels: [[-25, 78]],
+    polys: [
+      [[20,-60],[20,-35],[25,-34],[32,-26],[40,-15],[41,-2],[51,4],[51,12],[43,12],[57,22],
+       [62,25],[67,24],[72,20],[73,16],[77,8],[80,6],[80,13],[85,20],[91,22],[95,16],[98,8],
+       [100,0],[105,-8],[130,-12],[141,-10],[147,-40],[147,-60]]
+    ],
+    animals: [
+      { e:"🦈", n:"Balina köpekbalığı", l:"Rhincodon typus", size:"12 m", depth:"0–1.900 m",
+        pos:[4,73], f:"Dünyanın en büyük balığı, ama planktonla beslenir. Sırt deseni parmak izi gibi tekildir." },
+      { e:"🐟", n:"Manta vatozu", l:"Mobula birostris", size:"7 m kanat açıklığı", depth:"0–1.000 m",
+        pos:[-20,112], f:"Balıklar arasında en büyük beyin/vücut oranlarından biri; aynada kendini tanıyabiliyor." },
+      { e:"🦈", n:"Kaplan köpekbalığı", l:"Galeocerdo cuvier", size:"5 m", depth:"0–350 m",
+        pos:[-20,40], f:"Gençlerin sırtındaki kaplan çizgileri yaş ilerledikçe solar." },
+      { e:"🦭", n:"Dugong", l:"Dugong dugon", size:"3 m", depth:"0–20 m",
+        pos:[12,44], f:"Deniz çayırı otlar; denizkızı efsanelerinin kaynağı sayılır." },
+      { e:"🐟", n:"Latimeria", l:"Latimeria chalumnae", size:"2 m", depth:"150–700 m",
+        pos:[-12,44], f:"70 milyon yıl önce yok olduğu sanılıyordu; 1938'de Komorlar'da canlısı yakalandı." },
+      { e:"🐢", n:"Şahin gagalı kaplumbağa", l:"Eretmochelys imbricata", size:"1 m", depth:"0–20 m",
+        pos:[-5,72], f:"Sünger yiyerek mercanın yerini açar; resifin bahçıvanı." },
+      { e:"🐍", n:"Deniz yılanı", l:"Hydrophis spp.", size:"1,5 m", depth:"0–100 m",
+        pos:[-10,100], f:"Zehri kobradan güçlü. Havadan nefes alır ama tüm ömrü suda geçer." },
+      { e:"🪸", n:"Sert mercan", l:"Acropora spp.", size:"koloni", depth:"1–30 m",
+        pos:[-16,55], f:"Bitki değil hayvan: dokusundaki alglerle ortak yaşar, resifi o inşa eder." }
+    ]
+  },
+  {
+    id: "guney",
+    name: "Güney Okyanusu",
+    en: "Southern Ocean · Antarktika Okyanusu",
+    areaM: 21.96,
+    deepest: "Güney Sandwich Çukuru",
+    deepM: 7235,
+    avgM: 3270,
+    lead: "60° güney paralelinin altındaki kuşak; 2000'de ayrı okyanus sayıldı. " +
+          "Antarktika Sirkumpolar Akıntısı kıtayı hiç kesilmeden dolanır — dünyanın en güçlü akıntısı.",
+    labels: [[-64, 40], [-72, -140]],
+    cap: { latMax: -60 },
+    animals: [
+      { e:"🐧", n:"İmparator penguen", l:"Aptenodytes forsteri", size:"1,2 m", depth:"0–560 m",
+        pos:[-66,20], f:"Erkek, −40 °C'de yumurtayı ayaklarının üstünde 65 gün ısıtır. 500 m dalabilir." },
+      { e:"🦭", n:"Weddell foku", l:"Leptonychotes weddellii", size:"3 m", depth:"0–600 m",
+        pos:[-70,-40], f:"Buzda dişleriyle nefes deliği açar; tek dalışta 80 dakika kalır." },
+      { e:"🦭", n:"Deniz leoparı", l:"Hydrurga leptonyx", size:"3,5 m", depth:"0–300 m",
+        pos:[-64,-58], f:"Penguen avlar; buz kenarının en atak avcısı." },
+      { e:"🦐", n:"Antarktika krili", l:"Euphausia superba", size:"6 cm", depth:"0–200 m",
+        pos:[-62,-20], f:"Toplam kütlesi insanlığın kütlesini aşar. Balinadan penguene her şey ona bağlı." },
+      { e:"🐋", n:"Antarktika mavi balinası", l:"B. musculus intermedia", size:"30 m", depth:"0–200 m",
+        pos:[-60,100], f:"Yazı kril peşinde buz kenarında geçirir, kışın ılık sulara çıkar." },
+      { e:"🐟", n:"Antarktika buzbalığı", l:"Chaenocephalus aceratus", size:"70 cm", depth:"0–770 m",
+        pos:[-67,170], f:"Kanı renksiz — hemoglobini yok. Donmayı engelleyen protein taşır." },
+      { e:"🐧", n:"Adélie pengueni", l:"Pygoscelis adeliae", size:"70 cm", depth:"0–170 m",
+        pos:[-65,140], f:"Yuvasını çakıl taşıyla kurar; komşudan taş çalmak yaygındır." },
+      { e:"🦑", n:"Kolossal kalamar", l:"Mesonychoteuthis hamiltoni", size:"10 m", depth:"300–2.000 m",
+        pos:[-65,60], f:"Hayvanlar aleminin en büyük gözü onda: 27 cm." }
+    ]
+  },
+  {
+    id: "arktik",
+    name: "Arktik Okyanus",
+    en: "Arctic Ocean · Kuzey Buz Denizi",
+    areaM: 14.06,
+    deepest: "Molloy Çukuru",
+    deepM: 5550,
+    avgM: 1205,
+    lead: "En küçük ve en sığ okyanus. Merkezinin bir bölümü yıl boyu deniz buzuyla " +
+          "kaplı; buzun altı ve kenarı başlı başına bir yaşam alanı.",
+    labels: [[78, 10], [78, -120]],
+    cap: { latMin: 66 },
+    animals: [
+      { e:"🐋", n:"Narval", l:"Monodon monoceros", size:"5 m", depth:"0–1.500 m",
+        pos:[77,5], f:"Boynuz sanılan şey sinirle dolu, spiral biçimde uzamış bir sol üst dişi." },
+      { e:"🐳", n:"Beluga", l:"Delphinapterus leucas", size:"5,5 m", depth:"0–700 m",
+        pos:[72,-130], f:"Alnındaki yağ yastığını şekillendirip sesi odaklar; 'deniz kanaryası' denir." },
+      { e:"🐻‍❄️", n:"Kutup ayısı", l:"Ursus maritimus", size:"2,5 m", depth:"buz üstü",
+        pos:[85,0], f:"Karada değil deniz buzunda avlanır; bu yüzden deniz memelisi sayılır." },
+      { e:"🦭", n:"Halkalı fok", l:"Pusa hispida", size:"1,4 m", depth:"0–300 m",
+        pos:[80,60], f:"Pençesiyle buzda nefes deliği açar. Kutup ayısının ana besini." },
+      { e:"🦭", n:"Mors", l:"Odobenus rosmarus", size:"3,5 m", depth:"0–80 m",
+        pos:[75,30], f:"Uzun dişleriyle buza tutunup gövdesini çeker; bıyığıyla dipte midye bulur." },
+      { e:"🐋", n:"Grönland balinası", l:"Balaena mysticetus", size:"18 m", depth:"0–150 m",
+        pos:[72,-160], f:"200 yılı aşabilen ömrüyle bilinen en uzun yaşayan memeli." },
+      { e:"🐟", n:"Kutup morinası", l:"Boreogadus saida", size:"25 cm", depth:"0–1.000 m",
+        pos:[82,100], f:"Kanında antifriz protein var; buzun hemen altında sürüler kurar." },
+      { e:"🪼", n:"Aslan yeleli denizanası", l:"Cyanea capillata", size:"2 m çan", depth:"0–20 m",
+        pos:[70,-20], f:"Dokunaçları 30 metreye uzayabilir — bilinen en uzun hayvanlardan." }
+    ]
+  }
+];
+
+const LAND_ID = 255;
+
+/* ==========================================================================
+   2. MASKE — ekvat dikdörtgen (equirectangular) kimlik haritası
+   Her piksel: 0 = kenar deniz, 1..5 = okyanus, 255 = kara.
+   ========================================================================== */
+
+const MW = 1440, MH = 720;
+const mask = new Uint8Array(MW * MH);
+
+function buildMask() {
+  const cv = document.createElement("canvas");
+  cv.width = MW; cv.height = MH;
+  const g = cv.getContext("2d", { willReadFrequently: true });
+
+  const X = lon => (lon + 180) / 360 * MW;
+  const Y = lat => (90 - lat) / 180 * MH;
+
+  // Antimeridyen sarması: her şekli -360 / 0 / +360 ötelemeleriyle üç kez çiz.
+  const OFF = [-360, 0, 360];
+
+  function tracePoly(pts) {
+    for (const o of OFF) {
+      g.moveTo(X(pts[0][0] + o), Y(pts[0][1]));
+      for (let i = 1; i < pts.length; i++) g.lineTo(X(pts[i][0] + o), Y(pts[i][1]));
+      g.closePath();
+    }
+  }
+  function traceFlat(ring) {
+    for (const o of OFF) {
+      g.moveTo(X(ring[0] + o), Y(ring[1]));
+      for (let i = 2; i < ring.length; i += 2) g.lineTo(X(ring[i] + o), Y(ring[i + 1]));
+      g.closePath();
+    }
+  }
+
+  // Okyanuslar: id kırmızı kanalda. Kutup kuşakları en sona -> sınırda onlar kazanır.
+  const order = OCEANS.map((o, i) => ({ o, id: i + 1 })).sort((a, b) => (a.o.cap ? 1 : 0) - (b.o.cap ? 1 : 0));
+  for (const { o, id } of order) {
+    g.beginPath();
+    if (o.cap) {
+      const lo = o.cap.latMin != null ? o.cap.latMin : -90;
+      const hi = o.cap.latMax != null ? o.cap.latMax : 90;
+      g.rect(0, Y(hi), MW, Y(lo) - Y(hi));
+    } else {
+      for (const p of o.polys) tracePoly(p);
+    }
+    g.fillStyle = "rgb(" + id + ",0,0)";
+    g.fill();
+  }
+
+  // Kara en üste
+  g.beginPath();
+  for (const ring of window.LAND_RINGS) traceFlat(ring);
+  g.fillStyle = "rgb(255,0,0)";
+  g.fill();
+
+  const px = g.getImageData(0, 0, MW, MH).data;
+  for (let i = 0, p = 0; i < mask.length; i++, p += 4) {
+    mask[i] = px[p + 3] > 127 ? px[p] : 0;
+  }
+}
+
+/* ==========================================================================
+   3. KÜRE ÇİZİMİ — ortografik projeksiyon, piksel piksel
+   ========================================================================== */
+
+const canvas = document.getElementById("globe");
+const ctx = canvas.getContext("2d");
+const tip = document.getElementById("tip");
+const coordsEl = document.getElementById("coords");
+
+const DEG = Math.PI / 180;
+let W = 0, H = 0, cx = 0, cy = 0, R = 0, dpr = 1;
+let lon0 = -30, lat0 = 18, zoom = 1;
+let spinning = true;
+let hoverOcean = null, pinnedOcean = null, hoverAnimal = null, selectedAnimal = null;
+let quality = 1;              // yavaş cihazda düşürülür
+let buf = null, bufCtx = null, bufImg = null, bufN = 0;
+
+// Renkler (RGB)
+const C_DEEP   = [10, 34, 60];
+const C_SHELF  = [22, 74, 116];
+const C_TINT   = [46, 190, 178];   // seçili okyanus
+const C_LAND   = [45, 58, 50];
+const C_ICE    = [216, 228, 234];
+
+function resize() {
+  const r = canvas.getBoundingClientRect();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(320, Math.round(r.width));
+  H = Math.max(320, Math.round(r.height));
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx = W / 2; cy = H / 2;
+  R = Math.min(W, H) * 0.42 * zoom;
+  draw();
+}
+
+/** Ekran -> coğrafi koordinat (ters ortografik). Küre dışıysa null. */
+function unproject(sx, sy) {
+  const x = (sx - cx) / R, y = -(sy - cy) / R;
+  const r2 = x * x + y * y;
+  if (r2 > 1) return null;
+  const z = Math.sqrt(1 - r2);
+  const s0 = Math.sin(lat0 * DEG), c0 = Math.cos(lat0 * DEG);
+  const lat = Math.asin(y * c0 + z * s0) / DEG;
+  let lon = lon0 + Math.atan2(x, z * c0 - y * s0) / DEG;
+  lon = ((lon + 180) % 360 + 360) % 360 - 180;
+  return [lon, lat];
+}
+
+/** Coğrafi -> ekran. z > 0 ise ön yüzde. */
+function project(lon, lat) {
+  const l = (lon - lon0) * DEG, p = lat * DEG;
+  const cp = Math.cos(p), sp = Math.sin(p);
+  const s0 = Math.sin(lat0 * DEG), c0 = Math.cos(lat0 * DEG);
+  const x = cp * Math.sin(l);
+  const y = sp * c0 - cp * Math.cos(l) * s0;
+  const z = sp * s0 + cp * Math.cos(l) * c0;
+  return [cx + x * R, cy - y * R, z];
+}
+
+function maskAt(lon, lat) {
+  let tx = ((lon + 180) / 360 * MW) | 0;
+  let ty = ((90 - lat) / 180 * MH) | 0;
+  if (tx < 0) tx = 0; else if (tx >= MW) tx = MW - 1;
+  if (ty < 0) ty = 0; else if (ty >= MH) ty = MH - 1;
+  return mask[ty * MW + tx];
+}
+
+/** Küreyi ImageData olarak boya. */
+function paintSphere() {
+  const D = Math.max(8, Math.round(2 * R * quality));
+  if (!buf || bufN !== D) {
+    buf = document.createElement("canvas");
+    buf.width = buf.height = D;
+    bufCtx = buf.getContext("2d");
+    bufImg = bufCtx.createImageData(D, D);
+    bufN = D;
+  }
+  const data = bufImg.data;
+  const half = D / 2, inv = 1 / half;
+  const s0 = Math.sin(lat0 * DEG), c0 = Math.cos(lat0 * DEG);
+  const sel = activeOcean();
+  const selId = sel ? OCEANS.indexOf(sel) + 1 : -1;
+
+  // Işık yönü (kamera uzayı), normalize
+  const lx = -0.42, ly = 0.46, lz = 0.78;
+
+  let p = 0;
+  for (let py = 0; py < D; py++) {
+    const y = -((py + 0.5) - half) * inv;
+    const yy = y * y;
+    for (let pxi = 0; pxi < D; pxi++, p += 4) {
+      const x = ((pxi + 0.5) - half) * inv;
+      const r2 = x * x + yy;
+      if (r2 > 1) { data[p + 3] = 0; continue; }
+      const z = Math.sqrt(1 - r2);
+
+      const lat = Math.asin(y * c0 + z * s0) / DEG;
+      let lon = lon0 + Math.atan2(x, z * c0 - y * s0) / DEG;
+      lon = ((lon + 180) % 360 + 360) % 360 - 180;
+
+      const id = maskAt(lon, lat);
+      let r, gg, b;
+
+      if (id === LAND_ID) {
+        const al = Math.abs(lat);
+        const ice = al > 62 ? Math.min(1, (al - 62) / 16) : 0;
+        r  = C_LAND[0] + (C_ICE[0] - C_LAND[0]) * ice;
+        gg = C_LAND[1] + (C_ICE[1] - C_LAND[1]) * ice;
+        b  = C_LAND[2] + (C_ICE[2] - C_LAND[2]) * ice;
+      } else {
+        // Kenara doğru hafif açılan su: kıyı bandı hissi
+        const t = 0.18 + 0.22 * Math.abs(Math.sin(lon * 2.2 * DEG) * Math.cos(lat * 1.7 * DEG));
+        r  = C_DEEP[0] + (C_SHELF[0] - C_DEEP[0]) * t;
+        gg = C_DEEP[1] + (C_SHELF[1] - C_DEEP[1]) * t;
+        b  = C_DEEP[2] + (C_SHELF[2] - C_DEEP[2]) * t;
+        if (id === selId) {
+          r  += (C_TINT[0] - r) * 0.34;
+          gg += (C_TINT[1] - gg) * 0.34;
+          b  += (C_TINT[2] - b) * 0.34;
+        }
+      }
+
+      // Lambert + limb koyulaşması
+      const dif = Math.max(0, x * lx + y * ly + z * lz);
+      let sh = 0.30 + 0.92 * dif;
+      if (id !== LAND_ID) {
+        const sp = Math.pow(dif, 16) * 0.55;   // suda parlama
+        r += 255 * sp * 0.5; gg += 255 * sp * 0.7; b += 255 * sp * 0.8;
+      }
+      r *= sh; gg *= sh; b *= sh;
+
+      data[p]     = r > 255 ? 255 : r;
+      data[p + 1] = gg > 255 ? 255 : gg;
+      data[p + 2] = b > 255 ? 255 : b;
+      data[p + 3] = 255;
+    }
+  }
+  bufCtx.putImageData(bufImg, 0, 0);
+  return buf;
+}
+
+function strokeVisiblePath(pts, isFlat) {
+  // pts: [lon,lat,...] düz dizi (isFlat) veya [[lon,lat],...]
+  const n = isFlat ? pts.length / 2 : pts.length;
+  let pen = false;
+  for (let i = 0; i < n; i++) {
+    const lon = isFlat ? pts[i * 2] : pts[i][0];
+    const lat = isFlat ? pts[i * 2 + 1] : pts[i][1];
+    const [sx, sy, z] = project(lon, lat);
+    if (z > 0) {
+      if (pen) ctx.lineTo(sx, sy); else { ctx.moveTo(sx, sy); pen = true; }
+    } else pen = false;
+  }
+}
+
+function drawGraticule() {
+  ctx.strokeStyle = "rgba(150,200,220,0.10)";
+  ctx.lineWidth = 0.7;
+  ctx.beginPath();
+  for (let lonL = -180; lonL < 180; lonL += 30) {
+    const pts = [];
+    for (let lat = -88; lat <= 88; lat += 4) pts.push([lonL, lat]);
+    strokeVisiblePath(pts, false);
+  }
+  for (let latL = -60; latL <= 60; latL += 30) {
+    const pts = [];
+    for (let lon = -180; lon <= 180; lon += 4) pts.push([lon, latL]);
+    strokeVisiblePath(pts, false);
+  }
+  ctx.stroke();
+  // Ekvator biraz daha belirgin
+  ctx.strokeStyle = "rgba(160,210,230,0.18)";
+  ctx.beginPath();
+  const eq = [];
+  for (let lon = -180; lon <= 180; lon += 3) eq.push([lon, 0]);
+  strokeVisiblePath(eq, false);
+  ctx.stroke();
+}
+
+function drawCoast() {
+  ctx.strokeStyle = "rgba(190,225,235,0.34)";
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  for (const ring of window.LAND_RINGS) strokeVisiblePath(ring, true);
+  ctx.stroke();
+}
+
+function drawLabels() {
+  const act = activeOcean();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (const oc of OCEANS) {
+    const on = oc === act;
+    for (const [lat, lon] of oc.labels) {
+      const [sx, sy, z] = project(lon, lat);
+      if (z < 0.18) continue;
+      const a = Math.min(1, (z - 0.18) / 0.35);
+      ctx.font = (on ? "650 " : "500 ") + (on ? 14 : 12.5) + 'px -apple-system, "Segoe UI", Roboto, sans-serif';
+      const txt = oc.name.replace(" Okyanusu", "").replace(" Okyanus", "").toUpperCase();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(4,10,16," + (0.75 * a) + ")";
+      ctx.strokeText(txt, sx, sy);
+      ctx.fillStyle = on ? "rgba(120,236,220," + a + ")" : "rgba(226,238,245," + (0.66 * a) + ")";
+      ctx.fillText(txt, sx, sy);
+    }
+  }
+}
+
+let animalHits = [];
+function drawAnimals(t) {
+  const act = activeOcean();
+  animalHits = [];
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (const oc of OCEANS) {
+    const dim = act && oc !== act;
+    for (const a of oc.animals) {
+      const [sx, sy, z] = project(a.pos[1], a.pos[0]);
+      if (z <= 0.06) continue;
+      const bob = Math.sin(t / 900 + a.pos[0] * 0.3 + a.pos[1] * 0.1) * 1.6;
+      const size = (15 + 9 * z) * (a === selectedAnimal || a === hoverAnimal ? 1.28 : 1);
+      const y = sy + bob;
+      animalHits.push({ a, oc, x: sx, y: y, r: Math.max(13, size * 0.8) });
+
+      ctx.globalAlpha = dim ? 0.34 : Math.min(1, 0.45 + z);
+      // arka disk: emoji her zemin üzerinde okunsun
+      ctx.beginPath();
+      ctx.arc(sx, y, size * 0.72, 0, 6.2832);
+      ctx.fillStyle = "rgba(6,14,22,0.42)";
+      ctx.fill();
+      if (a === selectedAnimal || a === hoverAnimal) {
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#34d1bf";
+        ctx.stroke();
+      }
+      ctx.font = size + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.fillText(a.e, sx, y);
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+function drawGlow() {
+  const g = ctx.createRadialGradient(cx, cy, R * 0.97, cx, cy, R * 1.22);
+  g.addColorStop(0, "rgba(70,170,210,0.30)");
+  g.addColorStop(0.45, "rgba(50,130,180,0.10)");
+  g.addColorStop(1, "rgba(50,130,180,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R * 1.22, 0, 6.2832);
+  ctx.fill();
+}
+
+let lastT = 0, frames = 0, slowAcc = 0;
+function draw(t) {
+  t = t || lastT;
+  const t0 = performance.now();
+  ctx.clearRect(0, 0, W, H);
+  drawGlow();
+  const img = paintSphere();
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(img, cx - R, cy - R, 2 * R, 2 * R);
+  drawGraticule();
+  drawCoast();
+  drawAnimals(t);
+  drawLabels();
+
+  // Uyarlanabilir kalite: ağır cihazda piksel çözünürlüğünü düşür
+  const dt = performance.now() - t0;
+  if (dt > 26 && quality > 0.55) { slowAcc++; if (slowAcc > 3) { quality = Math.max(0.55, quality - 0.2); slowAcc = 0; } }
+  else if (dt < 12 && quality < 1) { slowAcc = 0; quality = Math.min(1, quality + 0.1); }
+}
+
+function loop(t) {
+  lastT = t;
+  if (spinning && !dragging && !hoverOcean && !animTo) lon0 = ((lon0 + 0.09 + 180) % 360) - 180;
+  if (spinning || dragging || animTo || needsDraw) { stepAnim(t); draw(t); needsDraw = false; }
+  requestAnimationFrame(loop);
+}
+let needsDraw = true;
+
+/* ==========================================================================
+   4. ETKİLEŞİM
+   ========================================================================== */
+
+function activeOcean() { return hoverOcean || pinnedOcean; }
+
+function oceanFromMask(id) {
+  return id > 0 && id !== LAND_ID ? OCEANS[id - 1] : null;
+}
+
+let dragging = false, dragMoved = false, lastX = 0, lastY = 0;
+
+canvas.addEventListener("pointerdown", e => {
+  dragging = true; dragMoved = false;
+  lastX = e.clientX; lastY = e.clientY;
+  canvas.classList.add("dragging");
+  canvas.setPointerCapture(e.pointerId);
+  animTo = null;
+});
+
+canvas.addEventListener("pointermove", e => {
+  const r = canvas.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+
+  if (dragging) {
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true;
+    lon0 = ((lon0 - dx * 0.28 + 180) % 360 + 360) % 360 - 180;
+    lat0 = Math.max(-85, Math.min(85, lat0 + dy * 0.26));
+    lastX = e.clientX; lastY = e.clientY;
+    needsDraw = true;
+    return;
+  }
+
+  // en yakın hayvan işaretçisi
+  let hit = null, best = 1e9;
+  for (const h of animalHits) {
+    const d = (h.x - mx) ** 2 + (h.y - my) ** 2;
+    if (d < h.r * h.r && d < best) { best = d; hit = h; }
+  }
+
+  const geo = unproject(mx, my);
+  const id = geo ? maskAt(geo[0], geo[1]) : 0;
+  const oc = hit ? hit.oc : oceanFromMask(id);
+
+  if (oc !== hoverOcean || hit?.a !== hoverAnimal) needsDraw = true;
+  hoverOcean = oc;
+  hoverAnimal = hit ? hit.a : null;
+  if (oc) renderDetail(oc);
+  else if (pinnedOcean) renderDetail(pinnedOcean);
+  syncList();
+
+  coordsEl.textContent = geo
+    ? fmtLat(geo[1]) + "  " + fmtLon(geo[0])
+    : "";
+
+  if (hit) {
+    showTip(mx, my, hit.a.n, hit.a.l, hit.oc.name);
+  } else if (oc) {
+    showTip(mx, my, oc.name, null, oc.animals.length + " canlı · " + oc.areaM.toFixed(1) + " milyon km²");
+  } else if (id === LAND_ID) {
+    showTip(mx, my, "Kara", null, "Okyanus için maviye gel");
+  } else if (geo) {
+    showTip(mx, my, "Kenar deniz", null, "Beş okyanus tanımının dışında (Akdeniz, Karadeniz, Hazar…)");
+  } else {
+    hideTip();
+  }
+});
+
+canvas.addEventListener("pointerup", e => {
+  dragging = false;
+  canvas.classList.remove("dragging");
+  if (dragMoved) return;
+  // tık = sabitle / hayvan seç
+  if (hoverAnimal) {
+    selectedAnimal = selectedAnimal === hoverAnimal ? null : hoverAnimal;
+    pinnedOcean = hoverOcean;
+  } else if (hoverOcean) {
+    pinnedOcean = pinnedOcean === hoverOcean ? null : hoverOcean;
+    selectedAnimal = null;
+  } else {
+    pinnedOcean = null; selectedAnimal = null;
+  }
+  renderDetail(activeOcean());
+  syncList();
+  needsDraw = true;
+});
+
+canvas.addEventListener("pointerleave", () => {
+  hoverOcean = null; hoverAnimal = null;
+  hideTip();
+  coordsEl.textContent = "";
+  renderDetail(pinnedOcean);
+  syncList();
+  needsDraw = true;
+});
+
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom = Math.max(0.75, Math.min(2.6, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+  R = Math.min(W, H) * 0.42 * zoom;
+  needsDraw = true;
+}, { passive: false });
+
+canvas.addEventListener("keydown", e => {
+  const step = e.shiftKey ? 15 : 5;
+  if (e.key === "ArrowLeft")  { lon0 -= step; spinning = false; }
+  else if (e.key === "ArrowRight") { lon0 += step; spinning = false; }
+  else if (e.key === "ArrowUp")    { lat0 = Math.min(85, lat0 + step); spinning = false; }
+  else if (e.key === "ArrowDown")  { lat0 = Math.max(-85, lat0 - step); spinning = false; }
+  else if (e.key === "+" || e.key === "=") zoom = Math.min(2.6, zoom * 1.12);
+  else if (e.key === "-") zoom = Math.max(0.75, zoom / 1.12);
+  else if (e.key === " ") { spinning = !spinning; }
+  else return;
+  e.preventDefault();
+  lon0 = ((lon0 + 180) % 360 + 360) % 360 - 180;
+  R = Math.min(W, H) * 0.42 * zoom;
+  syncSpinBtn();
+  needsDraw = true;
+});
+
+const spinBtn = document.getElementById("spin");
+spinBtn.addEventListener("click", () => { spinning = !spinning; syncSpinBtn(); needsDraw = true; });
+function syncSpinBtn() {
+  spinBtn.textContent = spinning ? "Dönmeyi durdur" : "Döndür";
+  spinBtn.setAttribute("aria-pressed", String(spinning));
+}
+
+function showTip(x, y, name, latin, sub) {
+  tip.innerHTML = "";
+  const n = document.createElement("div");
+  n.className = "t-name"; n.textContent = name;
+  tip.appendChild(n);
+  if (latin) {
+    const l = document.createElement("div");
+    l.className = "t-latin"; l.textContent = latin;
+    tip.appendChild(l);
+  }
+  if (sub) {
+    const s = document.createElement("div");
+    s.className = "t-sub"; s.textContent = sub;
+    tip.appendChild(s);
+  }
+  tip.style.left = x + "px";
+  tip.style.top = y - 10 + "px";
+  tip.classList.add("on");
+}
+function hideTip() { tip.classList.remove("on"); }
+
+function fmtLat(v) { return Math.abs(v).toFixed(0) + "° " + (v >= 0 ? "K" : "G"); }
+function fmtLon(v) { return Math.abs(v).toFixed(0) + "° " + (v >= 0 ? "D" : "B"); }
+
+/* Okyanusa doğru yumuşak dönüş */
+let animTo = null;
+function flyTo(lon, lat, ms) {
+  animTo = { t0: performance.now(), ms: ms || 700, l0: lon0, a0: lat0, l1: lon, a1: lat };
+  let d = ((animTo.l1 - animTo.l0 + 540) % 360) - 180;
+  animTo.dl = d;
+  spinning = false; syncSpinBtn();
+}
+function stepAnim(t) {
+  if (!animTo) return;
+  const k = Math.min(1, (t - animTo.t0) / animTo.ms);
+  const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  lon0 = ((animTo.l0 + animTo.dl * e + 180) % 360 + 360) % 360 - 180;
+  lat0 = animTo.a0 + (animTo.a1 - animTo.a0) * e;
+  if (k >= 1) animTo = null;
+}
+
+/* ==========================================================================
+   5. PANEL
+   ========================================================================== */
+
+const listEl = document.getElementById("list");
+const detailEl = document.getElementById("detail");
+const maxArea = Math.max(...OCEANS.map(o => o.areaM));
+
+function buildList() {
+  listEl.innerHTML = "";
+  for (const oc of OCEANS) {
+    const b = document.createElement("button");
+    b.className = "row";
+    b.type = "button";
+    b.dataset.id = oc.id;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML =
+      '<span class="r-name"></span>' +
+      '<span class="r-val"></span>' +
+      '<span class="r-track"><span class="r-fill"></span></span>';
+    b.querySelector(".r-name").textContent = oc.name;
+    b.querySelector(".r-val").textContent = oc.areaM.toFixed(1) + " M km²";
+    b.querySelector(".r-fill").style.width = (oc.areaM / maxArea * 100).toFixed(1) + "%";
+    b.addEventListener("mouseenter", () => { hoverOcean = oc; renderDetail(oc); syncList(); needsDraw = true; });
+    b.addEventListener("mouseleave", () => { hoverOcean = null; renderDetail(pinnedOcean); syncList(); needsDraw = true; });
+    b.addEventListener("focus", () => { hoverOcean = oc; renderDetail(oc); syncList(); needsDraw = true; });
+    b.addEventListener("click", () => {
+      pinnedOcean = oc; selectedAnimal = null;
+      const [lat, lon] = oc.labels[0];
+      flyTo(lon, oc.cap ? (lat > 0 ? 55 : -55) : lat, 750);
+      renderDetail(oc); syncList(); needsDraw = true;
+    });
+    listEl.appendChild(b);
+  }
+}
+
+function syncList() {
+  const act = activeOcean();
+  for (const b of listEl.children) {
+    b.setAttribute("aria-pressed", String(!!act && b.dataset.id === act.id));
+  }
+}
+
+function renderDetail(oc) {
+  if (!oc) {
+    detailEl.innerHTML =
+      '<p class="sec-title">Nasıl kullanılır</p>' +
+      '<p class="lead">Küreyi sürükleyerek çevir. İmleci bir okyanusun üzerine getirdiğinde ' +
+      'adı yazar ve orada yaşayan canlılar burada listelenir. Bir canlıya tıklayınca ' +
+      'kürede yeri işaretlenir.</p>';
+    return;
+  }
+  const frag = document.createElement("div");
+  frag.innerHTML =
+    "<h2></h2><p class='en'></p><p class='lead'></p>" +
+    "<dl class='facts'>" +
+      "<div class='fact'><dt>Yüzey alanı</dt><dd></dd></div>" +
+      "<div class='fact'><dt>Ortalama derinlik</dt><dd></dd></div>" +
+      "<div class='fact'><dt>En derin nokta</dt><dd></dd></div>" +
+      "<div class='fact'><dt>Bilinen canlı</dt><dd></dd></div>" +
+    "</dl>" +
+    "<p class='sec-title'>Burada kim yaşıyor?</p><div class='animals'></div>";
+  frag.querySelector("h2").textContent = oc.name;
+  frag.querySelector(".en").textContent = oc.en;
+  frag.querySelector(".lead").textContent = oc.lead;
+  const dds = frag.querySelectorAll(".fact dd");
+  dds[0].textContent = oc.areaM.toFixed(2) + " M km²";
+  dds[1].textContent = oc.avgM.toLocaleString("tr-TR") + " m";
+  dds[2].textContent = oc.deepM.toLocaleString("tr-TR") + " m";
+  dds[2].title = oc.deepest;
+  dds[3].textContent = oc.animals.length + " tür";
+
+  const wrap = frag.querySelector(".animals");
+  for (const a of oc.animals) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "animal" + (a === selectedAnimal ? " on" : "");
+    b.innerHTML =
+      '<span class="a-emoji"></span>' +
+      '<span><span class="a-name"></span> <span class="a-latin"></span>' +
+      '<span class="a-chips"><span class="chip c1"></span><span class="chip c2"></span></span>' +
+      '<span class="a-fact"></span></span>';
+    b.querySelector(".a-emoji").textContent = a.e;
+    b.querySelector(".a-name").textContent = a.n;
+    b.querySelector(".a-latin").textContent = a.l;
+    b.querySelector(".c1").textContent = "boy " + a.size;
+    b.querySelector(".c2").textContent = "derinlik " + a.depth;
+    b.querySelector(".a-fact").textContent = a.f;
+    b.addEventListener("mouseenter", () => { hoverAnimal = a; needsDraw = true; });
+    b.addEventListener("mouseleave", () => { hoverAnimal = null; needsDraw = true; });
+    b.addEventListener("click", () => {
+      selectedAnimal = selectedAnimal === a ? null : a;
+      pinnedOcean = oc;
+      if (selectedAnimal) flyTo(a.pos[1], Math.max(-70, Math.min(70, a.pos[0])), 700);
+      renderDetail(oc); syncList(); needsDraw = true;
+    });
+    wrap.appendChild(b);
+  }
+  detailEl.innerHTML = "";
+  detailEl.appendChild(frag);
+}
+
+/* ==========================================================================
+   6. BAŞLAT
+   ========================================================================== */
+
+buildMask();
+buildList();
+renderDetail(null);
+syncSpinBtn();
+new ResizeObserver(resize).observe(canvas.parentElement);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

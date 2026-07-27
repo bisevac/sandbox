@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkiye Hava Durumu Haritası</title>
+<style>
+  :root {
+    --surface: #0f1320;
+    --panel: #161b2b;
+    --panel-2: #1d2334;
+    --line: #262d42;
+    --ink: #e8ecf4;
+    --ink-2: #a8b2c6;
+    --ink-3: #6b7689;
+    --accent: #5b8fe0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--ink);
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* --- ust bar --- */
+  header {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  h1 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: .2px; }
+  h1 span { color: var(--ink-3); font-weight: 400; }
+
+  .modes { display: flex; gap: 2px; background: var(--panel-2); padding: 3px; border-radius: 8px; }
+  .modes button {
+    background: none; border: 0; color: var(--ink-2); font: inherit; font-size: 13px;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  }
+  .modes button:hover { color: var(--ink); }
+  .modes button.active { background: var(--accent); color: #fff; }
+
+  .search { position: relative; margin-left: auto; }
+  .search input {
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--ink);
+    font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 7px; width: 200px;
+  }
+  .search input:focus { outline: none; border-color: var(--accent); }
+  .search input::placeholder { color: var(--ink-3); }
+  #search-results {
+    position: absolute; top: calc(100% + 4px); right: 0; width: 200px; z-index: 20;
+    list-style: none; margin: 0; padding: 4px; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 8px 24px #0008;
+  }
+  #search-results li { padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 13px; }
+  #search-results li:hover { background: var(--accent); color: #fff; }
+
+  /* --- hata seridi --- */
+  #error-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 20px; background: #3a1f22; border-bottom: 1px solid #5a2f33;
+    color: #f0b8bc; font-size: 13px;
+  }
+  #error-bar button {
+    background: #6b2f36; border: 1px solid #8a3f48; color: #ffd8dc;
+    font: inherit; font-size: 12px; padding: 4px 12px; border-radius: 6px; cursor: pointer;
+  }
+  #error-bar button:hover:not(:disabled) { background: #8a3f48; }
+  #error-bar button:disabled { opacity: .5; cursor: default; }
+
+  /* --- yerlesim --- */
+  main { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 0; align-items: start; }
+  .map-wrap { padding: 16px 20px 20px; }
+  svg#map { width: 100%; height: auto; display: block; }
+  .province {
+    fill: #262d40; stroke: var(--surface); stroke-width: .9;
+    cursor: pointer; transition: filter .1s;
+  }
+  .province:hover { stroke: var(--ink); stroke-width: 1.4; filter: brightness(1.12); }
+  .province.selected { stroke: #fff; stroke-width: 1.8; }
+
+  aside {
+    border-left: 1px solid var(--line); background: var(--panel);
+    padding: 16px; min-height: calc(100vh - 55px);
+  }
+
+  /* --- lejant --- */
+  .legend { margin-top: 4px; }
+  .legend-title { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+  .legend-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+  .legend-bar i { flex: 1; }
+  /* Etiketler esit araliklarla degil, esigin gercek oranina gore konumlanir -
+     esikler esit araliksiz (ornek: yagis 0,1,5,15,30) ve esit dagitmak yanlis
+     deger okutur. */
+  .legend-ticks {
+    position: relative; height: 15px; font-size: 11px; color: var(--ink-3); margin-top: 4px;
+  }
+  .legend-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .legend-ticks span:first-child { transform: none; }
+  .legend-ticks span:last-child { transform: translateX(-100%); }
+
+  /* --- detay paneli --- */
+  #detail h2 { font-size: 20px; margin: 0 0 2px; }
+  .now { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; }
+  .now .icon { font-size: 30px; line-height: 1; }
+  .now .temp { font-size: 30px; font-weight: 600; letter-spacing: -.5px; }
+  .now .desc { color: var(--ink-2); font-size: 13px; }
+  .now-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 18px; }
+  .now-grid > div {
+    background: var(--panel-2); border-radius: 8px; padding: 8px 10px;
+    font-size: 11px; color: var(--ink-3); display: flex; flex-direction: column; gap: 3px;
+  }
+  .now-grid b { color: var(--ink); font-size: 14px; font-weight: 600; }
+
+  h3 { font-size: 12px; color: var(--ink-3); font-weight: 500;
+       text-transform: uppercase; letter-spacing: .6px; margin: 0 0 8px; }
+  ul.forecast { list-style: none; margin: 0 0 20px; padding: 0; }
+  ul.forecast li {
+    display: grid; grid-template-columns: 1fr 22px 34px 34px 42px 58px;
+    align-items: center; gap: 4px; padding: 7px 0;
+    border-bottom: 1px solid var(--line); font-size: 13px;
+  }
+  ul.forecast li:last-child { border-bottom: 0; }
+  .forecast .day { color: var(--ink-2); }
+  .forecast .hi { font-weight: 600; text-align: right; }
+  .forecast .lo { color: var(--ink-3); text-align: right; }
+  .forecast .cell { color: var(--ink-3); font-size: 11px; text-align: right; }
+
+  /* --- siralama --- */
+  #ranking { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #ranking h4 { font-size: 11px; color: var(--ink-3); font-weight: 500;
+                text-transform: uppercase; letter-spacing: .5px; margin: 0 0 6px; }
+  #ranking ol { list-style: none; margin: 0; padding: 0; }
+  #ranking li {
+    display: flex; justify-content: space-between; gap: 6px;
+    padding: 4px 6px; border-radius: 5px; cursor: pointer; font-size: 12px;
+  }
+  #ranking li:hover { background: var(--panel-2); }
+  #ranking li span { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #ranking li b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .divider { height: 1px; background: var(--line); margin: 18px 0; }
+  .muted { color: var(--ink-3); }
+  .stamp { font-size: 11px; color: var(--ink-3); margin-top: 14px; }
+
+  /* --- tooltip --- */
+  #tooltip {
+    position: fixed; z-index: 50; pointer-events: none;
+    background: #0b0e18ee; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 11px; font-size: 12px; box-shadow: 0 6px 20px #000a;
+    display: grid; gap: 2px; min-width: 130px;
+  }
+  #tooltip strong { font-size: 13px; margin-bottom: 3px; }
+  #tooltip .row { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); }
+  #tooltip .row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    aside { border-left: 0; border-top: 1px solid var(--line); min-height: 0; }
+    .search { margin-left: 0; width: 100%; }
+    .search input, #search-results { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Türkiye Hava Durumu <span>· canlı harita</span></h1>
+  <div class="modes">
+    <button data-mode="temp" class="active">Sıcaklık</button>
+    <button data-mode="rain">Yağış</button>
+    <button data-mode="wind">Rüzgar</button>
+  </div>
+  <div class="search">
+    <input id="search" type="text" placeholder="İl ara…" autocomplete="off" spellcheck="false">
+    <ul id="search-results" hidden></ul>
+  </div>
+</header>
+
+<div id="error-bar" hidden></div>
+
+<main>
+  <div class="map-wrap">
+    <svg id="map" role="img" aria-label="Türkiye illeri hava durumu haritası"></svg>
+    <div class="legend">
+      <div class="legend-title" id="legend-title"></div>
+      <div class="legend-bar" id="legend-bar"></div>
+      <div class="legend-ticks" id="legend-ticks"></div>
+    </div>
+  </div>
+
+  <aside>
+    <div id="detail"></div>
+    <div class="divider"></div>
+    <h3 id="ranking-title">Sıralama</h3>
+    <div id="ranking"></div>
+    <div class="stamp" id="stamp"></div>
+  </aside>
+</main>
+
+<div id="tooltip" hidden></div>
+
+<script src="map-data.js"></script>
+<script>
+/* ------------------------------------------------------------------ *
+ * Renk skalalari
+ * Sicaklik: diverging - 0 C'de notr gri (donma noktasi), soguk mavi /
+ *   sicak kirmizi. Koyu zeminde parlaklik sabit tutulur, sinyali hue ve
+ *   doygunluk tasir; doygunluk 0 C'de en dusuk, iki yana artar.
+ * Yagis / ruzgar: sequential, tek hue, sonuk -> parlak (koyu tema yonu).
+ * Esikler sabittir - renk gun icinde ayni anlami korusun diye veriye
+ *   gore dinamik olarak yeniden olceklenmez.
+ * ------------------------------------------------------------------ */
+const MODES = {
+  temp: {
+    label: 'Sıcaklık', unit: '°C', value: w => w.temp,
+    rank: ['En sıcak', 'En soğuk'],
+    stops: [[-20,'#3d91ff'],[-10,'#5b8fe0'],[0,'#8a8f99'],
+            [15,'#d0954f'],[30,'#e87048'],[45,'#f2503a']],
+  },
+  rain: {
+    label: 'Yağış', unit: 'mm', value: w => w.precip,
+    rank: ['En yağışlı', 'En kurak'],
+    stops: [[0,'#2f3b57'],[1,'#2c5687'],[5,'#2f7fbe'],[15,'#4fa8e0'],[30,'#8fd6ff']],
+  },
+  wind: {
+    label: 'Rüzgar', unit: 'km/s', value: w => w.wind,
+    rank: ['En rüzgarlı', 'En sakin'],
+    stops: [[0,'#332c50'],[10,'#463484'],[20,'#5f47ad'],[35,'#8570d4'],[50,'#b0a3f2']],
+  },
+};
+
+function mix(a, b, t) {
+  const parse = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+  const [r1,g1,b1] = parse(a), [r2,g2,b2] = parse(b);
+  const ch = (x,y) => Math.round(x + (y-x)*t).toString(16).padStart(2,'0');
+  return `#${ch(r1,r2)}${ch(g1,g2)}${ch(b1,b2)}`;
+}
+
+function colorFor(mode, v) {
+  if (v == null || Number.isNaN(v)) return null;      // null -> gri, "veri yok"
+  const s = MODES[mode].stops;
+  if (v <= s[0][0]) return s[0][1];
+  const last = s[s.length - 1];
+  if (v >= last[0]) return last[1];
+  for (let i = 0; i < s.length - 1; i++) {
+    if (v <= s[i+1][0]) {
+      const t = (v - s[i][0]) / (s[i+1][0] - s[i][0]);
+      return mix(s[i][1], s[i+1][1], t);
+    }
+  }
+  return last[1];
+}
+
+/* ------------------------------------------------------------------ *
+ * Veri katmani
+ * ------------------------------------------------------------------ */
+const API = 'https://api.open-meteo.com/v1/forecast';
+
+// Donen dizi, gonderilen koordinat sirasiyla ayni sirada gelir.
+// Esleme il ADI ile degil, SIRA (index) ile yapilir - ad sadece etiket.
+async function loadWeather(provinces) {
+  const params = new URLSearchParams({
+    latitude: provinces.map(p => p.lat).join(','),
+    longitude: provinces.map(p => p.lon).join(','),
+    current: 'temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code',
+    daily: 'temperature_2m_max,temperature_2m_min,precipitation_sum,' +
+           'precipitation_probability_max,wind_speed_10m_max,weather_code',
+    forecast_days: '7',
+    timezone: 'Europe/Istanbul',
+  });
+  const res = await fetch(`${API}?${params}`);
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  const raw = await res.json();
+  const list = Array.isArray(raw) ? raw : [raw];
+  if (list.length !== provinces.length) {
+    // Kaydirilmis veri yanlis ile baglanir - hic gostermemek daha iyi.
+    throw new Error(`beklenen ${provinces.length} sonuç, gelen ${list.length}`);
+  }
+  const out = new Map();
+  list.forEach((r, i) => {
+    const c = r.current, d = r.daily;
+    out.set(provinces[i].name, {
+      temp: c.temperature_2m,
+      humidity: c.relative_humidity_2m,
+      precip: c.precipitation,
+      wind: c.wind_speed_10m,
+      code: c.weather_code,
+      daily: d.time.map((t, j) => ({
+        date: t,
+        max: d.temperature_2m_max[j],
+        min: d.temperature_2m_min[j],
+        precipSum: d.precipitation_sum[j],
+        precipProb: d.precipitation_probability_max[j],
+        windMax: d.wind_speed_10m_max[j],
+        code: d.weather_code[j],
+      })),
+    });
+  });
+  return out;
+}
+
+// WMO hava kodu -> [ikon, aciklama]
+function describe(code) {
+  if (code == null) return ['·', '—'];
+  if (code === 0) return ['☀️', 'Açık'];
+  if (code <= 2)  return ['🌤️', 'Parçalı bulutlu'];
+  if (code === 3) return ['☁️', 'Bulutlu'];
+  if (code <= 48) return ['🌫️', 'Puslu'];
+  if (code <= 57) return ['🌦️', 'Çisenti'];
+  if (code <= 67) return ['🌧️', 'Yağmurlu'];
+  if (code <= 77) return ['🌨️', 'Karlı'];
+  if (code <= 82) return ['🌧️', 'Sağanak'];
+  if (code <= 86) return ['🌨️', 'Kar sağanağı'];
+  return ['⛈️', 'Gök gürültülü'];
+}
+
+/* ------------------------------------------------------------------ *
+ * State + render
+ * ------------------------------------------------------------------ */
+const state = { mode: 'temp', weather: null, selected: null, error: null, stamp: null };
+
+const svg = document.getElementById('map');
+const tip = document.getElementById('tooltip');
+const paths = new Map();                 // il adi -> <path>
+
+function renderMap() {
+  svg.setAttribute('viewBox', window.TR_VIEWBOX);
+  const NS = 'http://www.w3.org/2000/svg';
+  for (const p of window.TR_PROVINCES) {
+    const el = document.createElementNS(NS, 'path');
+    el.setAttribute('d', p.path);
+    el.setAttribute('class', 'province');
+    el.dataset.name = p.name;
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = p.name;
+    el.appendChild(title);
+    svg.appendChild(el);
+    paths.set(p.name, el);
+  }
+}
+
+function renderColors() {
+  for (const [name, el] of paths) {
+    const w = state.weather && state.weather.get(name);
+    const col = w ? colorFor(state.mode, MODES[state.mode].value(w)) : null;
+    el.style.fill = col || '';            // bos -> CSS'teki gri
+  }
+  renderLegend();
+}
+
+function renderLegend() {
+  const m = MODES[state.mode];
+  document.getElementById('legend-title').textContent = `${m.label} (${m.unit})`;
+  const bar = document.getElementById('legend-bar');
+  const ticks = document.getElementById('legend-ticks');
+  const lo = m.stops[0][0], hi = m.stops[m.stops.length - 1][0];
+  const STEPS = 60;
+  bar.innerHTML = Array.from({ length: STEPS }, (_, i) => {
+    const v = lo + (hi - lo) * (i / (STEPS - 1));
+    return `<i style="background:${colorFor(state.mode, v)}"></i>`;
+  }).join('');
+  ticks.innerHTML = m.stops.map(s => {
+    const pct = ((s[0] - lo) / (hi - lo)) * 100;
+    return `<span style="left:${pct}%">${s[0]}</span>`;
+  }).join('');
+}
+
+function selectProvince(name) {
+  state.selected = name;
+  for (const [n, el] of paths) el.classList.toggle('selected', n === name);
+  renderDetail();
+}
+
+function renderDetail() {
+  const box = document.getElementById('detail');
+  if (!state.selected) {
+    box.innerHTML = '<h2>Bir il seçin</h2><p class="muted">Haritada bir ilin üzerine gelin '
+                  + 'ya da tıklayarak 7 günlük tahmini görün.</p>';
+    return;
+  }
+  const w = state.weather && state.weather.get(state.selected);
+  if (!w) {
+    box.innerHTML = `<h2>${state.selected}</h2><p class="muted">Bu il için veri yok.</p>`;
+    return;
+  }
+  const [icon, desc] = describe(w.code);
+  const days = w.daily.map((d, i) => {
+    const [ic] = describe(d.code);
+    const label = i === 0 ? 'Bugün'
+      : new Date(d.date + 'T00:00:00').toLocaleDateString('tr-TR', { weekday: 'long' });
+    return `<li>
+      <span class="day">${label}</span>
+      <span>${ic}</span>
+      <span class="hi">${Math.round(d.max)}°</span>
+      <span class="lo">${Math.round(d.min)}°</span>
+      <span class="cell">%${d.precipProb ?? 0}</span>
+      <span class="cell">${Math.round(d.windMax)} km/s</span>
+    </li>`;
+  }).join('');
+  box.innerHTML = `
+    <h2>${state.selected}</h2>
+    <div class="now">
+      <span class="icon">${icon}</span>
+      <span class="temp">${Math.round(w.temp)}°C</span>
+      <span class="desc">${desc}</span>
+    </div>
+    <div class="now-grid">
+      <div>Nem<b>${w.humidity}%</b></div>
+      <div>Yağış<b>${w.precip} mm</b></div>
+      <div>Rüzgar<b>${Math.round(w.wind)} km/s</b></div>
+    </div>
+    <h3>7 günlük tahmin</h3>
+    <ul class="forecast">${days}</ul>`;
+}
+
+function renderRanking() {
+  const box = document.getElementById('ranking');
+  const m = MODES[state.mode];
+  document.getElementById('ranking-title').textContent = `${m.label} sıralaması`;
+  if (!state.weather) { box.innerHTML = '<p class="muted">—</p>'; return; }
+  const rows = window.TR_PROVINCES
+    .map(p => ({ name: p.name, v: m.value(state.weather.get(p.name) || {}) }))
+    .filter(r => r.v != null && !Number.isNaN(r.v))
+    .sort((a, b) => b.v - a.v);
+  const [hiLabel, loLabel] = m.rank;
+  const list = rs => rs.map(r =>
+    `<li data-name="${r.name}"><span>${r.name}</span><b>${r.v}${m.unit}</b></li>`).join('');
+  box.innerHTML = `
+    <div><h4>${hiLabel}</h4><ol>${list(rows.slice(0, 5))}</ol></div>
+    <div><h4>${loLabel}</h4><ol>${list(rows.slice(-5).reverse())}</ol></div>`;
+  box.querySelectorAll('li').forEach(li =>
+    li.onclick = () => selectProvince(li.dataset.name));
+}
+
+function renderError() {
+  const bar = document.getElementById('error-bar');
+  if (!state.error) { bar.hidden = true; return; }
+  bar.innerHTML = `<span>Hava verisi alınamadı (${state.error}). Harita gri gösteriliyor.</span>
+                   <button id="retry">Tekrar dene</button>`;
+  bar.hidden = false;
+  document.getElementById('retry').onclick = e => { e.target.disabled = true; refresh(); };
+}
+
+function renderStamp() {
+  document.getElementById('stamp').textContent = state.stamp
+    ? `Son güncelleme ${state.stamp} · veri: Open-Meteo`
+    : 'veri: Open-Meteo';
+}
+
+/* ------------------------------------------------------------------ *
+ * Etkilesim
+ * ------------------------------------------------------------------ */
+svg.addEventListener('mousemove', e => {
+  const name = e.target.dataset && e.target.dataset.name;
+  if (!name) { tip.hidden = true; return; }
+  const w = state.weather && state.weather.get(name);
+  tip.innerHTML = w
+    ? `<strong>${name}</strong>
+       <div class="row"><span>Sıcaklık</span><b>${Math.round(w.temp)}°C</b></div>
+       <div class="row"><span>Nem</span><b>${w.humidity}%</b></div>
+       <div class="row"><span>Yağış</span><b>${w.precip} mm</b></div>
+       <div class="row"><span>Rüzgar</span><b>${Math.round(w.wind)} km/s</b></div>`
+    : `<strong>${name}</strong><div class="row muted">veri yok</div>`;
+  tip.hidden = false;
+  // kenara yakinsa imlecin diger tarafina gec
+  const r = tip.getBoundingClientRect();
+  const x = e.clientX + 16 + r.width > window.innerWidth ? e.clientX - 16 - r.width : e.clientX + 16;
+  const y = e.clientY + 16 + r.height > window.innerHeight ? e.clientY - 16 - r.height : e.clientY + 16;
+  tip.style.left = Math.max(4, x) + 'px';
+  tip.style.top = Math.max(4, y) + 'px';
+});
+svg.addEventListener('mouseleave', () => { tip.hidden = true; });
+
+svg.addEventListener('click', e => {
+  const name = e.target.dataset && e.target.dataset.name;
+  if (name) selectProvince(name);
+});
+
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.onclick = () => {
+    state.mode = btn.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+    renderColors(); renderRanking();
+  };
+});
+
+// Turkce karakter normalizasyonu: "istanbul" yazinca "Istanbul" bulunsun
+const fold = s => s.toLocaleLowerCase('tr')
+  .replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g')
+  .replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a');
+
+const input = document.getElementById('search');
+const results = document.getElementById('search-results');
+
+input.addEventListener('input', () => {
+  const q = fold(input.value.trim());
+  results.innerHTML = '';
+  if (!q) { results.hidden = true; return; }
+  const hits = window.TR_PROVINCES.filter(p => fold(p.name).includes(q)).slice(0, 8);
+  if (!hits.length) { results.hidden = true; return; }
+  for (const p of hits) {
+    const li = document.createElement('li');
+    li.textContent = p.name;
+    li.onclick = () => { selectProvince(p.name); input.value = ''; results.hidden = true; };
+    results.appendChild(li);
+  }
+  results.hidden = false;
+});
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && results.firstChild) results.firstChild.click();
+  if (e.key === 'Escape') { input.value = ''; results.hidden = true; }
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search')) results.hidden = true;
+});
+
+/* ------------------------------------------------------------------ *
+ * Baslangic
+ * ------------------------------------------------------------------ */
+async function refresh() {
+  state.error = null;
+  renderError();
+  try {
+    state.weather = await loadWeather(window.TR_PROVINCES);
+    state.stamp = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  } catch (err) {
+    state.error = err.message;
+    state.weather = null;
+    state.stamp = null;
+  }
+  renderColors(); renderRanking(); renderDetail(); renderError(); renderStamp();
+}
+
+renderMap();                 // harita hemen cizilir, veriyi beklemez
+renderColors();
+renderDetail();
+renderStamp();
+refresh();
+</script>
+</body>
+</html>

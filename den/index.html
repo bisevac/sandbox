@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ev Künyesi — İnteraktif Ev ve Eşya Rehberi</title>
+
+<style>
+  :root{
+    --paper:#E6E7E1;
+    --paper-2:#DDDFD7;
+    --card:#F0F1EC;
+    --ink:#22282A;
+    --ink-2:#525E60;
+    --line:#A6B1AD;
+    --grid:#C9D0CB;
+    --accent:#256B64;
+    --accent-soft:#BCD6D0;
+    --clay:#B0563C;
+    --clay-2:#C87C5F;
+    --wood:#8B5A34;
+    --wood-2:#B98B5A;
+    --beige:#D8C6A6;
+    --beige-2:#C2AC88;
+    --glass:#A2C0C6;
+    --screen:#232A2D;
+    --shadow:rgba(34,40,42,.14);
+
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14181A;--paper-2:#1B2123;--card:#1E2426;--ink:#E7EAE7;--ink-2:#9DACA9;
+      --line:#3D4A48;--grid:#252E30;--accent:#74C2B5;--accent-soft:#22403C;
+      --clay:#BC6144;--clay-2:#8F4832;--wood:#7A5030;--wood-2:#A87E51;
+      --beige:#C4B08D;--beige-2:#9C8A6B;--glass:#4C6D74;--screen:#0E1214;
+      --shadow:rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#14181A;--paper-2:#1B2123;--card:#1E2426;--ink:#E7EAE7;--ink-2:#9DACA9;
+    --line:#3D4A48;--grid:#252E30;--accent:#74C2B5;--accent-soft:#22403C;
+    --clay:#BC6144;--clay-2:#8F4832;--wood:#7A5030;--wood-2:#A87E51;
+    --beige:#C4B08D;--beige-2:#9C8A6B;--glass:#4C6D74;--screen:#0E1214;
+    --shadow:rgba(0,0,0,.5);
+  }
+  :root[data-theme="light"]{
+    --paper:#E6E7E1;--paper-2:#DDDFD7;--card:#F0F1EC;--ink:#22282A;--ink-2:#525E60;
+    --line:#A6B1AD;--grid:#C9D0CB;--accent:#256B64;--accent-soft:#BCD6D0;
+    --clay:#B0563C;--clay-2:#C87C5F;--wood:#8B5A34;--wood-2:#B98B5A;
+    --beige:#D8C6A6;--beige-2:#C2AC88;--glass:#A2C0C6;--screen:#232A2D;
+    --shadow:rgba(34,40,42,.14);
+  }
+
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 64px}
+
+  header.top{
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+    gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-2);margin:0 0 6px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,42px);
+    line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em;
+  }
+  .sub{margin:6px 0 0;color:var(--ink-2);max-width:52ch;font-size:15px}
+
+  .tabs{display:flex;gap:6px;background:var(--paper-2);border:1px solid var(--line);border-radius:2px;padding:4px}
+  .tabs button{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    background:none;border:0;color:var(--ink-2);padding:8px 14px;cursor:pointer;border-radius:1px;
+  }
+  .tabs button[aria-selected="true"]{background:var(--accent);color:var(--paper)}
+  :root[data-theme="dark"] .tabs button[aria-selected="true"],
+  .tabs button[aria-selected="true"]{color:#F3F5F2}
+  @media (prefers-color-scheme:dark){.tabs button[aria-selected="true"]{color:#0F1315}}
+  :root[data-theme="dark"] .tabs button[aria-selected="true"]{color:#0F1315}
+  :root[data-theme="light"] .tabs button[aria-selected="true"]{color:#F3F5F2}
+  .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:26px;margin-top:24px;align-items:start}
+  @media (max-width:940px){.layout{grid-template-columns:1fr}}
+
+  .stage{
+    position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:2px;
+    box-shadow:0 1px 0 var(--shadow);
+  }
+  .stage svg{display:block;width:100%;height:auto}
+  .view[hidden]{display:none}
+  .stage__foot{
+    display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  }
+
+  .hot{cursor:help}
+  .hot:focus{outline:none}
+  .dimmed .hot:not(.on){opacity:.34}
+  .hot,.dimmed .hot{transition:opacity .16s ease}
+
+  .tip{
+    position:absolute;z-index:5;pointer-events:none;opacity:0;transform:translateY(4px);
+    transition:opacity .13s ease,transform .13s ease;
+    background:var(--ink);color:var(--paper);padding:8px 11px;border-radius:2px;
+    max-width:230px;box-shadow:0 6px 18px var(--shadow);
+  }
+  .tip.show{opacity:1;transform:translateY(0)}
+  .tip b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.25}
+  .tip span{display:block;font-size:12.5px;line-height:1.45;opacity:.82;margin-top:3px}
+  .tip i{
+    display:block;font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.12em;
+    text-transform:uppercase;margin-top:6px;opacity:.6;
+  }
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:2px;padding:20px;
+    position:sticky;top:22px;box-shadow:0 1px 0 var(--shadow);
+  }
+  @media (max-width:940px){.panel{position:static}}
+  .empty p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .empty .key{
+    font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:1px 5px;border-radius:2px;color:var(--ink);
+  }
+  .card h2{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em}
+  .lede{margin:0 0 18px;font-size:15px;color:var(--ink)}
+  .panel section{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .panel h3{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;font-weight:600;
+  }
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+  .chips li{
+    font-family:var(--mono);font-size:11.5px;background:var(--paper-2);border:1px solid var(--line);
+    padding:3px 8px;border-radius:2px;color:var(--ink);
+  }
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:9px}
+  ol.steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:14px;line-height:1.5}
+  ol.steps li::before{
+    content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;
+    color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums;
+  }
+  .pinbar{
+    display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  }
+  .pinbar button{
+    font:inherit;background:none;border:1px solid var(--line);color:var(--ink-2);
+    padding:4px 8px;border-radius:2px;cursor:pointer;
+  }
+  .pinbar button:hover{border-color:var(--accent);color:var(--accent)}
+  .pinbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .pinbar[data-pinned="true"] .state{color:var(--accent)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Ev künyesi &middot; ölçekli çizim</p>
+      <h1>Bir ev, on üç parça</h1>
+      <p class="sub">Çizimdeki her parçanın üzerine gelin: adı, ne işe yaradığı, hangi malzemelerden ve nasıl yapıldığı sağdaki künyeye düşer.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Görünüm">
+      <button role="tab" id="tab-dis" aria-controls="view-dis" aria-selected="true">Dış görünüm</button>
+      <button role="tab" id="tab-ic" aria-controls="view-ic" aria-selected="false">İç mekân</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="stage" id="stage">
+
+      <!-- ============ DIŞ GÖRÜNÜM ============ -->
+      <div class="view" id="view-dis" role="tabpanel" aria-labelledby="tab-dis">
+        <svg viewBox="0 0 800 550" role="img" aria-label="Çatısı, bacası, kapısı ve iki penceresi olan ev çizimi">
+          <defs>
+            <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+              <path d="M25 0V25H0" fill="none" stroke="var(--grid)" stroke-width="1"/>
+            </pattern>
+            <pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse">
+              <rect width="60" height="30" fill="var(--clay-2)"/>
+              <path d="M0 15h60M0 0h60M30 0v15M0 15v15M60 15v15" fill="none" stroke="var(--paper-2)" stroke-width="2" opacity=".55"/>
+            </pattern>
+            <pattern id="tile" width="26" height="18" patternUnits="userSpaceOnUse">
+              <rect width="26" height="18" fill="var(--clay)"/>
+              <path d="M0 18h26M13 0v18" fill="none" stroke="#00000030" stroke-width="2"/>
+            </pattern>
+          </defs>
+
+          <rect width="800" height="550" fill="url(#grid)" opacity=".65"/>
+          <path d="M0 470h800" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+          <path d="M410 470l-16 60h48z" fill="var(--line)" opacity=".3"/>
+          <g stroke="var(--accent)" stroke-width="2" fill="none" opacity=".45">
+            <path d="M92 470v-22M76 470c0-14 8-20 16-24M108 470c0-12-8-16-16-20"/>
+            <path d="M700 470v-18M686 470c0-12 7-16 14-20M714 470c0-10-7-14-14-18"/>
+          </g>
+
+          <!-- BACA (çatının arkasında) -->
+          <g class="hot" data-item="baca" data-halo="494,120,66,66" tabindex="0" role="button" aria-label="Baca">
+            <rect x="505" y="132" width="44" height="86" fill="url(#brick)"/>
+            <rect x="505" y="132" width="44" height="86" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+            <rect x="498" y="124" width="58" height="12" fill="var(--ink-2)" stroke="var(--ink)" stroke-width="2.5"/>
+            <g class="smoke" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-linecap="round" opacity=".55">
+              <path d="M527 116c-10-8 8-14 0-24s10-16 2-24"/>
+            </g>
+          </g>
+
+          <!-- DUVAR -->
+          <g class="hot" data-item="duvar" tabindex="0" role="button" aria-label="Tuğla duvar">
+            <rect x="190" y="250" width="420" height="220" fill="url(#brick)"/>
+            <rect x="190" y="250" width="420" height="220" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          </g>
+
+          <!-- ÇATI -->
+          <g class="hot" data-item="cati" tabindex="0" role="button" aria-label="Kiremitli çatı">
+            <path d="M400 118 640 258H160Z" fill="url(#tile)"/>
+            <path d="M400 118 640 258H160Z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="152" y="254" width="496" height="16" rx="2" fill="var(--wood-2)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M400 118v0" />
+          </g>
+
+          <!-- PENCERE SOL -->
+          <g class="hot" data-item="pencere" tabindex="0" role="button" aria-label="Sol pencere">
+            <rect x="228" y="292" width="98" height="84" fill="var(--glass)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M277 292v84M228 334h98" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M236 368l30-68M252 368l30-68" stroke="#FFFFFF" stroke-width="4" opacity=".35"/>
+            <rect x="220" y="376" width="114" height="10" rx="2" fill="var(--wood-2)" stroke="var(--ink)" stroke-width="3"/>
+          </g>
+
+          <!-- PENCERE SAĞ -->
+          <g class="hot" data-item="pencere" tabindex="0" role="button" aria-label="Sağ pencere">
+            <rect x="474" y="292" width="98" height="84" fill="var(--glass)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M523 292v84M474 334h98" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M482 368l30-68M498 368l30-68" stroke="#FFFFFF" stroke-width="4" opacity=".35"/>
+            <rect x="466" y="376" width="114" height="10" rx="2" fill="var(--wood-2)" stroke="var(--ink)" stroke-width="3"/>
+          </g>
+
+          <!-- KAPI -->
+          <g class="hot" data-item="kapi" tabindex="0" role="button" aria-label="Giriş kapısı">
+            <rect x="358" y="424" width="88" height="46" fill="var(--line)" opacity=".45"/>
+            <path d="M366 344h68a10 10 0 0 1 10 10v116h-88V354a10 10 0 0 1 10-10Z" fill="var(--wood)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="374" y="364" width="52" height="40" rx="3" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".6"/>
+            <rect x="374" y="416" width="52" height="40" rx="3" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".6"/>
+            <circle cx="431" cy="410" r="5" fill="var(--ink-2)" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+
+          <g font-family="var(--mono)" font-size="10" fill="var(--ink-2)" letter-spacing="1.5">
+            <path d="M150 500h500M150 494v12M650 494v12" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+            <text x="400" y="516" text-anchor="middle">CEPHE — 6 PARÇA</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ============ İÇ MEKÂN ============ -->
+      <div class="view" id="view-ic" role="tabpanel" aria-labelledby="tab-ic" hidden>
+        <svg viewBox="0 0 800 550" role="img" aria-label="Oturma odası: solda televizyon, ortada bej koltuk, sağda dört sandalyeli masa">
+          <defs>
+            <pattern id="parke" width="72" height="20" patternUnits="userSpaceOnUse">
+              <rect width="72" height="20" fill="var(--wood-2)"/>
+              <path d="M0 20h72M36 0v20" fill="none" stroke="var(--wood)" stroke-width="1.6" opacity=".55"/>
+            </pattern>
+            <g id="sandalye">
+              <rect x="-26" y="-98" width="52" height="54" rx="6" fill="var(--wood)" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M-14-88v34M0-88v34M14-88v34" stroke="var(--ink)" stroke-width="2" opacity=".45"/>
+              <rect x="-31" y="-46" width="62" height="14" rx="4" fill="var(--wood-2)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="-27" y="-33" width="9" height="33" rx="2" fill="var(--wood)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="18" y="-33" width="9" height="33" rx="2" fill="var(--wood)" stroke="var(--ink)" stroke-width="3"/>
+            </g>
+          </defs>
+
+          <rect width="800" height="550" fill="url(#grid)" opacity=".65"/>
+
+          <!-- tavan -->
+          <path d="M30 20h740l-155 88H185Z" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1.5"/>
+
+          <!-- ZEMİN -->
+          <g class="hot" data-item="zemin" tabindex="0" role="button" aria-label="Laminat parke zemin">
+            <path d="M30 530 185 404h430l155 126Z" fill="url(#parke)"/>
+            <path d="M30 530 185 404h430l155 126Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+          </g>
+
+          <!-- İÇ DUVAR (arka + yan) -->
+          <g class="hot" data-item="icduvar" tabindex="0" role="button" aria-label="İç duvar">
+            <path d="M185 108h430v296H185Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M30 20 185 108v296L30 530Z" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M770 20 615 108v296l155 126Z" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M185 396h430" stroke="var(--line)" stroke-width="4"/>
+          </g>
+
+          <!-- TELEVİZYON (sol duvarda) -->
+          <g class="hot" data-item="tv" tabindex="0" role="button" aria-label="Televizyon">
+            <path d="M42 155 108 169v129L42 313Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M50 167 100 178v109L50 301Z" fill="var(--screen)"/>
+            <path d="M56 186l38 8M56 206l38 8M56 226l26 5" stroke="var(--accent)" stroke-width="4" opacity=".55"/>
+            <path d="M100 178 50 301" stroke="#FFFFFF" stroke-width="10" opacity=".07"/>
+          </g>
+
+          <!-- BEJ KOLTUK -->
+          <g class="hot" data-item="koltuk" tabindex="0" role="button" aria-label="Bej koltuk">
+            <rect x="208" y="292" width="100" height="80" rx="14" fill="var(--beige)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M228 306h60" stroke="var(--beige-2)" stroke-width="4"/>
+            <rect x="190" y="332" width="24" height="66" rx="11" fill="var(--beige-2)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="302" y="332" width="24" height="66" rx="11" fill="var(--beige-2)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="200" y="358" width="116" height="38" rx="9" fill="var(--beige)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M258 360v34" stroke="var(--beige-2)" stroke-width="3"/>
+            <rect x="206" y="394" width="11" height="18" rx="2" fill="var(--wood)" stroke="var(--ink)" stroke-width="2.5"/>
+            <rect x="299" y="394" width="11" height="18" rx="2" fill="var(--wood)" stroke="var(--ink)" stroke-width="2.5"/>
+          </g>
+
+          <!-- arka sandalyeler -->
+          <g class="hot" data-item="sandalye" tabindex="0" role="button" aria-label="Sandalye, arka sol">
+            <use href="#sandalye" transform="translate(432 356) scale(.86)"/>
+          </g>
+          <g class="hot" data-item="sandalye" tabindex="0" role="button" aria-label="Sandalye, arka sağ">
+            <use href="#sandalye" transform="translate(532 356) scale(.86)"/>
+          </g>
+
+          <!-- MASA -->
+          <g class="hot" data-item="masa" tabindex="0" role="button" aria-label="Yuvarlak yemek masası">
+            <path d="M462 372h36l12 60h-60Z" fill="var(--wood)" stroke="var(--ink)" stroke-width="3"/>
+            <ellipse cx="480" cy="436" rx="54" ry="14" fill="var(--wood-2)" stroke="var(--ink)" stroke-width="3"/>
+            <ellipse cx="480" cy="362" rx="115" ry="42" fill="var(--wood)" stroke="var(--ink)" stroke-width="3"/>
+            <ellipse cx="480" cy="352" rx="115" ry="42" fill="var(--wood-2)" stroke="var(--ink)" stroke-width="3"/>
+            <ellipse cx="480" cy="352" rx="94" ry="31" fill="none" stroke="var(--wood)" stroke-width="2" opacity=".5"/>
+          </g>
+
+          <!-- ön sandalyeler -->
+          <g class="hot" data-item="sandalye" tabindex="0" role="button" aria-label="Sandalye, ön sol">
+            <use href="#sandalye" transform="translate(408 468)"/>
+          </g>
+          <g class="hot" data-item="sandalye" tabindex="0" role="button" aria-label="Sandalye, ön sağ">
+            <use href="#sandalye" transform="translate(552 468)"/>
+          </g>
+
+          <g font-family="var(--mono)" font-size="10" fill="var(--ink-2)" letter-spacing="1.5">
+            <text x="400" y="20" text-anchor="middle">OTURMA ODASI — 7 PARÇA</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tip" id="tip" aria-hidden="true"></div>
+      <div class="stage__foot">
+        <span>Ölçek 1:50 &middot; şematik</span>
+        <span id="foot-hint">İmleci bir parçanın üzerine getir</span>
+      </div>
+    </div>
+
+    <aside class="panel" aria-live="polite">
+      <div class="empty" id="empty">
+        <p class="eyebrow">Künye</p>
+        <p>Çizimde bir parçanın üzerine gelin. Sabitlemek için tıklayın, bırakmak için <span class="key">Esc</span>. Klavyeyle <span class="key">Tab</span> ile de gezinebilirsiniz.</p>
+      </div>
+
+      <article class="card" id="card" hidden>
+        <p class="eyebrow" id="c-kat"></p>
+        <h2 id="c-ad"></h2>
+        <p class="lede" id="c-islev"></p>
+        <section>
+          <h3>Hangi malzemelerden</h3>
+          <ul class="chips" id="c-malz"></ul>
+        </section>
+        <section>
+          <h3>Nasıl yapılır</h3>
+          <ol class="steps" id="c-adim"></ol>
+        </section>
+        <div class="pinbar" id="pinbar" data-pinned="false">
+          <span class="state" id="pin-state">Takip ediyor</span>
+          <button type="button" id="pin-btn">Sabitle</button>
+        </div>
+      </article>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DB = {
+    cati:{
+      ad:"Çatı", kat:"Kabuk · kiremit kaplama",
+      mini:"Yağmuru, karı ve güneşi evden uzak tutar.",
+      islev:"Evin şemsiyesi. Eğimi sayesinde suyu üzerinde tutmaz, oluğa yönlendirir; aynı zamanda ısı yalıtımının en üst katmanıdır.",
+      malz:["Kil kiremit","Ahşap mertek","OSB/tahta kaplama","Bitümlü su yalıtım örtüsü","Ahşap lata","Galvaniz çivi"],
+      adim:["Duvarların üstüne ahşap mertekler eğimli biçimde oturtulup iskelet kurulur.","Merteklerin üzerine tahta veya OSB kaplama çakılır.","Kaplamanın üstüne bitümlü su yalıtım örtüsü serilir.","Kiremitlerin oturacağı yatay latalar çakılır.","Kiremitler alttan üste, her sıra üstündekinin altına binecek şekilde dizilir.","Tepedeki mahya kiremitleri harçla sabitlenir."]
+    },
+    baca:{
+      ad:"Baca", kat:"Tesisat · duman kanalı",
+      mini:"Soba ve şömine gazlarını dışarı atar.",
+      islev:"Yakma sonucu çıkan sıcak gazları — özellikle zehirli karbonmonoksiti — evden dışarı taşır. Sıcak gaz hafif olduğu için yukarı çıkar; bu doğal çekiş ateşe temiz hava da getirir.",
+      malz:["Tuğla veya prefabrik beton","Refrakter (ateş tuğlası) iç kanal","Çimento harcı","Kurşun/metal su yakası","Paslanmaz baca şapkası"],
+      adim:["Soba ya da şömine çıkışından çatıya kadar dikey bir kanal örülür.","İç yüzey yüksek sıcaklığa dayanan refrakter tuğla veya şamot boru ile kaplanır.","Bacanın çatıyı kestiği yere metal su sızdırmazlık yakası yapılır.","Baca, çatı sırtından en az 50–80 cm yukarı çıkarılır ki çekiş bozulmasın.","Üstüne yağmuru ve kuşları engelleyen şapka takılır."]
+    },
+    kapi:{
+      ad:"Giriş Kapısı", kat:"Doğrama · ahşap kanat",
+      mini:"Girip çıkmayı sağlar, kapanınca güvenlik sınırı olur.",
+      islev:"Duvardaki kontrollü delik. Açıkken geçiş verir, kapalıyken kilidiyle güvenlik, contasıyla ses–ısı–toz bariyeri kurar.",
+      malz:["Masif ahşap veya ahşap kaplı panel","Ahşap kasa ve pervaz","Üç adet menteşe","Silindirli kilit ve karşılık","Kapı kolu","Lastik conta"],
+      adim:["Duvar boşluğuna kapı kasası su terazisiyle düşey biçimde sabitlenir.","Kanat, ahşap çerçeve içine dolgu panel yerleştirilip preslenerek üretilir.","Yüzey zımparalanır, astar ve boya/vernik atılır.","Menteşe yuvaları oyulur, kanat kasaya asılır.","Kilit ve kol montajı yapılıp kapanma ayarı verilir.","Kasa çevresi contalanıp pervazla kapatılır."]
+    },
+    pencere:{
+      ad:"Pencere", kat:"Doğrama · çift cam ünitesi",
+      mini:"Işık ve hava alır, ısıyı içeride tutar.",
+      islev:"Duvarı kırmadan gün ışığı ve temiz hava getirir. İki cam arasındaki gaz dolgusu ısının ve gürültünün geçişini büyük ölçüde keser.",
+      malz:["İki tabaka float cam","Argon gazı dolgusu","Nem emici (desikant) ara çıta","PVC veya ahşap doğrama","Çelik güçlendirme profili","EPDM conta","İspanyolet mekanizması"],
+      adim:["Doğrama profilleri 45° kesilip köşelerden kaynatılır ya da geçmelenir.","Profilin içine çelik takviye geçirilerek kanat sağlamlaştırılır.","İki cam, nem emici dolgulu ara çıtayla birleştirilir; kenarı sızdırmaz macunla kapatılır ve araya argon basılır.","Cam ünitesi kanata takozlanarak yerleştirilir, cam çıtası ve contayla sıkıştırılır.","Menteşe ve ispanyolet montajı yapılır.","Kanat duvara köşebentle sabitlenir, çevresi poliüretan köpük ve mastikle yalıtılır."]
+    },
+    duvar:{
+      ad:"Tuğla Duvar", kat:"Taşıyıcı kabuk · örgü",
+      mini:"Çatıyı taşır, içeriyi dışarıdan ayırır.",
+      islev:"Üstündeki çatının yükünü temele aktarır ve evi dış hava, gürültü, toz ile rüzgârdan ayıran kalın sınırı kurar. Yalıtımla birlikte iç sıcaklığı sabit tutar.",
+      malz:["Delikli kil tuğla","Çimento–kum harcı","Isı yalıtım plakası (EPS/taşyünü)","Sıva filesi","Kaba ve ince sıva","Dış cephe boyası"],
+      adim:["Temel üzerine hizalama ipi çekilip ilk sıra harç serilir.","Tuğlalar, dikey derzler şaşırtmalı gelecek şekilde sıra sıra örülür.","Her sırada su terazisi ve şahmerdan ipiyle düşeylik kontrol edilir.","Dış yüze ısı yalıtım plakaları yapıştırılıp dübellenir.","Üzerine file çekilip sıva uygulanır.","Astar ve dış cephe boyası ile bitirilir."]
+    },
+    tv:{
+      ad:"Televizyon", kat:"Elektronik · LED arkadan aydınlatmalı LCD",
+      mini:"Sinyali saniyede onlarca kez yenilenen görüntüye çevirir.",
+      islev:"Odanın ortak ekranı: yayın ya da internet sinyalini renkli görüntüye dönüştürür. Sol duvara asılı olduğu için koltuktan ve masadan aynı anda görünür.",
+      malz:["LCD panel (sıvı kristal + polarize filmler)","LED aydınlatma şeridi","Difüzör film tabakaları","RGB renk filtresi","T-CON ve anakart","Güç kartı","Hoparlör","Alüminyum/plastik kasa"],
+      adim:["İki cam katman arasına sıvı kristal doldurulur ve arkasına ince film transistör (TFT) matrisi işlenir.","Panelin arkasına LED şerit ve ışığı eşit yayan difüzör filmler dizilir.","Her piksele denk gelecek şekilde kırmızı–yeşil–mavi renk filtresi hizalanır.","Panel, şerit kablolarla sinyali piksellere çeviren T-CON kartına bağlanır.","Anakart, güç katı ve hoparlörler kasaya monte edilir.","Kasa kapatılır, fabrikada renk ve parlaklık kalibrasyonu yapılır."]
+    },
+    koltuk:{
+      ad:"Bej Koltuk", kat:"Mobilya · tek kişilik döşemeli",
+      mini:"Uzun süre yaslanarak oturmak için; sırtı ve kolları destekler.",
+      islev:"Vücut ağırlığını geniş bir yüzeye yayıp bası noktalarını dağıtır. Televizyon ile masanın arasında durduğu için hem ekrana hem sofra sohbetine dönük tek noktadır.",
+      malz:["Kayın masif iskelet","Elastik jüt kolan","Yüksek yoğunluklu sünger (28–35 kg/m³)","Elyaf (dakron) tabaka","Bej keten–polyester döşemelik kumaş","Zımba teli","Ahşap ayak"],
+      adim:["Kurutulmuş kayın kereste kesilip iskelet zıvana, tutkal ve vidayla birleştirilir.","Oturma alanına elastik kolanlar veya nervürlü yaylar gerilir.","Süngerler kalıba göre kesilip iskelete yapıştırılır.","Yumuşak geçiş için üzerine elyaf tabaka sarılır.","Kumaş kalıptan kesilip dikilir, iskelete gergin biçimde zımbalanır.","Ayaklar takılır; dikiş hizası ve gerginlik kontrol edilir."]
+    },
+    masa:{
+      ad:"Yuvarlak Masa", kat:"Mobilya · kaideli yemek masası",
+      mini:"Yemek, çalışma ve oyun için ortak düz yüzey.",
+      islev:"Dört kişiyi aynı yüksekliğe ve aynı mesafeye getirir. Yuvarlak olması baş köşe yaratmaz, herkes birbirini görür ve sivri köşe darbesi olmaz.",
+      malz:["MDF tabla + meşe kaplama (ya da masif meşe)","Kenar bandı","Torna edilmiş ahşap kaide","Metal bağlantı flanşı","Gömme vida","Su bazlı vernik","Keçe takoz"],
+      adim:["Tabla CNC ile dairesel olarak kesilir.","Yüzeye ahşap kaplama preslenir, kenara bant veya masif çıta çekilir.","Zımpara, astar ve iki–üç kat vernik uygulanır.","Kaide ve ayaklar tornada şekillendirilir.","Kaide, metal flanş ve gömme vidalarla tablanın altına sabitlenir.","Terazi kontrolü yapılır, ayak altlarına keçe takoz yapıştırılır."]
+    },
+    sandalye:{
+      ad:"Sandalye", kat:"Mobilya · dört adet, masa çevresi",
+      mini:"Ağırlığı dört ayağa dağıtıp masa yüksekliğinde oturtur.",
+      islev:"Oturağı kalça yüksekliğini, arkalığı belin duruşunu ayarlar. Dördünün masayı çevrelemesi tek başına bir yüzeyi bir sohbet düzenine çevirir.",
+      malz:["Kayın masif ayak ve arkalık","Kontrplak oturak","Sünger dolgu","Döşeme kumaşı","Ahşap tutkalı","Zıvana ve gömme vida","Ayak keçesi"],
+      adim:["Kayın çubuklar ölçüsünde kesilir; arkalığa buhar ve presle hafif kavis verilir.","Zıvana delikleri açılıp ayaklar, kayıtlar ve arkalık tutkalla birleştirilir, kelepçeyle preslenir.","Kontrplak oturak süngerlenip kumaşla kaplanır ve alttan zımbalanır.","Oturak iskelete vidalanır.","Zımpara ve vernik/boya uygulanır.","Ayak altlarına keçe takılıp sallanma kontrolü yapılır."]
+    },
+    zemin:{
+      ad:"Laminat Parke Zemin", kat:"Kaplama · yüzen döşeme",
+      mini:"Yürünen yüzeyi aşınmaya karşı korur, adım sesini azaltır.",
+      islev:"Beton şapı örterek yüzeyi düz, sıcak ve temizlenebilir hale getirir. Altındaki şilte adım gürültüsünü emer; melamin üst tabaka çizilmeye ve neme direnir.",
+      malz:["HDF taşıyıcı katman","Dekor kağıdı","Melamin aşınma tabakası","Denge katmanı","Şok emici şilte (foam)","Nem bariyeri folyo","Süpürgelik"],
+      adim:["Beton şap tesviye edilip nem bariyeri folyosu serilir.","Üzerine ses ve darbe emici şilte döşenir.","Laminat lamlar klik geçmelerle birbirine kilitlenerek şaşırtmalı dizilir.","Duvar kenarlarında genleşme için 8–10 mm boşluk bırakılır.","Boşluklar süpürgelikle kapatılır ve eşik profilleri takılır."]
+    },
+    icduvar:{
+      ad:"İç Duvar", kat:"Yüzey · alçı sıva ve boya",
+      mini:"Odayı tanımlar; ısıyı, sesi ve ışığı içeride tutar.",
+      islev:"Odanın sınırını çizer ve tavanı taşır. Pürüzsüz alçı yüzey ışığı yumuşak biçimde yansıtır; boya tabakası duvarı silinebilir kılar.",
+      malz:["Tuğla veya alçıpan gövde","Kaba sıva","Saten alçı","Astar","Su bazlı iç cephe boyası","Köşe profili","Süpürgelik"],
+      adim:["Gövde örüldükten ya da alçıpan profillere vidalandıktan sonra yüzey temizlenir.","Köşelere metal köşe profili çakılır.","Kaba sıva mala ile çekilip mastarla düzeltilir.","Kuruduktan sonra saten alçı ile pürüzsüz yüzey elde edilir.","Zımpara ve astar uygulanır.","İki kat iç cephe boyası çekilir."]
+    }
+  };
+
+  var stage = document.getElementById("stage");
+  var tip = document.getElementById("tip");
+  var empty = document.getElementById("empty");
+  var card = document.getElementById("card");
+  var pinbar = document.getElementById("pinbar");
+  var pinBtn = document.getElementById("pin-btn");
+  var pinState = document.getElementById("pin-state");
+  var footHint = document.getElementById("foot-hint");
+  var halos = {};
+  var pinned = false;
+  var current = null;
+
+  /* ---- sekmeler ---- */
+  var tabs = [document.getElementById("tab-dis"), document.getElementById("tab-ic")];
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabs.forEach(function(b){
+        var on = b === btn;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+      });
+      clear(true);
+    });
+  });
+
+  /* ---- hover işaret çerçevesi ---- */
+  function haloFor(svg){
+    if(!halos[svg.id]){
+      var r = document.createElementNS("http://www.w3.org/2000/svg","rect");
+      r.setAttribute("fill","none");
+      r.setAttribute("stroke","var(--accent)");
+      r.setAttribute("stroke-width","2.5");
+      r.setAttribute("stroke-dasharray","7 5");
+      r.setAttribute("rx","3");
+      r.setAttribute("pointer-events","none");
+      r.setAttribute("opacity","0");
+      svg.appendChild(r);
+      halos[svg.id] = r;
+    }
+    return halos[svg.id];
+  }
+
+  function drawHalo(el){
+    var svg = el.ownerSVGElement;
+    svg.id = svg.id || "svg-" + Math.floor(svg.getBoundingClientRect().width);
+    var r = haloFor(svg);
+    var override = el.getAttribute("data-halo");
+    var x, y, w, h;
+    if(override){
+      var p = override.split(",").map(Number);
+      x = p[0]; y = p[1]; w = p[2]; h = p[3];
+    } else {
+      var box = el.getBoundingClientRect();
+      var m = svg.getScreenCTM().inverse();
+      var pt = svg.createSVGPoint();
+      pt.x = box.left; pt.y = box.top;
+      var a = pt.matrixTransform(m);
+      pt.x = box.right; pt.y = box.bottom;
+      var b = pt.matrixTransform(m);
+      x = a.x - 8; y = a.y - 8; w = (b.x - a.x) + 16; h = (b.y - a.y) + 16;
+    }
+    r.setAttribute("x", x); r.setAttribute("y", y);
+    r.setAttribute("width", Math.max(w, 4)); r.setAttribute("height", Math.max(h, 4));
+    r.setAttribute("opacity", "1");
+  }
+
+  function hideHalos(){
+    Object.keys(halos).forEach(function(k){ halos[k].setAttribute("opacity","0"); });
+  }
+
+  /* ---- panel ---- */
+  function fill(key){
+    var d = DB[key];
+    if(!d) return;
+    document.getElementById("c-kat").textContent = d.kat;
+    document.getElementById("c-ad").textContent = d.ad;
+    document.getElementById("c-islev").textContent = d.islev;
+    var ul = document.getElementById("c-malz");
+    ul.textContent = "";
+    d.malz.forEach(function(m){ var li = document.createElement("li"); li.textContent = m; ul.appendChild(li); });
+    var ol = document.getElementById("c-adim");
+    ol.textContent = "";
+    d.adim.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+    empty.hidden = true;
+    card.hidden = false;
+  }
+
+  function showTip(d, x, y){
+    tip.textContent = "";
+    var b = document.createElement("b"); b.textContent = d.ad;
+    var s = document.createElement("span"); s.textContent = d.mini;
+    var i = document.createElement("i"); i.textContent = pinned ? "Sabit — Esc ile bırak" : "Tam künye sağda";
+    tip.appendChild(b); tip.appendChild(s); tip.appendChild(i);
+    tip.classList.add("show");
+    var sb = stage.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = Math.min(Math.max(x - sb.left + 16, 8), sb.width - tw - 8);
+    var top = Math.min(Math.max(y - sb.top - th - 12, 8), sb.height - th - 8);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
+  function enter(el, x, y){
+    if(pinned) return;
+    var key = el.getAttribute("data-item");
+    current = el;
+    document.querySelectorAll(".hot.on").forEach(function(n){ n.classList.remove("on"); });
+    el.classList.add("on");
+    el.ownerSVGElement.parentNode.classList.add("dimmed");
+    stage.classList.add("dimmed");
+    drawHalo(el);
+    fill(key);
+    showTip(DB[key], x, y);
+    footHint.textContent = DB[key].ad + " — sabitlemek için tıkla";
+  }
+
+  function clear(hard){
+    if(pinned && !hard) return;
+    if(hard){ pinned = false; pinbar.setAttribute("data-pinned","false"); pinState.textContent = "Takip ediyor"; pinBtn.textContent = "Sabitle"; }
+    current = null;
+    stage.classList.remove("dimmed");
+    document.querySelectorAll(".hot.on").forEach(function(n){ n.classList.remove("on"); });
+    hideHalos();
+    tip.classList.remove("show");
+    footHint.textContent = "İmleci bir parçanın üzerine getir";
+    if(hard){ card.hidden = true; empty.hidden = false; }
+  }
+
+  stage.addEventListener("mousemove", function(e){
+    var el = e.target.closest ? e.target.closest(".hot") : null;
+    if(el){
+      if(el !== current) enter(el, e.clientX, e.clientY);
+      else if(!pinned) showTip(DB[el.getAttribute("data-item")], e.clientX, e.clientY);
+    } else if(!pinned) clear(false);
+  });
+  stage.addEventListener("mouseleave", function(){ if(!pinned) clear(false); });
+
+  stage.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest(".hot") : null;
+    if(!el) return;
+    if(pinned && el === current){ clear(true); return; }
+    pinned = false;
+    enter(el, e.clientX, e.clientY);
+    pinned = true;
+    pinbar.setAttribute("data-pinned","true");
+    pinState.textContent = "Sabitlendi";
+    pinBtn.textContent = "Bırak";
+  });
+
+  pinBtn.addEventListener("click", function(){
+    if(pinned) clear(true);
+    else if(current){ pinned = true; pinbar.setAttribute("data-pinned","true"); pinState.textContent = "Sabitlendi"; pinBtn.textContent = "Bırak"; }
+  });
+
+  document.querySelectorAll(".hot").forEach(function(el){
+    el.addEventListener("focus", function(){
+      var box = el.getBoundingClientRect();
+      pinned = false;
+      enter(el, box.left + box.width / 2, box.top + 10);
+    });
+    el.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); el.dispatchEvent(new MouseEvent("click", {bubbles:true, clientX:0, clientY:0})); }
+    });
+  });
+
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") clear(true); });
+})();
+</script>
+
+</body>
+</html>
