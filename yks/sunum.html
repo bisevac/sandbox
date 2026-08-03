@@ -5,50 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bölüm Tanıtım Sunumu · 2026 YKS</title>
 <meta name="description" content="402.652 sayısal sırasıyla girebilecek bölümler: ne okunur, nasıl mezun olunur, mezunlar ne iş yapar, istihdam istatistikleri ve 4 yıl sonrası.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <meta name="robots" content="noindex, nofollow">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   img, svg { max-width: 100%; height: auto; }
   button { font: inherit; color: inherit; }
 
-  /* ─────────── Tokens: kareli defter + mürekkep + tebeşir turkuazı ─────────── */
+  /* ─────────── Tokens: kareli defter + mürekkep + tebeşir turkuazı ───────────
+     KOYU TEMA VARSAYILAN ve CSS'te tanımlı — JS stamp'lemediği için açılışta renk
+     zıplaması olmuyor. Sunum ekranda/projeksiyonda gösterileceği için koyu zemin
+     daha uygun. Açık tema yalnızca düğmeyle seçilince devreye giriyor. */
   :root {
-    --bg:        #F7F8FA;
-    --grid:      #E3EAF1;
-    --grid-5:    #D3DEE9;
-    --card:      #FFFFFF;
-    --card-2:    #EEF2F6;
-    --ink:       #16202B;
-    --ink-2:     #38475A;
-    --slate:     #667789;
-    --slate-2:   #8E9CAB;
-    --rule:      #D7DFE8;
-    --rule-soft: #E7ECF2;
+    color-scheme: dark;
+    --bg:        #0D1218;
+    --grid:      #18212C;
+    --grid-5:    #222E3B;
+    --card:      #141C25;
+    --card-2:    #1C262F;
+    --ink:       #E6EDF3;
+    --ink-2:     #B9C6D3;
+    --slate:     #7D8B9C;
+    --slate-2:   #5F6D7C;
+    --rule:      #28323D;
+    --rule-soft: #1E2732;
 
-    --accent:    #0D6E6E;   /* tebeşir turkuazı — tek ana aksan */
-    --accent-w:  #E0F0EF;
-    --amber:     #A85B1E;   /* dikkat */
-    --amber-w:   #F8EEE2;
-    --good:      #2E6A4F;
-    --good-w:    #E4EFE9;
-    --risk:      #A62639;
-    --risk-w:    #F6E7EA;
+    --accent:    #3FB5AC;   /* tebeşir turkuazı — tek ana aksan */
+    --accent-w:  #0E2A29;
+    --amber:     #D69A54;   /* dikkat */
+    --amber-w:   #2A2114;
+    --good:      #6DBF97;
+    --good-w:    #132420;
+    --risk:      #E4778A;
+    --risk-w:    #2C1A1F;
 
     --f-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --f-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --f-data:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:#0D1218; --grid:#18212C; --grid-5:#222E3B; --card:#141C25; --card-2:#1C262F;
-      --ink:#E6EDF3; --ink-2:#B9C6D3; --slate:#7D8B9C; --slate-2:#5F6D7C;
-      --rule:#28323D; --rule-soft:#1E2732;
-      --accent:#3FB5AC; --accent-w:#0E2A29; --amber:#D69A54; --amber-w:#2A2114;
-      --good:#6DBF97; --good-w:#132420; --risk:#E4778A; --risk-w:#2C1A1F;
-    }
-  }
   :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg:#0D1218; --grid:#18212C; --grid-5:#222E3B; --card:#141C25; --card-2:#1C262F;
     --ink:#E6EDF3; --ink-2:#B9C6D3; --slate:#7D8B9C; --slate-2:#5F6D7C;
     --rule:#28323D; --rule-soft:#1E2732;
@@ -56,11 +52,23 @@
     --good:#6DBF97; --good-w:#132420; --risk:#E4778A; --risk-w:#2C1A1F;
   }
   :root[data-theme="light"] {
+    color-scheme: light;
     --bg:#F7F8FA; --grid:#E3EAF1; --grid-5:#D3DEE9; --card:#FFFFFF; --card-2:#EEF2F6;
     --ink:#16202B; --ink-2:#38475A; --slate:#667789; --slate-2:#8E9CAB;
     --rule:#D7DFE8; --rule-soft:#E7ECF2;
     --accent:#0D6E6E; --accent-w:#E0F0EF; --amber:#A85B1E; --amber-w:#F8EEE2;
     --good:#2E6A4F; --good-w:#E4EFE9; --risk:#A62639; --risk-w:#F6E7EA;
+  }
+  /* Yazdırma her zaman açık tema */
+  @media print {
+    :root, :root[data-theme="dark"], :root[data-theme="light"] {
+      color-scheme: light;
+      --bg:#FFFFFF; --grid:#FFFFFF; --grid-5:#FFFFFF; --card:#FFFFFF; --card-2:#F1F4F7;
+      --ink:#16202B; --ink-2:#38475A; --slate:#667789; --slate-2:#8E9CAB;
+      --rule:#C9D2DC; --rule-soft:#E7ECF2;
+      --accent:#0D6E6E; --accent-w:#E0F0EF; --amber:#A85B1E; --amber-w:#F8EEE2;
+      --good:#2E6A4F; --good-w:#E4EFE9; --risk:#A62639; --risk-w:#F6E7EA;
+    }
   }
 
   /* ─────────── Kareli defter zemini ─────────── */
@@ -204,8 +212,35 @@
     body { background: #fff; }
     .slayt { min-height: auto; page-break-after: always; border-bottom: 0; padding: 26px 0; }
   }
-  @media (max-width: 640px) {
-    .slayt { justify-content: flex-start; }
+  /* ══════════ Mobil ══════════
+     Telefonda slayt içeriği ekrandan uzun olabiliyor; scroll-snap böyle durumda
+     kaydırmayla kavga edip slaydın altını okunamaz hâle getiriyor. Bu yüzden
+     küçük ekranda snap kapatılıp içerik doğal akışa bırakılıyor — gezinme
+     düğmeleri ve klavye yine çalışıyor. */
+  @media (max-width: 760px) {
+    #dek { scroll-snap-type: none; }
+    .slayt {
+      min-height: auto; justify-content: flex-start;
+      scroll-snap-align: none; scroll-snap-stop: normal;
+      padding: 40px 18px 44px;
+    }
+    .slayt:first-child { padding-top: 34px; }
+    /* son slaytın altına araç çubuğu kadar boşluk */
+    .slayt:last-child { padding-bottom: 96px; }
+    .kartlar { gap: 11px; }
+    .kart { padding: 15px 16px 17px; }
+    .yil { padding: 14px 15px 16px; }
+    .lede { font-size: 1.01rem; }
+    table { font-size: .82rem; }
+    th, td { padding: 8px 10px; }
+    #arac { right: 10px; bottom: 10px; padding: 5px 6px; }
+    #arac button { padding: 7px 10px; }
+    #sayac { font-size: .74rem; min-width: 46px; }
+  }
+  @media (max-width: 420px) {
+    .slayt { padding: 32px 14px 40px; }
+    .eyebrow { font-size: .66rem; letter-spacing: .11em; }
+    .kart .rakam { font-size: 1.6rem; }
   }
 </style>
 </head>
@@ -998,7 +1033,7 @@
   <button id="geri" type="button" aria-label="Önceki slayt">←</button>
   <span id="sayac" aria-live="polite">1 / 19</span>
   <button id="ileri" type="button" aria-label="Sonraki slayt">→</button>
-  <button id="tema" type="button" aria-label="Temayı değiştir" title="Tema">◐</button>
+  <button id="tema" type="button" aria-label="Temayı değiştir" title="Tema">&#9790;</button>
 </div>
 
 <script>
@@ -1048,15 +1083,14 @@
   window.addEventListener("resize", guncelle);
   guncelle();
 
-  /* tema: otomatik -> açık -> koyu */
+  /* tema: koyu varsayılan (CSS'te), düğme açığa geçiriyor */
   var tb = document.getElementById("tema");
-  var sira = ["auto", "light", "dark"], simge = { auto: "◐", light: "☀", dark: "☾" };
+  var sira = ["dark", "light"], simge = { dark: "☾", light: "☀" };
   var s;
   try { s = localStorage.getItem("ilker-tema"); } catch (e) { s = null; }
-  if (sira.indexOf(s) < 0) s = "auto";
+  if (sira.indexOf(s) < 0) s = "dark";
   function temaUygula() {
-    if (s === "auto") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", s);
+    document.documentElement.setAttribute("data-theme", s);
     tb.textContent = simge[s];
     try { localStorage.setItem("ilker-tema", s); } catch (e) {}
   }
