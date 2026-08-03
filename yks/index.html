@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 YKS Tercih Karar Dosyası · 402.652 sırası</title>
+<meta name="description" content="2026 YKS tercih karar dosyası: 402.652 sayısal sırasıyla girebileceği programlar, maliyetler ve önerilen 24&#39;lük tercih listesi.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* --- reset (artifact ortamı bunu kendi veriyordu, bağımsız dosyada gerekli) --- */
+  *, *::before, *::after { box-sizing: border-box; }
+  img, svg, video { max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; }
+
+  /* ---------- Tokens: soğuk-eğilimli nötrler, tek organizan aksan (eşik kırmızısı) ---------- */
+  :root {
+    --paper:      #F4F6F8;
+    --paper-2:    #FFFFFF;
+    --paper-3:    #E9EDF1;
+    --ink:        #131820;
+    --ink-2:      #2B3440;
+    --slate:      #5A6472;
+    --slate-2:    #8B95A3;
+    --rule:       #D3DAE1;
+    --rule-soft:  #E4E9EE;
+
+    --threshold:  #A62639;   /* adayın 402.652 çizgisi — sayfanın tek aksanı */
+    --threshold-w:#F6E7EA;
+    --reach:      #2E6A4F;   /* girer / güvenli */
+    --reach-w:    #E4EFE9;
+    --caution:    #8A6D1F;   /* sınırda / belirsiz */
+    --caution-w:  #F5EEDC;
+
+    --f-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --f-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --f-data:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --w-text: 68ch;
+    --w-wide: 1220px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0F1319; --paper-2: #161C24; --paper-3: #1E262F;
+      --ink: #E8ECF1; --ink-2: #C3CBD5; --slate: #97A2AF; --slate-2: #6E7885;
+      --rule: #2B343E; --rule-soft: #212932;
+      --threshold: #E4778A; --threshold-w: #2E1A20;
+      --reach: #6DBF97; --reach-w: #14241D;
+      --caution: #D6B45C; --caution-w: #26200F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0F1319; --paper-2: #161C24; --paper-3: #1E262F;
+    --ink: #E8ECF1; --ink-2: #C3CBD5; --slate: #97A2AF; --slate-2: #6E7885;
+    --rule: #2B343E; --rule-soft: #212932;
+    --threshold: #E4778A; --threshold-w: #2E1A20;
+    --reach: #6DBF97; --reach-w: #14241D;
+    --caution: #D6B45C; --caution-w: #26200F;
+  }
+  :root[data-theme="light"] {
+    --paper: #F4F6F8; --paper-2: #FFFFFF; --paper-3: #E9EDF1;
+    --ink: #131820; --ink-2: #2B3440; --slate: #5A6472; --slate-2: #8B95A3;
+    --rule: #D3DAE1; --rule-soft: #E4E9EE;
+    --threshold: #A62639; --threshold-w: #F6E7EA;
+    --reach: #2E6A4F; --reach-w: #E4EFE9;
+    --caution: #8A6D1F; --caution-w: #F5EEDC;
+  }
+
+  /* ---------- Base ---------- */
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--f-body); font-size: 16px; line-height: 1.62;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: var(--w-wide); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .col  { max-width: var(--w-text); }
+  h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.22; }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: -.015em; }
+  h2 { font-size: clamp(1.4rem, 2.8vw, 1.95rem); letter-spacing: -.01em; }
+  h3 { font-size: 1.14rem; }
+  h4 { font-size: 1rem; font-family: var(--f-body); font-weight: 650; }
+  p  { margin: 0; }
+  a  { color: inherit; text-decoration-color: var(--slate-2); text-underline-offset: .18em; }
+  a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2px solid var(--threshold); outline-offset: 2px; border-radius: 2px;
+  }
+  strong { font-weight: 650; }
+  .num { font-family: var(--f-data); font-variant-numeric: tabular-nums; font-size: .93em; }
+  .eyebrow {
+    font-size: .705rem; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--slate); font-weight: 650;
+  }
+  .lede { font-size: 1.09rem; color: var(--ink-2); }
+  .muted { color: var(--slate); }
+  .small { font-size: .855rem; }
+  .stack { display: flex; flex-direction: column; }
+  .stack > * + * { margin-top: var(--gap, 1rem); }
+
+  /* ---------- Masthead ---------- */
+  .mast { border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+  .mast-in { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-end; padding: 30px 0 26px; }
+  .mast-id { flex: 1 1 320px; }
+  .mast-id .eyebrow { display: block; margin-bottom: 8px; }
+  .mast-id p { margin-top: 10px; color: var(--slate); font-size: .93rem; }
+  .keyfig { display: flex; gap: 30px; flex-wrap: wrap; }
+  .keyfig div { border-left: 2px solid var(--threshold); padding-left: 12px; }
+  .keyfig .k { display: block; font-size: .69rem; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); font-weight: 650; }
+  .keyfig .v { font-family: var(--f-data); font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; letter-spacing: -.01em; }
+  .keyfig .s { font-size: .78rem; color: var(--slate); }
+
+  .deadline {
+    background: var(--threshold-w); border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .deadline-in {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline;
+    padding: 12px 0; font-size: .93rem;
+  }
+  .deadline strong { color: var(--threshold); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 52px 0; border-bottom: 1px solid var(--rule-soft); }
+  section > .wrap > .eyebrow { display: block; margin-bottom: 10px; }
+  .sec-head { max-width: var(--w-text); margin-bottom: 30px; }
+  .sec-head h2 + p { margin-top: 12px; }
+
+  /* ---------- Threshold rail: sayfanın organizan görsel fikri ---------- */
+  .rail { margin: 26px 0 6px; }
+  .rail-bar {
+    position: relative; height: 44px; background: var(--paper-3);
+    border: 1px solid var(--rule); border-radius: 2px; overflow: hidden;
+  }
+  .rail-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+    font-size: .74rem; font-weight: 600; letter-spacing: .02em; text-align: center; padding: 0 6px; }
+  .rail-closed { left: 0; background: var(--paper-3); color: var(--slate); }
+  .rail-open   { background: var(--reach-w); color: var(--reach); }
+  .rail-line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--threshold); z-index: 2; }
+  .rail-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+  .rail-labels { position: relative; height: 34px; margin-top: 4px; font-family: var(--f-data);
+    font-variant-numeric: tabular-nums; font-size: .7rem; color: var(--slate); }
+  .rail-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+  .rail-labels span b { display: block; color: var(--threshold); font-size: .74rem; }
+
+  /* ---------- Cards / grids ---------- */
+  .grid { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 2px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); }
+  .cell { background: var(--paper-2); padding: 20px 20px 22px; }
+  .cell h4 { margin-bottom: 8px; }
+  .cell p { font-size: .9rem; color: var(--ink-2); }
+  .cell p + p { margin-top: 8px; }
+
+  .door { background: var(--paper-2); padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .door .mark { font-family: var(--f-data); font-size: 1.05rem; line-height: 1.4; flex: 0 0 auto; }
+  .door.shut .mark { color: var(--threshold); }
+  .door.open .mark { color: var(--reach); }
+  .door h4 { font-size: .95rem; }
+  .door p { font-size: .855rem; color: var(--slate); margin-top: 3px; }
+
+  /* ---------- Tables ---------- */
+  .tscroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper-2); }
+  table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+  caption { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--rule);
+    font-size: .8rem; color: var(--slate); background: var(--paper-2); }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  thead th {
+    position: sticky; top: 0; z-index: 1; background: var(--paper-3); color: var(--ink);
+    font-size: .705rem; letter-spacing: .075em; text-transform: uppercase; font-weight: 650; white-space: nowrap;
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th.sortable { cursor: pointer; user-select: none; }
+  thead th.sortable::after { content: " ↕"; color: var(--slate-2); font-size: .85em; }
+  thead th.up::after { content: " ↑"; color: var(--threshold); }
+  thead th.down::after { content: " ↓"; color: var(--threshold); }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--paper-3); }
+  td.n { font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .uni { font-weight: 600; }
+  .prog { color: var(--ink-2); }
+  .fac { color: var(--slate); font-size: .93em; }
+
+  /* chips */
+  .chip {
+    display: inline-block; font-size: .68rem; font-weight: 650; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 2px; white-space: nowrap; border: 1px solid transparent;
+  }
+  .c-safe { background: var(--reach-w); color: var(--reach); border-color: var(--reach); }
+  .c-warn { background: var(--caution-w); color: var(--caution); border-color: var(--caution); }
+  .c-risk { background: var(--threshold-w); color: var(--threshold); border-color: var(--threshold); }
+  .c-flat { background: var(--paper-3); color: var(--slate); border-color: var(--rule); }
+
+  /* per-row threshold bar */
+  .mini { position: relative; width: 88px; height: 8px; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 1px; }
+  .mini i { position: absolute; top: 0; bottom: 0; display: block; }
+  .mini .fill { left: 0; background: var(--slate-2); }
+  .mini .mark { width: 2px; background: var(--threshold); z-index: 2; }
+
+  /* ---------- Filters ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end;
+    padding: 16px; background: var(--paper-2); border: 1px solid var(--rule);
+    border-bottom: 0; border-radius: 2px 2px 0 0;
+  }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: .69rem;
+    letter-spacing: .09em; text-transform: uppercase; color: var(--slate); font-weight: 650; }
+  .filters select, .filters input[type="search"] {
+    font: inherit; font-size: .875rem; padding: 6px 8px; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; min-width: 132px;
+  }
+  .filters .cbx { flex-direction: row; align-items: center; gap: 7px; text-transform: none;
+    letter-spacing: 0; font-size: .85rem; font-weight: 500; color: var(--ink-2); padding-bottom: 6px; }
+  .filters .cbx input { accent-color: var(--threshold); width: 15px; height: 15px; }
+  .count { margin-left: auto; font-family: var(--f-data); font-size: .8rem; color: var(--slate); padding-bottom: 6px; }
+  .filters + .tscroll { border-radius: 0 0 2px 2px; }
+
+  /* ---------- Sayfalama ---------- */
+  .sayfalama {
+    display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center;
+    justify-content: space-between; margin-top: 12px;
+    padding: 11px 14px; background: var(--paper-2);
+    border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .sy-sol, .sy-sag { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .sayfalama label {
+    font-size: .69rem; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--slate); font-weight: 650;
+  }
+  .sayfalama select {
+    font: inherit; font-size: .85rem; padding: 5px 7px; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .sy-bilgi {
+    font-family: var(--f-data); font-variant-numeric: tabular-nums;
+    font-size: .8rem; color: var(--slate);
+  }
+  .sayfalama button {
+    cursor: pointer; font-size: .82rem; font-weight: 600; padding: 6px 11px;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .sayfalama button:hover:not(:disabled) { border-color: var(--threshold); color: var(--threshold); }
+  .sayfalama button:disabled { opacity: .4; cursor: default; }
+  .sy-no { display: flex; gap: 4px; align-items: center; }
+  .sy-no button { padding: 6px 10px; font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+  .sy-no button[aria-current="true"] {
+    background: var(--threshold); color: #fff; border-color: var(--threshold);
+  }
+  .sy-no button[aria-current="true"]:hover { color: #fff; }
+  .sy-no .bosluk { color: var(--slate-2); font-family: var(--f-data); padding: 0 2px; }
+  .tbos { padding: 26px 16px; text-align: center; color: var(--slate); font-size: .9rem; }
+  @media (max-width: 620px) {
+    .sayfalama { justify-content: center; }
+    .sy-no button.gizle-mobil { display: none; }
+  }
+
+  /* ---------- Preference list: numaralandırma burada anlamlı (sıra = yerleşme) ---------- */
+  .pref { border: 1px solid var(--rule); border-radius: 2px; background: var(--paper-2); }
+  .pgroup-h {
+    display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
+    padding: 14px 16px; background: var(--paper-3); border-bottom: 1px solid var(--rule);
+    border-top: 1px solid var(--rule);
+  }
+  .pref > .pgroup-h:first-child { border-top: 0; }
+  .pgroup-h h4 { font-size: .92rem; }
+  .pgroup-h span { font-size: .82rem; color: var(--slate); }
+  .prow { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 14px;
+    padding: 12px 16px; border-bottom: 1px solid var(--rule-soft); align-items: baseline; }
+  .prow:last-child { border-bottom: 0; }
+  .prow .i { font-family: var(--f-data); font-size: .95rem; font-weight: 600; color: var(--threshold); }
+  .prow .t { font-size: .92rem; }
+  .prow .t b { font-weight: 650; }
+  .prow .t em { font-style: normal; color: var(--slate); display: block; font-size: .845rem; margin-top: 2px; }
+  .prow .m { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums;
+    font-size: .8rem; color: var(--slate); white-space: nowrap; }
+
+  /* ---------- Callouts ---------- */
+  .note { border-left: 2px solid var(--threshold); padding: 2px 0 2px 16px; }
+  .note.calm { border-left-color: var(--slate-2); }
+  .note.good { border-left-color: var(--reach); }
+  details { border: 1px solid var(--rule); border-radius: 2px; background: var(--paper-2); }
+  summary { padding: 13px 16px; cursor: pointer; font-weight: 600; font-size: .93rem; }
+  details[open] summary { border-bottom: 1px solid var(--rule-soft); }
+  .dbody { padding: 14px 16px 18px; }
+  .dbody p { font-size: .9rem; color: var(--ink-2); }
+  .dbody p + p { margin-top: 9px; }
+
+  ul.tight { margin: 0; padding-left: 1.15rem; }
+  ul.tight li { margin-top: 6px; font-size: .92rem; color: var(--ink-2); }
+
+  footer { padding: 40px 0 60px; color: var(--slate); font-size: .84rem; }
+  footer p + p { margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media print {
+    .sayfalama, .filters { display: none; }
+    .tscroll { overflow: visible; border: 0; }
+    section { page-break-inside: avoid; }
+  }
+  @media (max-width: 620px) {
+    .mini { width: 56px; }
+    .prow { grid-template-columns: 26px 1fr; }
+    .prow .m { grid-column: 2; text-align: left; }
+  }
+
+  /* --- tema düğmesi (bağımsız dosyada data-theme'i basan bir runtime yok) --- */
+  #tema {
+    position: fixed; right: 14px; bottom: 14px; z-index: 50;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 13px; cursor: pointer;
+    background: var(--paper-2); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 999px;
+    font-size: .8rem; font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,.10), 0 6px 18px rgba(0,0,0,.07);
+  }
+  #tema:hover { border-color: var(--threshold); }
+  #tema .ikon { font-size: .95rem; line-height: 1; }
+  @media print { #tema { display: none; } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-in">
+    <div class="mast-id">
+      <span class="eyebrow">2026 YKS · Tercih Karar Dosyası</span>
+      <h1>402.652 sırası için 24 tercih</h1>
+      <p>Sayısal puanla erişilebilir bölümler, devlet ve vakıf seçenekleri, gerçek maliyetler.
+         Tüm veriler ÖSYM'nin resmî 2026 kılavuzundan ve Tablo 4'ünden çıkarıldı.</p>
+      <p style="margin-top:14px"><a href="sunum.html"><strong>Bölüm tanıtım sunumuna geç →</strong></a>
+        <span class="muted small">&nbsp;· her bölümde ne okunuyor, mezunlar ne iş yapıyor</span></p>
+    </div>
+    <div class="keyfig">
+      <div>
+        <span class="k">Y-SAY sırası</span>
+        <span class="v">402.652</span>
+        <span class="s">275,158 puan · tek güçlü puanı</span>
+      </div>
+      <div>
+        <span class="k">Y-EA sırası</span>
+        <span class="v">926.689</span>
+        <span class="s">235,882 puan · AYT sözel boş</span>
+      </div>
+      <div>
+        <span class="k">Bütçe tavanı</span>
+        <span class="v">400.000</span>
+        <span class="s">TL / yıl · burs sonrası net</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="deadline">
+  <div class="wrap deadline-in">
+    <span><strong>Son tercih: 10 Ağustos 2026, 23.59.</strong></span>
+    <span class="muted">Bugün 3 Ağustos — <strong>7 gün</strong> kaldı.</span>
+    <span class="muted">Tercihler <span class="num">ais.osym.gov.tr</span> üzerinden, en fazla <strong>24</strong> program.</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════ 1. DURUM TESPİTİ ═══════════════ -->
+<section id="durum">
+  <div class="wrap">
+    <span class="eyebrow">01 · Durum tespiti</span>
+    <div class="sec-head">
+      <h2>Tek kozumuz sayısal puan, ve o puan mühendisliğe yetmiyor</h2>
+      <p class="lede">Aday AYT'de Türk Dili ve Edebiyatı, Tarih-1, Coğrafya-1 ve Sosyal-2 testlerini
+        tamamen boş bıraktı. Bunun sonucu: eşit ağırlık sırası 926.689'a, sözel puanı ise hiç
+        oluşmamış durumda. Elimizde <strong>tek kullanılabilir puan sayısal: 402.652</strong>.</p>
+    </div>
+
+    <div class="col stack" style="--gap:18px">
+      <p>2026 kılavuzunun Tablo 1B'si belirli programlara giriş için başarı sırası barajı koyuyor.
+        Bu barajın en sert tarafı şu: <strong>kontenjan boş kalsa bile</strong> baraj altındaki aday
+        o programa yerleştirilemiyor. Ve bu kural vakıf üniversiteleri için de geçerli — dahası
+        kılavuzun dipnotu vakıfların senato kararıyla barajı <em>daha da yükseltebileceğini</em> söylüyor.</p>
+    </div>
+
+    <div class="rail" aria-hidden="true">
+      <div class="rail-bar">
+        <div class="rail-tick" style="left:12.5%"></div>
+        <div class="rail-tick" style="left:20%"></div>
+        <div class="rail-tick" style="left:25%"></div>
+        <div class="rail-seg rail-closed" style="width:75%">Barajlı programların tamamı bu tarafta — adaya kapalı</div>
+        <div class="rail-line" style="left:75%"></div>
+        <div class="rail-seg rail-open" style="left:75%;right:0">Barajsız<br>bölümler</div>
+      </div>
+      <div class="rail-labels">
+        <span style="left:12.5%">50 bin<br>Tıp</span>
+        <span style="left:20%">80–100 bin<br>Diş · Ecz · Hukuk</span>
+        <span style="left:62.5%">250–300 bin<br>Mimarlık · Mühendislik · Öğretmenlik</span>
+        <span style="left:75%"><b>402.652</b>Aday</span>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:30px">
+      <div class="door shut">
+        <span class="mark">✕</span>
+        <div>
+          <h4>Mühendisliğin tamamı — ilk 300.000</h4>
+          <p>Bilgisayar, Yazılım, Yapay Zeka, Endüstri, Elektrik-Elektronik… 2.182 programın hepsi
+            kapalı. Tablo 4'te <span class="num">144</span> koşul kodunu taşıyorlar.</p>
+        </div>
+      </div>
+      <div class="door shut">
+        <span class="mark">✕</span>
+        <div>
+          <h4>Mimarlık — ilk 250.000 · Öğretmenlik — ilk 300.000</h4>
+          <p>İlköğretim Matematik Öğretmenliği dahil. Bazı üniversitelerde bu programların
+            kontenjanı 2025'te dolmadı; yine de giremiyor.</p>
+        </div>
+      </div>
+      <div class="door shut">
+        <span class="mark">✕</span>
+        <div>
+          <h4>Tıp 50 bin · Diş 80 bin · Eczacılık 100 bin · Hukuk 100 bin</h4>
+          <p>Hukuk barajı 2026'da 125 binden 100 bine <em>indirildi</em> ama eşit ağırlık
+            sırası 926.689 olduğu için bu zaten konu dışı.</p>
+        </div>
+      </div>
+      <div class="door open">
+        <span class="mark">✓</span>
+        <div>
+          <h4>Açık olan: Matematik, Bilgisayar Bilimleri, Veri Bilimi, Yazılım Geliştirme, İstatistik, Aktüerya</h4>
+          <p>Bu bölümlerin <strong>hiçbirinde başarı sırası barajı yok</strong>. Program program
+            koşul kodlarını kontrol ederek doğruladım.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="margin-top:30px">
+      <div class="note">
+        <h4>Raporun en önemli tek cümlesi</h4>
+        <p class="small" style="margin-top:6px">Baraj, <em>"mühendislik"</em> kelimesini taşıyan program
+          adlarına bağlı — mesleğe değil. Yani <strong>Yazılım Mühendisliği</strong> adaya kapalı ama
+          <strong>Yazılım Geliştirme</strong>, <strong>Bilgisayar Bilimleri</strong> ve
+          <strong>Veri Bilimi ve Analitiği</strong> tamamen açık. Üçü de dört yıllık örgün lisans, üçü de
+          doğrudan yazılımcılığa çıkıyor. adayın hedefine giden yol kapanmadı; sadece kapının adı değişti.</p>
+      </div>
+    </div>
+
+    <div class="col" style="margin-top:34px">
+      <h3>Sınav karnesi</h3>
+    </div>
+    <div class="tscroll" style="margin-top:12px; max-width:var(--w-wide)">
+      <table>
+        <caption>21 Temmuz 2026 · OBP yerleştirme puanına +44,5 puan katıyor</caption>
+        <thead>
+          <tr><th>Test</th><th>Doğru</th><th>Yanlış</th><th>Net</th><th>Değerlendirme</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TYT Türkçe</td><td class="n">18</td><td class="n">14</td><td class="n">14,50</td><td class="muted">40 sorunun 32'si işaretlenmiş — isabet düşük</td></tr>
+          <tr><td>TYT Temel Matematik</td><td class="n">12</td><td class="n">5</td><td class="n">10,75</td><td class="muted">TYT'nin en verimli testi</td></tr>
+          <tr><td>TYT Fen Bilimleri</td><td class="n">8</td><td class="n">7</td><td class="n">6,25</td><td class="muted">—</td></tr>
+          <tr><td>TYT Sosyal Bilimler</td><td class="n">3</td><td class="n">1</td><td class="n">2,75</td><td class="muted">Neredeyse boş</td></tr>
+          <tr><td><strong>AYT Matematik</strong></td><td class="n">10</td><td class="n">7</td><td class="n">8,25</td><td><span class="chip c-warn">40 soruda 8,25 net</span></td></tr>
+          <tr><td>AYT Fizik</td><td class="n">7</td><td class="n">6</td><td class="n">5,50</td><td class="muted">—</td></tr>
+          <tr><td>AYT Kimya</td><td class="n">4</td><td class="n">6</td><td class="n">2,50</td><td class="muted">En zayıf test</td></tr>
+          <tr><td>AYT Biyoloji</td><td class="n">8</td><td class="n">3</td><td class="n">7,25</td><td><span class="chip c-safe">En isabetli testi</span></td></tr>
+          <tr><td>AYT sözel testleri</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td><span class="chip c-risk">Boş → EA ve SÖZ kapandı</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col" style="margin-top:22px">
+      <div class="note calm">
+        <p class="small">Dürüst bir not: AYT Matematik neti <strong>40 soruda 8,25</strong>. Matematik
+          bölümünün birinci sınıfı Analiz ve Soyut Matematik ile başlıyor ve bu, lise matematiğinden
+          belirgin şekilde daha ağır. Bölüm seçimini engelleyen bir şey değil — ama ilk yıl ciddi bir
+          çalışma gerektireceğini baştan bilmek, sonradan şaşırmaktan iyidir. Aynı karnede
+          <strong>Biyoloji 8 doğru 3 yanlış</strong> ile öne çıkıyor; bu, "matematiği sevdiği için değil,
+          sayısaldan başka yolu kalmadığı için" seçim yapılıyorsa üzerine bir kez daha düşünmeye değer bir sinyal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 2. BÖLÜM KARŞILAŞTIRMASI ═══════════════ -->
+<section id="bolum">
+  <div class="wrap">
+    <span class="eyebrow">02 · Hangi bölüm</span>
+    <div class="sec-head">
+      <h2>Altı bölüm, üç farklı çıkış kapısı</h2>
+      <p class="lede">Adayın hedefi net: yazılımcı ya da bankacı/finans. Aşağıdakiler o hedefe giden,
+        barajsız ve erişilebilir bölümler — en doğrudan olandan en dolaylı olana.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="cell">
+        <span class="chip c-safe">Yazılıma en doğrudan</span>
+        <h4 style="margin-top:10px">Yazılım Geliştirme</h4>
+        <p>Adı zaten işi söylüyor. 29 program, hepsi barajsız. Müfredat doğrudan programlama,
+          veritabanı, web/mobil geliştirme üzerine kurulu — Matematik'te olmayan şey.</p>
+        <p class="muted small">Devlette Trabzon (KTÜ) 170.489, Samsun (OMÜ) 175.810 gibi iyi programlar var ama
+          hepsi adayın üstünde. Vakıfta bol seçenek.</p>
+      </div>
+      <div class="cell">
+        <span class="chip c-safe">Yazılıma doğrudan</span>
+        <h4 style="margin-top:10px">Veri Bilimi ve Analitiği</h4>
+        <p>43 program. Python, SQL, istatistik, makine öğrenmesi. Hem yazılımcılığa hem
+          veri analistliğine çıkıyor; bankaların en çok aradığı profillerden biri.</p>
+        <p class="muted small">Birçok üniversitede 2026'da yeni açıldı — yeni programların
+          taban puanı henüz oluşmadığı için giriş şansı genelde yüksek olur.</p>
+      </div>
+      <div class="cell">
+        <span class="chip c-safe">Yazılıma doğrudan</span>
+        <h4 style="margin-top:10px">Bilgisayar Bilimleri</h4>
+        <p>Dünyada "Computer Science" denen bölüm. Türkiye'de sadece 12 program var, o yüzden
+          nadir — ama diploma adı uluslararası olarak en iyi tanınanı.</p>
+        <p class="muted small">Devlette İstanbul Ü. 86.608, Ankara Ü. 82.339 — ikisi de uzak.
+          Vakıfta İstanbul Rumeli erişilebilir.</p>
+      </div>
+      <div class="cell">
+        <span class="chip c-warn">Karma</span>
+        <h4 style="margin-top:10px">Matematik ve Bilgisayar Bilimleri</h4>
+        <p>İkisinin ortası: teorik matematik temeli + programlama. Matematik diplomasının
+          saygınlığını yazılım müfredatıyla birleştiriyor. 11 program.</p>
+        <p class="muted small">İstanbul Kültür'de (%50 indirimli) 2025'te kontenjan dolmamış —
+          yani giriş fiilen garanti.</p>
+      </div>
+      <div class="cell">
+        <span class="chip c-warn">Finans / sigorta</span>
+        <h4 style="margin-top:10px">Aktüerya Bilimleri</h4>
+        <p>Raporun sürprizi. Risk ve olasılık matematiği; sigorta primi fiyatlama, rezerv
+          hesaplama, portföy riski. Mezunlar SEDDK, BDDK, SGK gibi kamu kurumlarında ve
+          sigorta, reasürans, bireysel emeklilik, bankacılık, danışmanlıkta çalışıyor.</p>
+        <p class="muted small">Sadece 11 program olduğu için az biliniyor — ve tam bu yüzden
+          <strong>Matematik'ten çok daha kolay giriliyor</strong>. Karabük'te 847.440. sıra yeterli olmuş.</p>
+      </div>
+      <div class="cell">
+        <span class="chip c-warn">Finans / veri</span>
+        <h4 style="margin-top:10px">İstatistik &amp; Matematik</h4>
+        <p>İstatistik veri analistliğine, Matematik ise en geniş ama en dolaylı yol. Matematik
+          mezunu yazılıma Python/SQL öğrenerek, finansa da analitik güçle geçiyor — ama bu geçişi
+          kendi başına kurması gerekiyor, müfredat onu taşımıyor.</p>
+        <p class="muted small">Matematik'in avantajı: 126 program, öğretmenlik/akademi/aktüerlik dahil
+          en çok kapıyı açık bırakan diploma.</p>
+      </div>
+    </div>
+
+    <div class="col" style="margin-top:28px">
+      <div class="note good">
+        <h4>İşe alım tarafında ne oluyor</h4>
+        <p class="small" style="margin-top:6px">Sektör kaynakları iki şeyi tutarlı biçimde söylüyor:
+          (1) yazılımcı ilanlarında <strong>mühendislik diploması şart değil</strong> — Bilgisayar
+          Bilimleri ve Yönetim Bilişim Sistemleri diplomaları da iş görüyor, asıl belirleyici olan
+          projeler ve teknik beceri; (2) buna karşılık şirketler eleme aşamasında
+          <strong>açıköğretim ve iki yıllık mezunlarını filtreliyor</strong>. Yani önemli olan
+          "mühendis" unvanı değil, <strong>dört yıllık örgün ve alanla ilgili</strong> bir diploma.
+          adayın erişebildiği bölümler bu tanıma tam olarak uyuyor.</p>
+      </div>
+      <p class="small muted" style="margin-top:14px">Maaş bandı (2026, piyasa ortalamaları):
+        matematik/istatistik mezunu yeni başlangıç ~25.000 TL, sektör ortalaması ~35.000 TL,
+        deneyimli 65–70.000 TL. Yazılım ve finansta üst banda daha hızlı çıkılıyor;
+        eğitim/klasik alanlarda alt bantta kalınıyor. Aktüerya/finansal danışmanlık tarafında
+        bant 33.000–89.000 TL olarak raporlanıyor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 3. TÜM SEÇENEKLER ═══════════════ -->
+<section id="tablo">
+  <div class="wrap">
+    <span class="eyebrow">03 · Tüm seçenekler</span>
+    <div class="sec-head">
+      <h2>Adayın girebileceği 174 program</h2>
+      <p class="lede">Barajlı olanlar, kontenjanı adayın çok üstünde kalanlar, KKTC uyruklu ve meslek
+        lisesi kontenjanları, ailenin liste dışı bıraktığı iller <strong>ve vakıfların burssuz
+        "Ücretli" kontenjanları</strong> çıkarıldıktan sonra kalan liste. Ailenin kriterlerine göre
+        filtreleyin.</p>
+      <p class="small muted" style="margin-top:12px; max-width:var(--w-text)">
+        <strong>Ücretli kontenjanlar neden çıkarıldı:</strong> Bunlar %50 indirimli tutarın iki katı
+        oluyor ve 28 programın <strong>hiçbiri</strong> 400 bin tavanının altında değildi — en ucuzu
+        Galata 517.500 TL, en pahalısı Bilgi 1,4 milyon TL. Listede artık yalnızca
+        <strong>tam burslu</strong> (16 program), <strong>%50 indirimli</strong> (89 program) ve
+        <strong>ücretsiz devlet</strong> (69 program) seçenekleri var.</p>
+    </div>
+
+    <div class="col stack small" style="--gap:10px; margin-bottom:22px">
+      <p><strong>"Şans" kolonu nasıl okunur?</strong> Bir programın 2025 taban sırası adayın
+        402.652'sinden <em>büyükse</em>, o programa 2025'te adaydan daha düşük sıralı öğrenciler
+        yerleşmiş demektir — yani aday girer. Oran ne kadar yüksekse emniyet payı o kadar büyük.</p>
+      <p><strong>"Kontenjan dolmadı"</strong> etiketi kılavuzun kendi kuralından geliyor: taban puan
+        hücresi boş olan programlar 2025'te kontenjanını doldurmamış. Bunlar en garantili tercihler.
+        <strong>"Yeni program"</strong> olanların geçmiş verisi yok — genelde ilk yıl talep düşük olur,
+        yani şans yüksektir ama garanti değil. <strong>"Uzak ihtimal"</strong> (0,80–0,90x) satırları
+        adayın belirgin şekilde altında; sadece bedelsiz olduğu için (ücretsiz veya tam burslu)
+        listeye yazmaya değer olanlar bu bantta tutuldu.</p>
+      <p class="muted"><strong>Uyarı:</strong> Tüm sıralar <strong>2025</strong> verisi. 2026 taban puanları
+        yerleştirme sonrası (Ağustos sonu) belli olacak. Sıralar yıllar arası kayabilir, bu yüzden
+        1,00x'e yakın satırlara güvenmeyin.</p>
+    </div>
+
+    <div class="filters">
+      <label>Bölüm ailesi
+        <select id="f-aile"><option value="">Hepsi</option></select>
+      </label>
+      <label>Şehir kademesi
+        <select id="f-kademe"><option value="">Hepsi</option></select>
+      </label>
+      <label>Üniversite türü
+        <select id="f-tur"><option value="">Hepsi</option></select>
+      </label>
+      <label>Giriş şansı
+        <select id="f-sans"><option value="">Hepsi</option></select>
+      </label>
+      <label>Ara
+        <input type="search" id="f-q" placeholder="üniversite / bölüm" />
+      </label>
+      <label class="cbx"><input type="checkbox" id="f-butce" /> Sadece bütçe içi (≤400 bin/yıl)</label>
+      <label class="cbx"><input type="checkbox" id="f-hazirlik" /> Hazırlık riski olmayanlar</label>
+      <span class="count" id="f-count"></span>
+    </div>
+    <div class="tscroll">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>Üniversite / Program</th>
+            <th>Şehir</th>
+            <th class="sortable" data-k="sira_2025">2025 sırası</th>
+            <th>Eşik</th>
+            <th class="sortable" data-k="oran">Oran</th>
+            <th>Şans</th>
+            <th class="sortable" data-k="yillik">Yıllık</th>
+            <th class="sortable" data-k="dort_yil">Toplam</th>
+            <th class="sortable" data-k="kontenjan">Kont.</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <nav class="sayfalama" id="sayfalama" aria-label="Tablo sayfaları">
+      <div class="sy-sol">
+        <label for="f-boy">Sayfa başına</label>
+        <select id="f-boy">
+          <option value="15">15</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="0">Tümü</option>
+        </select>
+        <span class="sy-bilgi" id="sy-bilgi"></span>
+      </div>
+      <div class="sy-sag">
+        <button type="button" id="sy-geri" aria-label="Önceki sayfa">← Önceki</button>
+        <span class="sy-no" id="sy-no"></span>
+        <button type="button" id="sy-ileri" aria-label="Sonraki sayfa">Sonraki →</button>
+      </div>
+    </nav>
+    <p class="small muted" style="margin-top:10px">Ücretler 2026-27 için ilan edilen <em>en düşük</em>
+      (genelde %50 burslu) tutardan türetildi; program bazında değişir ve <strong>üniversiteden teyit
+      edilmelidir</strong>. Kılavuzda ücret bilgisi yok — kılavuzun 2 numaralı koşulu ücret, burs ve
+      burs devam koşullarının üniversitelerden öğrenilmesi gerektiğini söylüyor. "Toplam", İngilizce
+      programlarda hazırlık yılı için 5 yıl üzerinden hesaplandı.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 4. SENARYOLAR ═══════════════ -->
+<section id="senaryo">
+  <div class="wrap">
+    <span class="eyebrow">04 · Senaryolar</span>
+    <div class="sec-head">
+      <h2>Aslında üç seçenek arasında karar veriyorsunuz</h2>
+      <p class="lede">Verinin söylediği sert gerçek şu: <strong>İstanbul'da ya da gelişmiş bir
+        büyükşehirde, adayın girebileceği ücretsiz devlet programı pratikte yok.</strong>
+        Dolayısıyla üç yoldan biri seçilecek.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="cell">
+        <span class="eyebrow">Senaryo A</span>
+        <h4 style="margin-top:8px">Ücretsiz devlet, orta ölçekli il</h4>
+        <p><strong>Maliyet:</strong> Öğrenim ücreti yok. Yurt + yaşam yıllık ~120–180 bin TL.
+          Dört yıl toplam ~500–700 bin.</p>
+        <p><strong>En iyi seçenekler:</strong> Karabük Aktüerya (847.440 — çok geniş emniyet payı),
+          Kırıkkale Aktüerya (538.396), Karabük Matematik (492.574), Hitit/Çorum Matematik (480.378).</p>
+        <p><strong>Bedeli:</strong> aday evden çıkıyor, il gelişmişliği düşüyor. Ailenin
+          "Rize'yi tercih etmeyiz" dediği çizgiye yakın iller.</p>
+        <p class="muted small">Devlet diploması + sıfır öğrenim ücreti + Aktüerya gibi doğrudan
+          istihdamı olan bir bölüm — akılcı seçenek ama duygusal olarak en zoru.</p>
+      </div>
+      <div class="cell">
+        <span class="eyebrow">Senaryo B</span>
+        <h4 style="margin-top:8px">İstanbul vakıf, bütçe içinde</h4>
+        <p><strong>Maliyet:</strong> Yıllık 259–400 bin TL, dört yıl 1,0–1,6 milyon.
+          Evde kalıyor, yurt/yaşam masrafı yok.</p>
+        <p><strong>En iyi seçenekler:</strong> İstinye ve Esenyurt Yazılım Geliştirme (%50),
+          Gelişim Bilişim Sistemleri (%50), Galata Veri Bilimi (%50 — 259 bin, en ucuzu),
+          Biruni Yazılım Geliştirme (%50).</p>
+        <p><strong>Bedeli:</strong> Bu üniversitelerin akademik itibarı Bilgi/Yeditepe/Ticaret
+          seviyesinde değil. Ama bölüm adları doğrudan yazılım.</p>
+        <p class="muted small">Bütçeye uyan, evde kalan, yazılım çıkışlı ve giriş şansı yüksek
+          seçeneklerin tamamı burada. Aile bütçesi açısından en dengeli senaryo.</p>
+      </div>
+      <div class="cell">
+        <span class="eyebrow">Senaryo C</span>
+        <h4 style="margin-top:8px">İstanbul vakıf, isim için bütçe zorlanıyor</h4>
+        <p><strong>Maliyet:</strong> Ticaret 500–550 bin, Kültür 615 bin, Bilgi 696–700 bin TL/yıl.
+          Dört yıl 2,0–2,8 milyon.</p>
+        <p><strong>Giriş kesin:</strong> Ticaret Matematik 815.371 ve İstatistik 755.896 — çok rahat.
+          Bilgi Matematik ve Yazılım Geliştirme (%50) kontenjan dolmamış, fiilen garanti.
+          Kültür Matematik ve Bilgisayar Bilimleri de dolmamış.</p>
+        <p><strong>Bedeli:</strong> Bütçe tavanının 150–300 bin TL üstünde, dört yılda
+          1 milyon TL'den fazla ek yük.</p>
+        <p class="muted small">Kampüs ve isim değeri gerçek. Ama Bilgi'nin 700 bini ile Karabük'ün
+          sıfırı arasındaki dört yıllık fark ~2,8 milyon TL — bu, adaya mezuniyette
+          verilebilecek bir sermaye.</p>
+      </div>
+    </div>
+
+    <div class="col" style="margin-top:30px">
+      <div class="note">
+        <h4>Haliç hakkında bilmeniz gereken şey</h4>
+        <p class="small" style="margin-top:6px">Haliç ailenin favorisi ve fiyatı (273 bin) bütçeye
+          rahat uyuyor. Ancak veri şunu gösteriyor: <strong>Haliç'in Bilgisayar, Yazılım, Yapay Zeka ve
+          Endüstri Mühendisliği programlarının tamamı 300 bin barajlı — aday hiçbirine giremez</strong>,
+          bu programların ücretli kontenjanı 2025'te dolmamış olsa bile. Haliç'te adayın girebileceği
+          tek hedef bölüm <strong>Matematik</strong>, o da 2026'da yeni açıldığı için geçmiş taban verisi yok.
+          Yönetim Bilişim Sistemleri ise eşit ağırlık puanıyla alıyor ve adayın EA sırası oraya yetmiyor.</p>
+        <p class="small" style="margin-top:9px"><strong>Yapılacak iş:</strong> Haliç'i arayıp
+          (a) Matematik programının 2026-27 net ücretini, (b) yeni açılan programda kontenjanın kaç
+          olduğunu, (c) %50 bursun devam koşullarını (genelde belirli bir not ortalaması) sorun.
+          Cevaplar iyiyse Haliç Matematik makul bir tercih; ama tek başına güvenilecek bir seçenek değil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 5. TERCİH LİSTESİ ═══════════════ -->
+<section id="tercih">
+  <div class="wrap">
+    <span class="eyebrow">05 · Öneri</span>
+    <div class="sec-head">
+      <h2>Önerilen 24'lük tercih listesi</h2>
+      <p class="lede">Önce mekanizma: ÖSYM sizi <strong>girebildiğiniz en üst tercihe</strong> yerleştirir
+        ve altındaki tercihleri hiç işleme koymaz. Yani sıralama <em>istek</em> sırasıdır, olasılık
+        sırası değil. Üstlere "puanım yetmeyebilir" korkusu olmadan en çok istediklerinizi yazın;
+        garantili olanlar en alta.</p>
+    </div>
+
+    <div class="col stack" style="--gap:14px; margin-bottom:26px">
+      <div class="note">
+        <h4>Bu liste Matematik tercihine göre kuruldu</h4>
+        <p class="small" style="margin-top:6px">Ailenin kararı Matematik yönünde, o yüzden
+          <strong>24 sıranın 22'si Matematik ailesinden</strong>: Matematik, Matematik ve Bilgisayar
+          Bilimleri. Sadece son iki sıra Aktüerya — onlar da emniyet supabı, çünkü listenin bir yere
+          mutlaka yerleşmeyi garanti eden bir tabanı olmalı.</p>
+        <p class="small" style="margin-top:9px">Şunu bir kez daha söyleyip geçiyorum, sonra karar sizin:
+          adayın hedefi yazılımcılıksa <strong>Yazılım Geliştirme</strong> veya
+          <strong>Veri Bilimi</strong> müfredat olarak oraya daha doğrudan gidiyor ve İstanbul'da
+          bütçe içinde çok daha fazla seçenek sunuyor (yukarıdaki tabloda 111 program). Matematik'in
+          karşılık verdiği şey de gerçek: en geniş diploma, akademi ve aktüerlik dahil en çok kapıyı
+          açık bırakıyor, ve <strong>çift anadalla mühendisliğe geçiş imkânı</strong> veriyor —
+          aşağıdaki "Es geçmediklerim" bölümünde bunu ayrıca anlattım. İkisinin ortası olan
+          <strong>Matematik ve Bilgisayar Bilimleri</strong> listede üç kez geçiyor; en dengeli seçenek o.</p>
+      </div>
+      <div class="note calm">
+        <p class="small"><strong>Sıralamayı kendinize göre değiştirin.</strong> Kritik soru:
+          <em>Karabük'te ücretsiz okumak mı, İstanbul'da yılda 700 bin TL ödemek mi?</em> Cevabınız
+          "Karabük" ise 12–22 arası satırları 4–9'un üstüne taşıyın — dört yıllık fark 2,8 milyon TL.
+          Kılavuzun kendi uyarısı: <strong>kazansanız bile kaydolmak istemediğiniz bir programı
+          listeye yazmayın.</strong></p>
+      </div>
+    </div>
+
+    <div class="pref">
+      <div class="pgroup-h">
+        <h4>1–3 · İstanbul + Matematik + bütçe içinde</h4>
+        <span>Ailenin hedefinin tamamını karşılayan üç program — veride sadece bu kadar var</span>
+      </div>
+      <div class="prow"><span class="i">1</span><span class="t"><b>İstanbul Beykent — Matematik ve Bilgisayar Bilimleri (Burslu)</b><em><strong>Tam burslu, yani İstanbul'da ücretsiz Matematik.</strong> Mümkün olan en iyi sonuç. 2026'da yeni açıldı, geçmiş taban yok — ilk yıl talebi düşük olabilir. Kontenjanı ve bursun devam koşulunu mutlaka sorun.</em></span><span class="m">Yeni program<br>0 TL</span></div>
+      <div class="prow"><span class="i">2</span><span class="t"><b>Haliç — Matematik (%50 İndirimli)</b><em>Ailenin favorisi ve bütçeye rahat uyan tek bilinen isim. 2026'da yeni açıldı; ücreti, kontenjanı ve burs devam şartı teyit edilmeli.</em></span><span class="m">Yeni program<br>~273 bin/yıl</span></div>
+      <div class="prow"><span class="i">3</span><span class="t"><b>İstinye — Matematik (İngilizce) (%50 İndirimli)</b><em>2025'te kontenjan dolmadı → <strong>giriş fiilen garanti</strong>, hem de bütçe içinde. Tek uyarı: İngilizce program, hazırlık yılı çıkarsa toplam maliyet 5 yıla çıkar.</em></span><span class="m">Dolmadı · garanti<br>360 bin/yıl</span></div>
+      <div class="pgroup-h">
+        <h4>4–9 · İstanbul + Matematik, bütçe üstü</h4>
+        <span>Girişleri kesin ya da garanti — aile zorlanmayı kabul ederse</span>
+      </div>
+      <div class="prow"><span class="i">4</span><span class="t"><b>İstanbul Ticaret — Matematik (%50 İndirimli)</b><em>2025 tabanı 815.371, yani <strong>2,02x emniyet payı</strong> — bu listedeki en rahat vakıf girişi. Türkçe program, hazırlık riski yok.</em></span><span class="m">815.371 · 2,02x<br>~500 bin/yıl</span></div>
+      <div class="prow"><span class="i">5</span><span class="t"><b>İstanbul Beykent — Matematik (%50 İndirimli)</b><em>Kontenjan dolmadı → garanti. Türkçe program.</em></span><span class="m">Dolmadı · garanti<br>507 bin/yıl</span></div>
+      <div class="prow"><span class="i">6</span><span class="t"><b>İstanbul Beykent — Matematik ve Bilgisayar Bilimleri (%50 İndirimli)</b><em>1. sıradaki burslu versiyonun indirimli hâli. Matematik temeli + programlama — adayın yazılım hedefiyle Matematik kararını birleştiren bölüm.</em></span><span class="m">Yeni program<br>507 bin/yıl</span></div>
+      <div class="prow"><span class="i">7</span><span class="t"><b>İstanbul Kültür — Matematik ve Bilgisayar Bilimleri (%50 İndirimli)</b><em>Kontenjan dolmadı → garanti. Bölüm-hedef uyumu bu listede en iyi olanlardan biri.</em></span><span class="m">Dolmadı · garanti<br>615 bin/yıl</span></div>
+      <div class="prow"><span class="i">8</span><span class="t"><b>Yeditepe — Matematik (İngilizce) (%50 İndirimli)</b><em>Kontenjan dolmadı → garanti. Kayışdağı kampüsü ve kurumsal itibar güçlü; İngilizce, hazırlık riski var.</em></span><span class="m">Dolmadı · garanti<br>650 bin/yıl</span></div>
+      <div class="prow"><span class="i">9</span><span class="t"><b>İstanbul Bilgi — Matematik (İngilizce) (%50 İndirimli)</b><em>Kontenjan dolmadı → garanti. Gezdiğiniz üniversiteler arasında kampüs ve isim olarak en beğendiğiniz, ücreti de en yüksek olanı. İngilizce, hazırlık riski var.</em></span><span class="m">Dolmadı · garanti<br>~700 bin/yıl</span></div>
+      <div class="pgroup-h">
+        <h4>10–11 · Marmara yakını, ücretsiz devlet Matematik</h4>
+        <span>Hafta sonu eve gelinebilir mesafe — ama ikisi de sınırda</span>
+      </div>
+      <div class="prow"><span class="i">10</span><span class="t"><b>Bilecik Şeyh Edebali — Matematik</b><em>395.236 · 0,98x — kıl payı altında. Marmara kademesindeki en erişilebilir devlet Matematik programı.</em></span><span class="m">395.236 · 0,98x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">11</span><span class="t"><b>Kırklareli — Matematik</b><em>374.255 · 0,93x — sınırda, ama İstanbul'a en yakın ücretsiz Matematik seçeneği.</em></span><span class="m">374.255 · 0,93x<br>Ücretsiz</span></div>
+      <div class="pgroup-h">
+        <h4>12–22 · Orta ölçekli il, ücretsiz devlet Matematik</h4>
+        <span>Emniyet payı en yüksek olandan sıralı — asıl para tasarrufu burada</span>
+      </div>
+      <div class="prow"><span class="i">12</span><span class="t"><b>Karabük — Matematik</b><em>En geniş emniyet payına sahip devlet Matematik programı, 50 kontenjan.</em></span><span class="m">492.574 · 1,22x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">13</span><span class="t"><b>Hitit (Çorum) — Matematik</b><em>40 kontenjan. Ankara'ya ve Samsun'a ulaşım kolay.</em></span><span class="m">480.378 · 1,19x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">14</span><span class="t"><b>Erzurum Teknik — Matematik</b><em>30 kontenjan.</em></span><span class="m">452.796 · 1,12x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">15</span><span class="t"><b>Yozgat Bozok — Matematik</b><em>25 kontenjan.</em></span><span class="m">450.171 · 1,12x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">16</span><span class="t"><b>Karamanoğlu Mehmetbey — Matematik</b><em>40 kontenjan, Konya'ya 1,5 saat.</em></span><span class="m">449.316 · 1,12x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">17</span><span class="t"><b>Kastamonu — Matematik</b><em>40 kontenjan.</em></span><span class="m">441.320 · 1,10x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">18</span><span class="t"><b>Kırşehir Ahi Evran — Matematik</b><em>40 kontenjan, Ankara'ya 2 saat.</em></span><span class="m">439.826 · 1,09x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">19</span><span class="t"><b>Tokat Gaziosmanpaşa — Matematik</b><em>30 kontenjan.</em></span><span class="m">437.667 · 1,09x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">20</span><span class="t"><b>Aksaray — Matematik</b><em>40 kontenjan.</em></span><span class="m">430.771 · 1,07x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">21</span><span class="t"><b>Çankırı Karatekin — Matematik</b><em>30 kontenjan, Ankara'ya 1,5 saat. Aynı üniversitenin İngilizce Matematik programı 1,09x ile biraz daha güvenli.</em></span><span class="m">419.593 · 1,04x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">22</span><span class="t"><b>Bartın — Matematik</b><em>30 kontenjan. Bu listede 1,00x'e en yakın satır — emniyet payı ince.</em></span><span class="m">408.351 · 1,01x<br>Ücretsiz</span></div>
+      <div class="pgroup-h">
+        <h4>23–24 · Emniyet supabı</h4>
+        <span>Matematik dışı, ama listenin bir yere yerleşmeyi garanti eden tabanı</span>
+      </div>
+      <div class="prow"><span class="i">23</span><span class="t"><b>Kırıkkale — Aktüerya Bilimleri</b><em>538.396 · 1,34x. Aktüerya, adayın "bankacı/finans" hedefine Matematik'ten daha doğrudan gidiyor: sigorta primi fiyatlama, banka risk yönetimi, SEDDK/BDDK/SGK. Ankara'ya 1 saat.</em></span><span class="m">538.396 · 1,34x<br>Ücretsiz</span></div>
+      <div class="prow"><span class="i">24</span><span class="t"><b>Karabük — Aktüerya Bilimleri</b><em>847.440 · <strong>2,10x — veri setindeki en garantili program.</strong> Son sıraya bunu koymak "hiçbir yere yerleşemedik" riskini tamamen kapatıyor. Matematik'ten çok daha kolay giriliyor.</em></span><span class="m">847.440 · 2,10x<br>Ücretsiz</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 6. EK ÖNERİLER ═══════════════ -->
+<section id="oneri">
+  <div class="wrap">
+    <span class="eyebrow">06 · Es geçmediklerim</span>
+    <div class="sec-head">
+      <h2>Sorulmadı ama masaya konmalı</h2>
+    </div>
+
+    <div class="col stack" style="--gap:12px">
+      <details>
+        <summary>Bu hafta yapılacak 6 telefon görüşmesi</summary>
+        <div class="dbody">
+          <p>Ücret tablolarının hiçbiri bağlayıcı değil. Tercih öncesi şunları <strong>yazılı</strong> olarak isteyin:</p>
+          <ul class="tight">
+            <li><strong>Program bazlı net ücret.</strong> Üniversite içinde bölümden bölüme değişiyor; Matematik genelde Mühendislik'ten ucuz.</li>
+            <li><strong>Bursun devam koşulu.</strong> %50 indirim çoğu vakıfta belirli bir not ortalamasına bağlı. Ortalama düşerse indirim iptal olabilir — bu, dört yıllık bütçeyi ikiye katlayan riski taşır.</li>
+            <li><strong>Yıllık artış oranı.</strong> Bugünkü 350 bin, dördüncü yılda kaç olacak? Enflasyona endeksli mi, sabit mi?</li>
+            <li><strong>İngilizce hazırlık.</strong> Program (İngilizce) ise hazırlık zorunlu mu, ücretli mi, kaç yıl? Bu tek başına toplam maliyeti %25 arttırıyor.</li>
+            <li><strong>Yeni açılan programın kontenjanı ve kadrosu.</strong> Haliç Matematik ve Ticaret Veri Bilimi 2026'da yeni; kaç öğretim üyesi var, ilk mezunlar ne zaman?</li>
+            <li><strong>Peşin ödeme indirimi.</strong> Genelde %5–10 arası, kimse kendiliğinden söylemiyor.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Çift anadal ve yandal — Matematik'in gizli avantajı</summary>
+        <div class="dbody">
+          <p>Matematik okuyup <strong>Bilgisayar Mühendisliği'nde çift anadal</strong> yapmak çoğu
+            üniversitede mümkün ve <em>YKS barajına tabi değil</em> — çift anadala geçiş üniversitenin
+            kendi not ortalaması şartına bağlı. Yani 300 bin barajı yüzünden kapanan mühendislik kapısı,
+            iyi bir birinci sınıf ortalamasıyla ikinci yıldan itibaren yeniden açılabilir.</p>
+          <p>Bunu tercih öncesi ilgili üniversiteye sormak lazım: Matematik'ten hangi bölümlere
+            çift anadal/yandal veriliyor, ortalama şartı kaç, ek ücret alınıyor mu? Bu tek soru,
+            Matematik tercihini çok daha değerli hâle getirebilir.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Aktüerya neden bu raporun en iyi fikri</summary>
+        <div class="dbody">
+          <p>Adayın kendi ifadesiyle hedefi "yazılımcı veya bankacı/finans". Aktüerya Bilimleri bu
+            hedefin finans yarısına, Matematik'ten <em>çok</em> daha doğrudan gidiyor: mezunlar sigorta
+            şirketlerinde prim fiyatlama, rezerv hesaplama, portföy riski; bankalarda risk yönetimi,
+            kredi değerlendirme; kamuda SEDDK, BDDK, SGK gibi düzenleyici kurumlarda çalışıyor.</p>
+          <p>Ve arz-talep dengesi lehte: Türkiye'de sadece <strong>11 Aktüerya programı</strong> var,
+            bölüm az bilindiği için taban sıraları düşük. Karabük'te 847.440. sıra yeterli olmuş —
+            aynı üniversitede Matematik 492.574 istiyor. Yani <strong>daha kolay girilen, daha net
+            istihdamı olan</strong> bir bölüm. Az bilinmesi bir dezavantaj değil, bu durumda avantaj.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Yerleşemezse veya memnun kalmazsa: üç çıkış yolu</summary>
+        <div class="dbody">
+          <p><strong>Ek yerleştirme.</strong> Merkezî yerleştirme sonrası boş kalan kontenjanlar için
+            ÖSYM ek yerleştirme açıyor (genelde Eylül). Taban puanlar genelde düşer. Hiçbir yere
+            yerleşilemezse ilk durak burası.</p>
+          <p><strong>Yatay geçiş.</strong> Birinci yılın sonunda iyi bir ortalamayla daha iyi bir
+            üniversiteye yatay geçiş mümkün. Bu, "şimdi ulaşılabilir olana yerleş, sonra yükselt"
+            stratejisini gerçekçi kılıyor — özellikle Senaryo A'yı seçerseniz.</p>
+          <p><strong>İki yıllık + DGS.</strong> Aile bu seçeneği istemedi, o yüzden ana tabloların
+            dışında tuttum. Yine de not düşüyorum: Bilgisayar Programcılığı önlisansı + DGS ile
+            Bilgisayar/Yazılım Mühendisliği'ne dikey geçiş, 300 bin barajını tamamen dolanan tek yol.
+            Toplam süre 4–5 yıl, sonunda gerçek bir mühendislik diploması. Aday mühendisliği
+            gerçekten çok istiyorsa bu yol açık.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Bir yıl daha hazırlanmak mantıklı mı?</summary>
+        <div class="dbody">
+          <p>Sayılara bakalım. adayın AYT Matematik neti 40 soruda 8,25; Fizik 5,50; Kimya 2,50.
+            Bu, <em>konu eksiği</em> profili — tekrar hazırlanan bir öğrencide en çok iyileşen alan.
+            300 binin altına inmek için gereken artış büyük ama imkânsız değil.</p>
+          <p>Ancak karşı argüman güçlü: bir yıl kaybı + kurs maliyeti + tekrar aynı sonucu alma riski.
+            Ve bu raporun gösterdiği asıl şey şu — <strong>mühendislik olmadan da yazılımcı olunuyor.</strong>
+            Yazılım Geliştirme veya Veri Bilimi okuyup iyi projeler yapan biri, işe alımda
+            Yazılım Mühendisliği mezunuyla aynı masada. Bu durumda bir yılı yeniden sınava değil,
+            birinci sınıfta yazılım öğrenmeye harcamak daha verimli görünüyor.</p>
+          <p>Karar kriteri: aday <em>matematiği/mühendisliği</em> mi istiyor, yoksa <em>yazılımcı olmayı</em> mı?
+            İkincisiyse beklemeye gerek yok.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Hangi bölümü seçerse seçsin, birinci sınıfta yapılacak tek şey</summary>
+        <div class="dbody">
+          <p>Yazılım tarafında diplomanın adı ikincil; belirleyici olan portföy. Aday hangi bölüme
+            girerse girsin, birinci sınıf boyunca <strong>Python + SQL + Git</strong> ve bitmiş 2–3
+            gerçek proje, dört yılın sonunda diploma adından daha çok fark yaratacak. Matematik veya
+            İstatistik okuyorsa bu daha da kritik, çünkü müfredat onu kendiliğinden yazılıma taşımıyor.</p>
+          <p>Finans tarafında karşılığı: Excel/VBA ileri seviye, R veya Python, ve mümkünse
+            bir sigorta şirketinde ya da bankada yaz stajı. Aktüerya okursa aktüerlik sınavlarına
+            (SEDDK) erken başlamak ciddi avantaj.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button id="tema" type="button" aria-live="polite">
+  <span class="ikon" aria-hidden="true">◐</span><span id="tema-ad">Tema: Otomatik</span>
+</button>
+
+
+<footer class="wrap">
+  <p><strong>Kaynaklar.</strong> Program listesi, kontenjanlar, 2025 taban puan ve başarı sıraları,
+    koşul kodları: ÖSYM 2026-YKS Yükseköğretim Programları ve Kontenjanları Kılavuzu (21 Temmuz 2026)
+    ve resmî Tablo 4 verisi — 12.241 lisans programı işlenerek çıkarıldı. Başarı sırası barajları:
+    aynı kılavuzun Tablo 1B'si. Vakıf ücretleri: 2026-27 için ilan edilen karşılaştırma verisi
+    ve ailenin kampüs ziyaretlerinde aldığı teklifler. Kariyer ve maaş bilgileri: sektör kaynakları,
+    piyasa ortalamaları.</p>
+  <p><strong>Sınırlar.</strong> 2026 taban puanları henüz yok; tüm sıralar 2025 verisidir ve yıllar
+    arasında kayabilir. Ücretler program bazında değişir, bağlayıcı değildir, üniversiteden teyit
+    edilmelidir. Tercih öncesi ÖSYM'nin tercih dönemi içinde yeniden yayımladığı kılavuzu kontrol edin.</p>
+</footer>
+
+<script>
+const VERI = [{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"ALTINBAŞ ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"202990491","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":545000,"dort_yil":2180000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"DEMİROĞLU BİLİM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202650674","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":350000,"dort_yil":1400000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"FENERBAHÇE ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"209000171","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":25,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":600000,"dort_yil":2400000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ATLAS ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (İngilizce) (%50 İndirimli)","program_kodu":"209310425","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":31,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":480912,"dort_yil":2404560,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL AYDIN ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (İngilizce) (%50 İndirimli)","program_kodu":"202490884","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":90,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":200000,"dort_yil":1000000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL AYDIN ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202490898","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":100,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":200000,"dort_yil":800000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (%50 İndirimli)","program_kodu":"210302355","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Matematik (%50 İndirimli)","program_kodu":"210301242","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"210302390","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"210301634","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":85,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BİLGİ ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"202590505","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":700000,"dort_yil":2800000,"butce_ici":false},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BİLGİ ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"202590274","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":15,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":700000,"dort_yil":3500000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"207590114","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":31,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":363000,"dort_yil":1452000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (%50 İndirimli)","program_kodu":"207500136","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":20,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":363000,"dort_yil":1452000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"207500150","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":20,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":363000,"dort_yil":1452000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"207500164","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":20,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":363000,"dort_yil":1452000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GALATA ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"209810409","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":24,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":258750,"dort_yil":1035000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GALATA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"209810012","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":41,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":258750,"dort_yil":1035000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GELİŞİM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202712813","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":59,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":350000,"dort_yil":1400000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GELİŞİM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"202791173","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":350000,"dort_yil":1750000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GELİŞİM ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (%50 İndirimli)","program_kodu":"202791215","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":350000,"dort_yil":1400000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GELİŞİM ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"202791243","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":37,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":350000,"dort_yil":1400000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL GELİŞİM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202790589","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":48,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":350000,"dort_yil":1400000,"butce_ici":true},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL KÜLTÜR ÜNİVERSİTESİ","program_adi":"Matematik ve Bilgisayar Bilimleri (%50 İndirimli)","program_kodu":"203090171","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":615000,"dort_yil":2460000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"210402124","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":84,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":467500,"dort_yil":1870000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"210402145","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":64,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":467500,"dort_yil":2337500,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"210403069","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":41,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":467500,"dort_yil":1870000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL OKAN ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (%50 İndirimli)","program_kodu":"204710565","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":47,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":639961,"dort_yil":2559844,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL OKAN ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (İngilizce) (%50 İndirimli)","program_kodu":"204790575","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":59,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":639961,"dort_yil":3199805,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL RUMELİ ÜNİVERSİTESİ","program_adi":"Bilgisayar Bilimleri (%50 İndirimli)","program_kodu":"208151379","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":524244,"dort_yil":2096976,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL RUMELİ ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (%50 İndirimli)","program_kodu":"208151393","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":524244,"dort_yil":2096976,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TOPKAPI ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"205090443","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":54,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":400000,"dort_yil":1600000,"butce_ici":true},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTİNYE ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"208450829","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":25,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":360000,"dort_yil":1800000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTİNYE ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"208451106","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":360000,"dort_yil":1440000,"butce_ici":true},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"YEDİTEPE ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"206100794","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":15,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":650000,"dort_yil":3250000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"C","il":"Antalya","tur":"Vakıf","universite":"ALANYA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"210100500","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"ANKARA BİLİM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"209510166","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"ANKARA BİLİM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"209510034","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Matematik","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"ATILIM ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"200290161","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":14,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":580000,"dort_yil":2900000,"butce_ici":false},{"aile":"Matematik","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"ÇANKAYA ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"201110765","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":12,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":655000,"dort_yil":3275000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"C","il":"Konya","tur":"Vakıf","universite":"KONYA GIDA VE TARIM ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"208310138","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":39,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"OSTİM TEKNİK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"209110064","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":55,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Matematik","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"TED ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"206710449","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":21,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":640000,"dort_yil":3200000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"D","il":"Nevşehir","tur":"Vakıf","universite":"KAPADOKYA ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (%50 İndirimli)","program_kodu":"203852160","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":51,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"D","il":"Nevşehir","tur":"Vakıf","universite":"KAPADOKYA ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"203852174","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":51,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"D","il":"Nevşehir","tur":"Vakıf","universite":"KAPADOKYA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"203852216","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":68,"sira_2025":null,"oran":null,"durum":"2025'te kontenjan DOLMADI","sans":"Kontenjan dolmadı","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"210302432","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":34,"sira_2025":1393231,"oran":1.503,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":507190,"dort_yil":2535950,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"ALTINBAŞ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202911434","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":1375348,"oran":1.484,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":545000,"dort_yil":2180000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TOPKAPI ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"205090144","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":85,"sira_2025":1297080,"oran":1.4,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":400000,"dort_yil":2000000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (%50 İndirimli)","program_kodu":"210403048","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":33,"sira_2025":993822,"oran":2.468,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":467500,"dort_yil":1870000,"butce_ici":false},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TİCARET ÜNİVERSİTESİ","program_adi":"Matematik (%50 İndirimli)","program_kodu":"203410323","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":815371,"oran":2.025,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":500000,"dort_yil":2000000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"210403090","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":33,"sira_2025":802781,"oran":1.994,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":467500,"dort_yil":1870000,"butce_ici":false},{"aile":"Finans/Aktüerya","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TİCARET ÜNİVERSİTESİ","program_adi":"İstatistik (%50 İndirimli)","program_kodu":"203490153","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":32,"sira_2025":755896,"oran":1.877,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":500000,"dort_yil":2000000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"UFUK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"205850696","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":25,"sira_2025":1226117,"oran":1.323,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"ÇANKAYA ÜNİVERSİTESİ","program_adi":"Bilgisayar Bilimleri (İngilizce) (%50 İndirimli)","program_kodu":"201190104","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":32,"sira_2025":746313,"oran":1.853,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":655000,"dort_yil":3275000,"butce_ici":false},{"aile":"Finans/Aktüerya","kademe":"D","il":"Karabük","tur":"Devlet","universite":"KARABÜK ÜNİVERSİTESİ","program_adi":"Aktüerya Bilimleri","program_kodu":"106190105","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":847440,"oran":2.105,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Kırıkkale","tur":"Devlet","universite":"KIRIKKALE ÜNİVERSİTESİ","program_adi":"Aktüerya Bilimleri","program_kodu":"106690363","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":538396,"oran":1.337,"durum":"2025'te doldu","sans":"Çok güvenli","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"FENERBAHÇE ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"209010081","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":76,"sira_2025":1154154,"oran":1.245,"durum":"2025'te doldu","sans":"Güvenli","yillik":600000,"dort_yil":3000000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"IŞIK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202090267","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":35,"sira_2025":1147090,"oran":1.238,"durum":"2025'te doldu","sans":"Güvenli","yillik":680000,"dort_yil":2720000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTİNYE ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"208450808","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":1097878,"oran":1.185,"durum":"2025'te doldu","sans":"Güvenli","yillik":360000,"dort_yil":1440000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ATLAS ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"209310411","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":34,"sira_2025":1085375,"oran":1.171,"durum":"2025'te doldu","sans":"Güvenli","yillik":480912,"dort_yil":2404560,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTİNYE ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"208410556","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":76,"sira_2025":1072095,"oran":1.157,"durum":"2025'te doldu","sans":"Güvenli","yillik":360000,"dort_yil":1800000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TOPKAPI ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"205090101","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":85,"sira_2025":1049909,"oran":1.133,"durum":"2025'te doldu","sans":"Güvenli","yillik":400000,"dort_yil":1600000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"DOĞUŞ ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"201200388","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":517980,"oran":1.286,"durum":"2025'te doldu","sans":"Güvenli","yillik":408184,"dort_yil":1632736,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"BİRUNİ ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"207651090","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":513948,"oran":1.276,"durum":"2025'te doldu","sans":"Güvenli","yillik":350000,"dort_yil":1400000,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Malatya","tur":"Devlet","universite":"İNÖNÜ ÜNİVERSİTESİ","program_adi":"Ekonometri","program_kodu":"105310213","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":1072974,"oran":1.158,"durum":"2025'te doldu","sans":"Güvenli","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Karabük","tur":"Devlet","universite":"KARABÜK ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"106190362","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":492574,"oran":1.223,"durum":"2025'te doldu","sans":"Güvenli","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Çorum","tur":"Devlet","universite":"HİTİT ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"105190236","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":480378,"oran":1.193,"durum":"2025'te doldu","sans":"Güvenli","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Erzurum","tur":"Devlet","universite":"ERZURUM TEKNİK ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"103710021","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":452796,"oran":1.125,"durum":"2025'te doldu","sans":"Güvenli","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL AREL ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"202390208","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":65,"sira_2025":988143,"oran":1.066,"durum":"2025'te doldu","sans":"Makul","yillik":240000,"dort_yil":960000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"YEDİTEPE ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (İngilizce) (%50 İndirimli)","program_kodu":"206190540","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":50,"sira_2025":450390,"oran":1.119,"durum":"2025'te doldu","sans":"Makul","yillik":650000,"dort_yil":3250000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"C","il":"Antalya","tur":"Vakıf","universite":"ANTALYA BELEK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"210200318","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":25,"sira_2025":1008006,"oran":1.088,"durum":"2025'te doldu","sans":"Makul","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Finans/Aktüerya","kademe":"D","il":"Sivas","tur":"Devlet","universite":"SİVAS CUMHURİYET ÜNİVERSİTESİ","program_adi":"Ekonometri","program_kodu":"102690264","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":1037490,"oran":1.12,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Şanlıurfa","tur":"Devlet","universite":"HARRAN ÜNİVERSİTESİ","program_adi":"Ekonometri","program_kodu":"105090170","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":1016007,"oran":1.096,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Yozgat","tur":"Devlet","universite":"YOZGAT BOZOK ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"102310046","burs":"","ingilizce":"","uzaktan":"","kontenjan":25,"sira_2025":450171,"oran":1.118,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Karaman","tur":"Devlet","universite":"KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"106310113","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":449316,"oran":1.116,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Çankırı","tur":"Devlet","universite":"ÇANKIRI KARATEKİN ÜNİVERSİTESİ","program_adi":"İstatistik","program_kodu":"102890207","burs":"","ingilizce":"","uzaktan":"","kontenjan":35,"sira_2025":444777,"oran":1.105,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Kastamonu","tur":"Devlet","universite":"KASTAMONU ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"106410184","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":441320,"oran":1.096,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Kırşehir","tur":"Devlet","universite":"KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"100610085","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":439826,"oran":1.092,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Tokat","tur":"Devlet","universite":"TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"104310094","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":437667,"oran":1.087,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Çankırı","tur":"Devlet","universite":"ÇANKIRI KARATEKİN ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce)","program_kodu":"102810192","burs":"","ingilizce":"İngilizce","uzaktan":"","kontenjan":30,"sira_2025":437257,"oran":1.086,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Aksaray","tur":"Devlet","universite":"AKSARAY ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"100810162","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":430771,"oran":1.07,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Adıyaman","tur":"Devlet","universite":"ADIYAMAN ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"100210053","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":425215,"oran":1.056,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Çankırı","tur":"Devlet","universite":"ÇANKIRI KARATEKİN ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"102810086","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":419593,"oran":1.042,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Bartın","tur":"Devlet","universite":"BARTIN ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"101610197","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":408351,"oran":1.014,"durum":"2025'te doldu","sans":"Makul","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"BAHÇEŞEHİR ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (Burslu)","program_kodu":"200500220","burs":"Tam Burslu","ingilizce":"İngilizce","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"BAHÇEŞEHİR ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"200500234","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":27,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"BEYKOZ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (Burslu)","program_kodu":"200800157","burs":"Tam Burslu","ingilizce":"İngilizce","uzaktan":"","kontenjan":6,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"BEYKOZ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"200800164","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":19,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"HALİÇ ÜNİVERSİTESİ","program_adi":"Matematik (%50 İndirimli)","program_kodu":"201910112","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":29,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":273000,"dort_yil":1092000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"İstatistik ve Bilgisayar Bilimleri (Burslu)","program_kodu":"210302530","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"İstatistik ve Bilgisayar Bilimleri (%50 İndirimli)","program_kodu":"210302537","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Matematik ve Bilgisayar Bilimleri (Burslu)","program_kodu":"210302544","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Matematik ve Bilgisayar Bilimleri (%50 İndirimli)","program_kodu":"210302551","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (Burslu)","program_kodu":"210302558","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL BEYKENT ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (%50 İndirimli)","program_kodu":"210302565","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":507190,"dort_yil":2028760,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL RUMELİ ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (İngilizce) (Burslu)","program_kodu":"208100101","burs":"Tam Burslu","ingilizce":"İngilizce","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL RUMELİ ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (İngilizce) (%50 İndirimli)","program_kodu":"208100108","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":524244,"dort_yil":2621220,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TİCARET ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (Burslu)","program_kodu":"203400101","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":6,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TİCARET ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (%50 İndirimli)","program_kodu":"203400108","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":23,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":500000,"dort_yil":2000000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TOPKAPI ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (Burslu)","program_kodu":"205000143","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL TOPKAPI ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (%50 İndirimli)","program_kodu":"205000150","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":400000,"dort_yil":1600000,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"B","il":"Eskişehir","tur":"Devlet","universite":"ANADOLU ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (İngilizce)","program_kodu":"101000122","burs":"","ingilizce":"İngilizce","uzaktan":"","kontenjan":30,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"C","il":"Kayseri","tur":"Devlet","universite":"KAYSERİ ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"112300136","burs":"","ingilizce":"","uzaktan":"","kontenjan":20,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"C","il":"Kayseri","tur":"Devlet","universite":"KAYSERİ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri","program_kodu":"112300157","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"C","il":"Antalya","tur":"Vakıf","universite":"ALANYA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (Burslu)","program_kodu":"210100479","burs":"Tam Burslu","ingilizce":"İngilizce","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Antalya","tur":"Vakıf","universite":"ALANYA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"210100486","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Trabzon","tur":"Vakıf","universite":"AVRASYA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"200300304","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Mersin","tur":"Vakıf","universite":"ÇAĞ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (Burslu)","program_kodu":"201000101","burs":"Tam Burslu","ingilizce":"İngilizce","uzaktan":"","kontenjan":9,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Mersin","tur":"Vakıf","universite":"ÇAĞ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"201000108","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":30,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"OSTİM TEKNİK ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (Burslu)","program_kodu":"209100164","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":39,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (Burslu)","program_kodu":"205400157","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"205400164","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":34,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"D","il":"Afyonkarahisar","tur":"Devlet","universite":"AFYON KOCATEPE ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"100400122","burs":"","ingilizce":"","uzaktan":"","kontenjan":20,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Niğde","tur":"Devlet","universite":"NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"108100143","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Nevşehir","tur":"Vakıf","universite":"KAPADOKYA ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi (%50 İndirimli)","program_kodu":"203800164","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"D","il":"Nevşehir","tur":"Vakıf","universite":"KAPADOKYA ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (%50 İndirimli)","program_kodu":"203800171","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":64,"sira_2025":null,"oran":null,"durum":"2026'da yeni açıldı","sans":"Yeni program","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"DOĞUŞ ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"201200290","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":76,"sira_2025":847342,"oran":0.914,"durum":"2025'te doldu","sans":"Sınırda","yillik":408184,"dort_yil":1632736,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"YEDİTEPE ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (İngilizce) (%50 İndirimli)","program_kodu":"206190617","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":45,"sira_2025":383320,"oran":0.952,"durum":"2025'te doldu","sans":"Sınırda","yillik":650000,"dort_yil":3250000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (Burslu)","program_kodu":"207500143","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":374798,"oran":0.931,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"B","il":"Bilecik","tur":"Devlet","universite":"BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"101910104","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":395236,"oran":0.982,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"B","il":"Kırklareli","tur":"Devlet","universite":"KIRKLARELİ ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"106710199","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":374255,"oran":0.929,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"OSTİM TEKNİK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"209110044","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":55,"sira_2025":880851,"oran":0.951,"durum":"2025'te doldu","sans":"Sınırda","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"TÜRK HAVA KURUMU ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"205750158","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":42,"sira_2025":852885,"oran":0.92,"durum":"2025'te doldu","sans":"Sınırda","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"C","il":"Ankara","tur":"Vakıf","universite":"UFUK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"205810349","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":42,"sira_2025":840647,"oran":0.907,"durum":"2025'te doldu","sans":"Sınırda","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Finans/Aktüerya","kademe":"C","il":"Konya","tur":"Devlet","universite":"SELÇUK ÜNİVERSİTESİ","program_adi":"Aktüerya Bilimleri","program_kodu":"108990446","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":383440,"oran":0.952,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Erzurum","tur":"Devlet","universite":"ATATÜRK ÜNİVERSİTESİ","program_adi":"Ekonometri","program_kodu":"101410824","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":918067,"oran":0.991,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Kütahya","tur":"Devlet","universite":"KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ","program_adi":"Sigortacılık ve Risk Yönetimi","program_kodu":"103210326","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":888764,"oran":0.959,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Sivas","tur":"Devlet","universite":"SİVAS CUMHURİYET ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"102610176","burs":"","ingilizce":"","uzaktan":"","kontenjan":35,"sira_2025":401375,"oran":0.997,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Osmaniye","tur":"Devlet","universite":"OSMANİYE KORKUT ATA ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"108570718","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":400808,"oran":0.995,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Elazığ","tur":"Devlet","universite":"FIRAT ÜNİVERSİTESİ","program_adi":"İstatistik","program_kodu":"103990287","burs":"","ingilizce":"","uzaktan":"","kontenjan":25,"sira_2025":398966,"oran":0.991,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Şanlıurfa","tur":"Devlet","universite":"HARRAN ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"105090340","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":398605,"oran":0.99,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Niğde","tur":"Devlet","universite":"NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"108190303","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":398405,"oran":0.989,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Erzurum","tur":"Devlet","universite":"ATATÜRK ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"101410145","burs":"","ingilizce":"","uzaktan":"","kontenjan":60,"sira_2025":396846,"oran":0.986,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Sinop","tur":"Devlet","universite":"SİNOP ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"109110054","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":392875,"oran":0.976,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Sivas","tur":"Devlet","universite":"SİVAS CUMHURİYET ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"102690270","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":390238,"oran":0.969,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Amasya","tur":"Devlet","universite":"AMASYA ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"100900150","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":390003,"oran":0.969,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Erzurum","tur":"Devlet","universite":"ATATÜRK ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"101490887","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":388739,"oran":0.965,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Erzurum","tur":"Devlet","universite":"ATATÜRK ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"101490476","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":384078,"oran":0.954,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Kırıkkale","tur":"Devlet","universite":"KIRIKKALE ÜNİVERSİTESİ","program_adi":"İstatistik","program_kodu":"106690489","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":380246,"oran":0.944,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Nevşehir","tur":"Devlet","universite":"NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"108010119","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":379417,"oran":0.942,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Karaman","tur":"Devlet","universite":"KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"106390262","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":377618,"oran":0.938,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Şanlıurfa","tur":"Devlet","universite":"HARRAN ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"105010058","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":377238,"oran":0.937,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Burdur","tur":"Devlet","universite":"BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"107390132","burs":"","ingilizce":"","uzaktan":"","kontenjan":70,"sira_2025":374287,"oran":0.93,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Zonguldak","tur":"Devlet","universite":"ZONGULDAK BÜLENT ECEVİT ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"110310047","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":369764,"oran":0.918,"durum":"2025'te doldu","sans":"Sınırda","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"IŞIK ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (İngilizce) (%50 İndirimli)","program_kodu":"202090269","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":36,"sira_2025":816628,"oran":0.881,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":680000,"dort_yil":3400000,"butce_ici":false},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri (Burslu)","program_kodu":"207500129","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":357560,"oran":0.888,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"A","il":"İstanbul","tur":"Vakıf","universite":"İSTANBUL ESENYURT ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme (Burslu)","program_kodu":"207500157","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":5,"sira_2025":337954,"oran":0.839,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"B","il":"Bursa","tur":"Vakıf","universite":"MUDANYA ÜNİVERSİTESİ","program_adi":"Yönetim Bilişim Sistemleri (%50 İndirimli)","program_kodu":"210000647","burs":"%50 İndirimli","ingilizce":"","uzaktan":"","kontenjan":29,"sira_2025":815690,"oran":0.88,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"B","il":"Bilecik","tur":"Devlet","universite":"BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ","program_adi":"İstatistik ve Bilgisayar Bilimleri","program_kodu":"101990042","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":341639,"oran":0.848,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"B","il":"Düzce","tur":"Devlet","universite":"DÜZCE ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"103310122","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":335118,"oran":0.832,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"B","il":"Edirne","tur":"Devlet","universite":"TRAKYA ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"109490288","burs":"","ingilizce":"","uzaktan":"","kontenjan":60,"sira_2025":325021,"oran":0.807,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"C","il":"İzmir","tur":"Vakıf","universite":"İZMİR EKONOMİ ÜNİVERSİTESİ","program_adi":"Matematik (İngilizce) (%50 İndirimli)","program_kodu":"203510597","burs":"%50 İndirimli","ingilizce":"İngilizce","uzaktan":"","kontenjan":19,"sira_2025":358294,"oran":0.89,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":600300,"dort_yil":3001500,"butce_ici":false},{"aile":"Finans/Aktüerya","kademe":"C","il":"Konya","tur":"Devlet","universite":"NECMETTİN ERBAKAN ÜNİVERSİTESİ","program_adi":"İstatistik","program_kodu":"107090277","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":327007,"oran":0.812,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Kütahya","tur":"Devlet","universite":"KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ","program_adi":"Ekonometri","program_kodu":"103210432","burs":"","ingilizce":"","uzaktan":"","kontenjan":60,"sira_2025":799696,"oran":0.863,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Finans/Aktüerya","kademe":"D","il":"Kırıkkale","tur":"Devlet","universite":"KIRIKKALE ÜNİVERSİTESİ","program_adi":"Ekonometri","program_kodu":"106610394","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":797668,"oran":0.861,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Kahramanmaraş","tur":"Devlet","universite":"KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"106010073","burs":"","ingilizce":"","uzaktan":"","kontenjan":32,"sira_2025":355623,"oran":0.883,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Malatya","tur":"Devlet","universite":"İNÖNÜ ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"105310179","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":353301,"oran":0.877,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Afyonkarahisar","tur":"Devlet","universite":"AFYON KOCATEPE ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"100410112","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":353218,"oran":0.877,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Ordu","tur":"Devlet","universite":"ORDU ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"108310028","burs":"","ingilizce":"","uzaktan":"","kontenjan":45,"sira_2025":353026,"oran":0.877,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Zonguldak","tur":"Devlet","universite":"ZONGULDAK BÜLENT ECEVİT ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"110390391","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":348042,"oran":0.864,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Burdur","tur":"Devlet","universite":"BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"107390142","burs":"","ingilizce":"","uzaktan":"","kontenjan":70,"sira_2025":347658,"oran":0.863,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Sivas","tur":"Devlet","universite":"SİVAS CUMHURİYET ÜNİVERSİTESİ","program_adi":"Yapay Zeka ve Makine Öğrenmesi","program_kodu":"102690427","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":341533,"oran":0.848,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Kütahya","tur":"Devlet","universite":"KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"103210105","burs":"","ingilizce":"","uzaktan":"","kontenjan":50,"sira_2025":339274,"oran":0.843,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Elazığ","tur":"Devlet","universite":"FIRAT ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"103910134","burs":"","ingilizce":"","uzaktan":"","kontenjan":24,"sira_2025":338226,"oran":0.84,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Sinop","tur":"Devlet","universite":"SİNOP ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği","program_kodu":"109190178","burs":"","ingilizce":"","uzaktan":"","kontenjan":40,"sira_2025":335676,"oran":0.834,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Hatay","tur":"Devlet","universite":"HATAY MUSTAFA KEMAL ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"107710284","burs":"","ingilizce":"","uzaktan":"","kontenjan":16,"sira_2025":335472,"oran":0.833,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Burdur","tur":"Devlet","universite":"BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"107310216","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":335438,"oran":0.833,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Çorum","tur":"Devlet","universite":"HİTİT ÜNİVERSİTESİ","program_adi":"Bilişim Sistemleri ve Teknolojileri","program_kodu":"105190208","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":334802,"oran":0.831,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Nevşehir","tur":"Vakıf","universite":"KAPADOKYA ÜNİVERSİTESİ","program_adi":"Veri Bilimi ve Analitiği (Burslu)","program_kodu":"203852167","burs":"Tam Burslu","ingilizce":"","uzaktan":"","kontenjan":8,"sira_2025":331539,"oran":0.823,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":null,"dort_yil":null,"butce_ici":null},{"aile":"Yazılım/Veri","kademe":"D","il":"Sivas","tur":"Devlet","universite":"SİVAS CUMHURİYET ÜNİVERSİTESİ","program_adi":"İstatistik ve Bilgisayar Bilimleri","program_kodu":"102690127","burs":"","ingilizce":"","uzaktan":"","kontenjan":20,"sira_2025":330117,"oran":0.82,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Uşak","tur":"Devlet","universite":"UŞAK ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"109890300","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":325966,"oran":0.81,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Matematik","kademe":"D","il":"Diyarbakır","tur":"Devlet","universite":"DİCLE ÜNİVERSİTESİ","program_adi":"Matematik","program_kodu":"103010082","burs":"","ingilizce":"","uzaktan":"","kontenjan":32,"sira_2025":323984,"oran":0.805,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true},{"aile":"Yazılım/Veri","kademe":"D","il":"Karaman","tur":"Devlet","universite":"KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ","program_adi":"Yazılım Geliştirme","program_kodu":"106390269","burs":"","ingilizce":"","uzaktan":"","kontenjan":30,"sira_2025":323531,"oran":0.804,"durum":"2025'te doldu","sans":"Uzak ihtimal","yillik":0,"dort_yil":0,"butce_ici":true}];
+const ILKER = { SAY: 402652, EA: 926689, TYT: 910836 };
+const KADEME_AD = { A: "A · İstanbul", B: "B · Marmara/yakın", C: "C · Büyükşehir", D: "D · Orta ölçekli il" };
+const SANS_SIRA = ["Kontenjan dolmadı", "Çok güvenli", "Güvenli", "Makul",
+                   "Yeni program", "Sınırda", "Uzak ihtimal"];
+
+const tbody = document.getElementById("tbody");
+const els = {
+  aile: document.getElementById("f-aile"), kademe: document.getElementById("f-kademe"),
+  tur: document.getElementById("f-tur"), sans: document.getElementById("f-sans"),
+  q: document.getElementById("f-q"), butce: document.getElementById("f-butce"),
+  hazirlik: document.getElementById("f-hazirlik"), count: document.getElementById("f-count"),
+};
+
+function fill(sel, vals, labels) {
+  vals.forEach(v => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = labels ? (labels[v] || v) : v;
+    sel.appendChild(o);
+  });
+}
+fill(els.aile, ["Yazılım/Veri", "Matematik", "Finans/Aktüerya"]);
+fill(els.kademe, ["A", "B", "C", "D"], KADEME_AD);
+fill(els.tur, ["Devlet", "Vakıf"]);
+fill(els.sans, SANS_SIRA);
+
+const tl = n => n == null ? "—" : n.toLocaleString("tr-TR");
+const chipFor = s => {
+  if (s === "Kontenjan dolmadı" || s === "Çok güvenli") return "c-safe";
+  if (s === "Güvenli" || s === "Makul") return "c-warn";
+  if (s === "Yeni program") return "c-flat";
+  return "c-risk";
+};
+
+function miniBar(r) {
+  // Eşik rayının satır ölçeği: adayın sırası %55'te sabit; program tabanı ona göre konumlanır.
+  if (r.sira_2025 == null) return '<div class="mini" title="Geçmiş veri yok"><i class="mark" style="left:55%"></i></div>';
+  const o = r.oran || 0;
+  const w = Math.max(3, Math.min(100, o * 55));
+  return `<div class="mini" title="2025 tabanı ${tl(r.sira_2025)} · oran ${o.toFixed(2)}x">
+    <i class="fill" style="width:${w}%"></i><i class="mark" style="left:55%"></i></div>`;
+}
+
+let sortKey = null, sortDir = 1;
+
+function rowsNow() {
+  const q = els.q.value.trim().toLowerCase();
+  let out = VERI.filter(r => {
+    if (els.aile.value && r.aile !== els.aile.value) return false;
+    if (els.kademe.value && r.kademe !== els.kademe.value) return false;
+    if (els.tur.value && r.tur !== els.tur.value) return false;
+    if (els.sans.value && r.sans !== els.sans.value) return false;
+    if (els.butce.checked && !(r.tur === "Devlet" || r.butce_ici === true)) return false;
+    if (els.hazirlik.checked && r.ingilizce) return false;
+    if (q && !(r.universite + " " + r.program_adi + " " + r.il).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (sortKey) {
+    out.sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      if (x == null && y == null) return 0;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * sortDir;
+    });
+  } else {
+    out.sort((a, b) => SANS_SIRA.indexOf(a.sans) - SANS_SIRA.indexOf(b.sans)
+      || a.kademe.localeCompare(b.kademe)
+      || (b.sira_2025 || 0) - (a.sira_2025 || 0));
+  }
+  return out;
+}
+
+/* ---------- Sayfalama ---------- */
+let sayfa = 1, sayfaBoyu = 25;
+const syEl = {
+  kap: document.getElementById("sayfalama"),
+  boy: document.getElementById("f-boy"),
+  bilgi: document.getElementById("sy-bilgi"),
+  no: document.getElementById("sy-no"),
+  geri: document.getElementById("sy-geri"),
+  ileri: document.getElementById("sy-ileri"),
+};
+
+/* 1 … n aralığından, aktif sayfanın etrafını gösteren kısa liste üret */
+function sayfaListesi(akt, toplam) {
+  if (toplam <= 7) {
+    return Array.from({ length: toplam }, (_, i) => i + 1);
+  }
+  const set = new Set([1, toplam, akt, akt - 1, akt + 1]);
+  if (akt <= 3) { set.add(2); set.add(3); set.add(4); }
+  if (akt >= toplam - 2) { set.add(toplam - 1); set.add(toplam - 2); set.add(toplam - 3); }
+  const list = [...set].filter(p => p >= 1 && p <= toplam).sort((a, b) => a - b);
+  const out = [];
+  list.forEach((p, i) => {
+    if (i && p - list[i - 1] > 1) out.push("…");
+    out.push(p);
+  });
+  return out;
+}
+
+function sayfalamaCiz(toplam, sayfaSayisi, ilk, son) {
+  if (!toplam) {
+    syEl.bilgi.textContent = "sonuç yok";
+    syEl.no.innerHTML = "";
+    syEl.geri.disabled = syEl.ileri.disabled = true;
+    return;
+  }
+  syEl.bilgi.textContent = `${tl(ilk)}–${tl(son)} / ${tl(toplam)} gösteriliyor`;
+  syEl.geri.disabled = sayfa <= 1;
+  syEl.ileri.disabled = sayfa >= sayfaSayisi;
+  if (sayfaSayisi <= 1) { syEl.no.innerHTML = ""; return; }
+  syEl.no.innerHTML = sayfaListesi(sayfa, sayfaSayisi).map(p =>
+    p === "…"
+      ? '<span class="bosluk" aria-hidden="true">…</span>'
+      : `<button type="button" data-p="${p}"${p === sayfa ? ' aria-current="true"' : ""}` +
+        `${Math.abs(p - sayfa) > 1 && p !== 1 && p !== sayfaSayisi ? ' class="gizle-mobil"' : ""}` +
+        ` aria-label="Sayfa ${p}">${p}</button>`
+  ).join("");
+}
+
+function render() {
+  const hepsi = rowsNow();
+  els.count.textContent = `${hepsi.length} / ${VERI.length} program`;
+
+  const boy = sayfaBoyu > 0 ? sayfaBoyu : (hepsi.length || 1);
+  const sayfaSayisi = Math.max(1, Math.ceil(hepsi.length / boy));
+  if (sayfa > sayfaSayisi) sayfa = sayfaSayisi;
+  if (sayfa < 1) sayfa = 1;
+  const bas = (sayfa - 1) * boy;
+  const rows = hepsi.slice(bas, bas + boy);
+  sayfalamaCiz(hepsi.length, sayfaSayisi,
+               hepsi.length ? bas + 1 : 0, bas + rows.length);
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td class="tbos" colspan="9">' +
+      'Bu filtrelerle eşleşen program yok. Bir filtreyi gevşetmeyi deneyin.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(r => {
+    const tags = [];
+    if (r.burs) tags.push(`<span class="chip c-flat">${r.burs}</span>`);
+    if (r.ingilizce) tags.push('<span class="chip c-flat">İng. · hazırlık riski</span>');
+    if (r.uzaktan) tags.push('<span class="chip c-flat">Uzaktan</span>');
+    const siraCell = r.sira_2025 != null ? tl(r.sira_2025)
+      : (r.durum.indexOf("DOLMADI") > -1 ? '<span class="chip c-safe">Dolmadı</span>'
+                                         : '<span class="chip c-flat">2026 yeni</span>');
+    const ucret = r.tur === "Devlet" ? '<span class="chip c-safe">Ücretsiz</span>'
+      : r.yillik == null ? '<span class="muted">sorulacak</span>'
+      : r.yillik === 0 ? '<span class="chip c-safe">Tam burs</span>'
+      : tl(r.yillik);
+    return `<tr>
+      <td><span class="uni">${r.universite}</span><br>
+          <span class="prog">${r.program_adi}</span><br>
+          <span class="fac">${r.aile}${tags.length ? " · " + tags.join(" ") : ""}</span></td>
+      <td>${r.il}<br><span class="fac">${KADEME_AD[r.kademe]}</span></td>
+      <td class="n">${siraCell}</td>
+      <td>${miniBar(r)}</td>
+      <td class="n">${r.oran != null ? r.oran.toFixed(2) + "x" : "—"}</td>
+      <td><span class="chip ${chipFor(r.sans)}">${r.sans}</span></td>
+      <td class="n">${ucret}</td>
+      <td class="n">${r.tur === "Devlet" ? "—" : tl(r.dort_yil)}</td>
+      <td class="n">${r.kontenjan ?? "—"}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* Tablonun üstüne dön: sayfa değişince kullanıcı tablonun ortasında/altında kalmasın */
+function tabloyaDon() {
+  const t = document.getElementById("tbl");
+  if (!t || !t.getBoundingClientRect) return;
+  const ust = t.getBoundingClientRect().top;
+  if (ust < 0) t.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function sayfayaGit(p) { sayfa = p; render(); tabloyaDon(); }
+
+syEl.geri.addEventListener("click", () => sayfayaGit(sayfa - 1));
+syEl.ileri.addEventListener("click", () => sayfayaGit(sayfa + 1));
+syEl.no.addEventListener("click", e => {
+  const b = e.target.closest ? e.target.closest("button[data-p]") : null;
+  if (b) sayfayaGit(parseInt(b.dataset.p, 10));
+});
+syEl.boy.addEventListener("change", () => {
+  sayfaBoyu = parseInt(syEl.boy.value, 10) || 0;
+  sayfa = 1;
+  render();
+});
+
+document.querySelectorAll("th.sortable").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.k;
+    if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+    document.querySelectorAll("th.sortable").forEach(o => o.classList.remove("up", "down"));
+    th.classList.add(sortDir === 1 ? "up" : "down");
+    sayfa = 1;               // sıralama değişti -> baştan başla
+    render();
+  });
+});
+Object.values(els).forEach(e => {
+  if (e && e.tagName && e.id !== "f-count") {
+    e.addEventListener(e.type === "search" || e.tagName === "INPUT" && e.type !== "checkbox" ? "input" : "change",
+      () => { sayfa = 1; render(); });   // filtre değişti -> 1. sayfaya dön
+  }
+});
+
+/* Yazdırırken sadece açık sayfa basılmasın: geçici olarak tüm satırları göster. */
+let yazdirmaYedek = null;
+window.addEventListener("beforeprint", () => {
+  if (sayfaBoyu === 0) return;
+  yazdirmaYedek = { boy: sayfaBoyu, s: sayfa };
+  sayfaBoyu = 0; sayfa = 1; render();
+});
+window.addEventListener("afterprint", () => {
+  if (!yazdirmaYedek) return;
+  sayfaBoyu = yazdirmaYedek.boy; sayfa = yazdirmaYedek.s;
+  yazdirmaYedek = null; render();
+});
+
+render();
+
+/* --- tema döngüsü: otomatik -> açık -> koyu --- */
+(function () {
+  var b = document.getElementById("tema"), ad = document.getElementById("tema-ad");
+  var ikon = b.querySelector(".ikon");
+  var sira = ["auto", "light", "dark"];
+  var etiket = { auto: "Tema: Otomatik", light: "Tema: Açık", dark: "Tema: Koyu" };
+  var simge = { auto: "◐", light: "☀", dark: "☾" };
+  var s;
+  try { s = localStorage.getItem("ilker-tema"); } catch (e) { s = null; }
+  if (sira.indexOf(s) < 0) s = "auto";
+  function uygula() {
+    if (s === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", s);
+    ad.textContent = etiket[s];
+    ikon.textContent = simge[s];
+    try { localStorage.setItem("ilker-tema", s); } catch (e) {}
+  }
+  b.addEventListener("click", function () {
+    s = sira[(sira.indexOf(s) + 1) % sira.length];
+    uygula();
+  });
+  uygula();
+})();
+</script>
+</body>
+</html>

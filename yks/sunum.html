@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bölüm Tanıtım Sunumu · 2026 YKS</title>
+<meta name="description" content="402.652 sayısal sırasıyla girebilecek bölümler: ne okunur, nasıl mezun olunur, mezunlar ne iş yapar, istihdam istatistikleri ve 4 yıl sonrası.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  img, svg { max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; }
+
+  /* ─────────── Tokens: kareli defter + mürekkep + tebeşir turkuazı ─────────── */
+  :root {
+    --bg:        #F7F8FA;
+    --grid:      #E3EAF1;
+    --grid-5:    #D3DEE9;
+    --card:      #FFFFFF;
+    --card-2:    #EEF2F6;
+    --ink:       #16202B;
+    --ink-2:     #38475A;
+    --slate:     #667789;
+    --slate-2:   #8E9CAB;
+    --rule:      #D7DFE8;
+    --rule-soft: #E7ECF2;
+
+    --accent:    #0D6E6E;   /* tebeşir turkuazı — tek ana aksan */
+    --accent-w:  #E0F0EF;
+    --amber:     #A85B1E;   /* dikkat */
+    --amber-w:   #F8EEE2;
+    --good:      #2E6A4F;
+    --good-w:    #E4EFE9;
+    --risk:      #A62639;
+    --risk-w:    #F6E7EA;
+
+    --f-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --f-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --f-data:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0D1218; --grid:#18212C; --grid-5:#222E3B; --card:#141C25; --card-2:#1C262F;
+      --ink:#E6EDF3; --ink-2:#B9C6D3; --slate:#7D8B9C; --slate-2:#5F6D7C;
+      --rule:#28323D; --rule-soft:#1E2732;
+      --accent:#3FB5AC; --accent-w:#0E2A29; --amber:#D69A54; --amber-w:#2A2114;
+      --good:#6DBF97; --good-w:#132420; --risk:#E4778A; --risk-w:#2C1A1F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0D1218; --grid:#18212C; --grid-5:#222E3B; --card:#141C25; --card-2:#1C262F;
+    --ink:#E6EDF3; --ink-2:#B9C6D3; --slate:#7D8B9C; --slate-2:#5F6D7C;
+    --rule:#28323D; --rule-soft:#1E2732;
+    --accent:#3FB5AC; --accent-w:#0E2A29; --amber:#D69A54; --amber-w:#2A2114;
+    --good:#6DBF97; --good-w:#132420; --risk:#E4778A; --risk-w:#2C1A1F;
+  }
+  :root[data-theme="light"] {
+    --bg:#F7F8FA; --grid:#E3EAF1; --grid-5:#D3DEE9; --card:#FFFFFF; --card-2:#EEF2F6;
+    --ink:#16202B; --ink-2:#38475A; --slate:#667789; --slate-2:#8E9CAB;
+    --rule:#D7DFE8; --rule-soft:#E7ECF2;
+    --accent:#0D6E6E; --accent-w:#E0F0EF; --amber:#A85B1E; --amber-w:#F8EEE2;
+    --good:#2E6A4F; --good-w:#E4EFE9; --risk:#A62639; --risk-w:#F6E7EA;
+  }
+
+  /* ─────────── Kareli defter zemini ─────────── */
+  body {
+    margin: 0; color: var(--ink); font-family: var(--f-body);
+    font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    background-image:
+      repeating-linear-gradient(0deg,  var(--grid) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(0deg,  var(--grid-5) 0 1px, transparent 1px 130px),
+      repeating-linear-gradient(90deg, var(--grid-5) 0 1px, transparent 1px 130px);
+  }
+
+  /* ─────────── Slayt yapısı ─────────── */
+  #dek { scroll-snap-type: y proximity; }
+  .slayt {
+    min-height: 100vh; min-height: 100dvh;
+    scroll-snap-align: start; scroll-snap-stop: always;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(48px, 7vh, 92px) clamp(18px, 5vw, 68px) clamp(64px, 9vh, 104px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ic { width: 100%; max-width: 1120px; margin: 0 auto; }
+  .ic.dar { max-width: 780px; }
+
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.16; }
+  h1 { font-size: clamp(2.1rem, 5.6vw, 4rem); letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); letter-spacing: -.015em; }
+  h3 { font-size: clamp(1.05rem, 1.7vw, 1.28rem); }
+  h4 { font-family: var(--f-body); font-size: .96rem; font-weight: 650; margin: 0; }
+  p  { margin: 0; }
+  .lede { font-size: clamp(1.02rem, 1.5vw, 1.22rem); color: var(--ink-2); max-width: 66ch; }
+  .kicik { font-size: .855rem; }
+  .muted { color: var(--slate); }
+  .num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+  .stack { display: flex; flex-direction: column; }
+  .stack > * + * { margin-top: var(--g, 1rem); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 16px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); }
+
+  /* ─────────── Kartlar ─────────── */
+  .kartlar { display: grid; gap: 14px; }
+  .k2 { grid-template-columns: repeat(auto-fit, minmax(276px, 1fr)); }
+  .k3 { grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); }
+  .k4 { grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); }
+  .kart {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 17px 18px 19px;
+  }
+  .kart.vurgu { border-color: var(--accent); border-left-width: 3px; }
+  .kart h4 { margin-bottom: 7px; }
+  .kart p { font-size: .885rem; color: var(--ink-2); }
+  .kart p + p { margin-top: 7px; }
+  .kart .rakam {
+    font-family: var(--f-data); font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; color: var(--accent);
+    display: block; line-height: 1.1; letter-spacing: -.02em;
+  }
+  .kart .birim { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; color: var(--slate); font-weight: 650; }
+
+  /* ─────────── Yıl şeridi (müfredat) ─────────── */
+  .yillar { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 3px;
+    grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); }
+  .yil { background: var(--card); padding: 15px 16px 17px; }
+  .yil .no {
+    font-family: var(--f-data); font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+    color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 7px;
+  }
+  .yil h4 { font-size: .9rem; margin-bottom: 6px; }
+  .yil ul { margin: 0; padding-left: 1.05rem; }
+  .yil li { font-size: .83rem; color: var(--ink-2); margin-top: 4px; }
+
+  /* ─────────── Etiketler ─────────── */
+  .cip {
+    display: inline-block; font-size: .69rem; font-weight: 700; letter-spacing: .04em;
+    padding: 3px 8px; border-radius: 2px; border: 1px solid; white-space: nowrap;
+  }
+  .c-iyi  { background: var(--good-w);  color: var(--good);  border-color: var(--good); }
+  .c-orta { background: var(--amber-w); color: var(--amber); border-color: var(--amber); }
+  .c-kotu { background: var(--risk-w);  color: var(--risk);  border-color: var(--risk); }
+  .c-not  { background: var(--card-2);  color: var(--slate); border-color: var(--rule); }
+  .c-ana  { background: var(--accent-w); color: var(--accent); border-color: var(--accent); }
+  .cipler { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  /* ─────────── Tablo ─────────── */
+  .kaydir { overflow-x: auto; border: 1px solid var(--rule); border-radius: 3px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .855rem; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--rule-soft); }
+  thead th {
+    background: var(--card-2); font-size: .69rem; letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 700; white-space: nowrap; border-bottom: 1px solid var(--rule); color: var(--ink);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.n { font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr.one td { background: var(--accent-w); }
+  caption { caption-side: bottom; text-align: left; padding: 10px 12px; font-size: .78rem; color: var(--slate); }
+
+  /* ─────────── Not blokları ─────────── */
+  .not { border-left: 3px solid var(--accent); padding: 3px 0 3px 15px; }
+  .not.dikkat { border-left-color: var(--amber); }
+  .not.iyi { border-left-color: var(--good); }
+  .not h4 { margin-bottom: 5px; }
+  .not p { font-size: .885rem; color: var(--ink-2); }
+
+  ul.duz { margin: 0; padding-left: 1.15rem; }
+  ul.duz li { font-size: .9rem; color: var(--ink-2); margin-top: 7px; }
+  ul.duz li b { color: var(--ink); }
+
+  /* ─────────── Gezinme ─────────── */
+  #ilerleme {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--accent); z-index: 60; transition: width .15s linear;
+  }
+  #arac {
+    position: fixed; right: 14px; bottom: 14px; z-index: 60;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 999px;
+    padding: 6px 8px; box-shadow: 0 1px 3px rgba(0,0,0,.10), 0 6px 20px rgba(0,0,0,.08);
+  }
+  #arac button {
+    cursor: pointer; background: transparent; border: 0; border-radius: 999px;
+    padding: 6px 9px; font-size: .88rem; font-weight: 650; line-height: 1;
+  }
+  #arac button:hover { background: var(--card-2); }
+  #sayac { font-family: var(--f-data); font-variant-numeric: tabular-nums;
+    font-size: .78rem; color: var(--slate); padding: 0 5px; min-width: 52px; text-align: center; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #dek { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    #arac, #ilerleme { display: none; }
+    body { background: #fff; }
+    .slayt { min-height: auto; page-break-after: always; border-bottom: 0; padding: 26px 0; }
+  }
+  @media (max-width: 640px) {
+    .slayt { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ilerleme"></div>
+
+<div id="dek">
+
+<!-- ══════════ 1 · KAPAK ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">2026 YKS · Bölüm Tanıtım Sunumu</span>
+    <h1>402.652 ile hangi bölüm okunabilir,<br>o bölümde ne oluyor?</h1>
+    <div class="stack" style="--g:20px; margin-top:26px">
+      <p class="lede">Sayısal sırası <strong class="num">402.652</strong>. Bu sıra ile girebildiği
+        dokuz bölümün her biri için: dört yıl boyunca ne okunuyor, nasıl mezun olunuyor,
+        mezunlar gerçekte ne iş yapıyor, iş bulma istatistikleri ne söylüyor ve dört yıl sonra
+        aday nerede olur.</p>
+      <div class="kartlar k4">
+        <div class="kart"><span class="birim">Aday bölüm</span><span class="rakam">9</span></div>
+        <div class="kart"><span class="birim">Girebildiği program</span><span class="rakam">174</span></div>
+        <div class="kart"><span class="birim">Lisans istihdam · TÜİK</span><span class="rakam">%73,9</span></div>
+        <div class="kart"><span class="birim">Ortalama ilk iş</span><span class="rakam">14,2</span><span class="birim">ay</span></div>
+      </div>
+      <p class="kicik muted">Veri kaynağı: ÖSYM 2026-YKS Kılavuzu ve resmî Tablo 4 (12.241 lisans
+        programı işlendi) · TÜİK 2025 Yükseköğretim İstihdam Göstergeleri · SEDDK aktüerlik mevzuatı ·
+        üniversite müfredatları. Bu sunum bölümleri tanıtır; hangi üniversiteye kaçıncı sırada
+        yazılacağı ayrı tercih raporunda.</p>
+      <p class="kicik"><a href="index.html" style="color:var(--accent)"><strong>Tercih raporu: 174 program, ücretler ve 24'lük liste →</strong></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 2 · HANGİ KAPILAR AÇIK ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Başlangıç noktası</span>
+    <h2>402.652 hangi kapıları açıyor</h2>
+    <div class="stack" style="--g:20px; margin-top:22px">
+      <p class="lede">Bir tek şeyi baştan netleştirmek gerekiyor: barajlar <em>meslek</em> adına değil,
+        <em>program</em> adına bağlı. Bu ayrım adayın bütün seçeneklerini belirliyor.</p>
+      <div class="kartlar k2">
+        <div class="kart" style="border-left:3px solid var(--risk)">
+          <h4>Kapalı — başarı sırası barajı var</h4>
+          <p><strong>Mühendisliğin tamamı</strong> (ilk 300.000): Bilgisayar, Yazılım, Yapay Zeka,
+            Endüstri, Elektrik-Elektronik… <strong>Mimarlık</strong> (250.000),
+            <strong>Öğretmenlik</strong> (300.000), <strong>Tıp</strong> (50.000),
+            <strong>Diş</strong> (80.000), <strong>Eczacılık</strong> ve <strong>Hukuk</strong> (100.000).</p>
+          <p class="kicik muted">Kural sert: kontenjan boş kalsa bile baraj altındaki aday yerleştirilmiyor.
+            Vakıf üniversiteleri de dahil.</p>
+        </div>
+        <div class="kart" style="border-left:3px solid var(--good)">
+          <h4>Açık — hiçbirinde baraj yok</h4>
+          <p><strong>Matematik</strong>, <strong>Matematik ve Bilgisayar Bilimleri</strong>,
+            <strong>İstatistik</strong>, <strong>Aktüerya Bilimleri</strong>,
+            <strong>Bilgisayar Bilimleri</strong>, <strong>Yazılım Geliştirme</strong>,
+            <strong>Veri Bilimi ve Analitiği</strong>, <strong>Bilişim Sistemleri ve
+            Teknolojileri</strong>, <strong>Yapay Zeka ve Makine Öğrenmesi</strong>.</p>
+          <p class="kicik muted">Her programın koşul kodları tek tek kontrol edilerek doğrulandı.</p>
+        </div>
+      </div>
+      <div class="not">
+        <h4>Sunumun çerçevesi</h4>
+        <p><strong>Yazılım Mühendisliği kapalı, ama Yazılım Geliştirme açık.</strong> Aynı işi yapan
+          insanları yetiştiren iki bölümden biri baraja takılıyor, diğeri takılmıyor. Yani adayın
+          hedefi kapanmadı — kapının adı değişti. Bu sunum o dokuz açık kapının arkasında ne
+          olduğunu anlatıyor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 3 · ÜÇ AİLE ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Harita</span>
+    <h2>Dokuz bölüm, üç çıkış kapısı</h2>
+    <p class="lede" style="margin-top:16px">Adayın söylediği iki hedef var: yazılımcı olmak ya da
+      bankacılık/finans. Bölümleri o hedeflere göre gruplayınca tablo netleşiyor.</p>
+    <div class="kartlar k3" style="margin-top:22px">
+      <div class="kart vurgu">
+        <span class="cip c-ana">Temel bilim</span>
+        <h4 style="margin-top:10px">Matematik ailesi</h4>
+        <p>Matematik · Matematik ve Bilgisayar Bilimleri</p>
+        <p class="kicik muted">En geniş diploma. Akademi, öğretmenlik, aktüerlik, finans ve yazılıma
+          <em>dolaylı</em> ama her yöne açık. Akademik altyapısı en oturmuş grup.</p>
+      </div>
+      <div class="kart">
+        <span class="cip c-not">Veri &amp; finans</span>
+        <h4 style="margin-top:10px">İstatistik ailesi</h4>
+        <p>İstatistik · Aktüerya Bilimleri</p>
+        <p class="kicik muted">Bankacılık, sigorta, risk yönetimi, veri analistliği. adayın
+          "bankacı/finans" hedefine en doğrudan giden grup.</p>
+      </div>
+      <div class="kart">
+        <span class="cip c-not">Yazılım &amp; veri</span>
+        <h4 style="margin-top:10px">Bilişim ailesi</h4>
+        <p>Yazılım Geliştirme · Veri Bilimi ve Analitiği · Bilgisayar Bilimleri ·
+          Bilişim Sistemleri · Yapay Zeka ve Makine Öğrenmesi</p>
+        <p class="kicik muted">Müfredat doğrudan programlama üzerine kurulu. Ama grubun büyük kısmı
+          çok yeni — sonraki slaytta bunun ne demek olduğu var.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 4 · AKADEMİK OLGUNLUK ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">En önemli karşılaştırma</span>
+    <h2>Hangi bölüm gerçekten oturmuş?</h2>
+    <p class="lede" style="margin-top:16px">ÖSYM kılavuzu her program için öğretim üyesi sayısını,
+      akreditasyon durumunu ve <em>mezunlarının KPSS ortalamasını</em> yayınlıyor. Bunları bölüm
+      bazında topladığımızda ortaya çıkan tablo, tercih kararını doğrudan etkiliyor.</p>
+    <div class="kaydir" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr>
+            <th>Bölüm</th><th>Program</th><th>Öğretim üyesi<br>(medyan)</th>
+            <th>Akredite<br>program</th><th>Mezunu olan<br>program</th><th>Mezun KPSS<br>ortalaması</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="one"><td><strong>Matematik</strong></td><td class="n">126</td><td class="n">14</td><td class="n">60</td><td class="n">94</td><td class="n">69,5</td></tr>
+          <tr class="one"><td><strong>Matematik ve Bilgisayar Bilimleri</strong></td><td class="n">11</td><td class="n">16</td><td class="n">3</td><td class="n">3</td><td class="n">69,7</td></tr>
+          <tr><td>İstatistik</td><td class="n">26</td><td class="n">10</td><td class="n">15</td><td class="n">21</td><td class="n">67,1</td></tr>
+          <tr><td>Aktüerya Bilimleri</td><td class="n">11</td><td class="n">5</td><td class="n">2</td><td class="n">6</td><td class="n">66,9</td></tr>
+          <tr><td>Bilgisayar Bilimleri</td><td class="n">12</td><td class="n">5</td><td class="n">1</td><td class="n">2</td><td class="n">68,9</td></tr>
+          <tr><td>Bilişim Sistemleri ve Teknolojileri</td><td class="n">49</td><td class="n">3</td><td class="n">6</td><td class="n">11</td><td class="n">67,4</td></tr>
+          <tr><td>Yazılım Geliştirme</td><td class="n">29</td><td class="n">3</td><td class="n">0</td><td class="n">1</td><td class="n">68,0</td></tr>
+          <tr><td>Veri Bilimi ve Analitiği</td><td class="n">43</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
+          <tr><td>Yapay Zeka ve Makine Öğrenmesi</td><td class="n">26</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
+        </tbody>
+        <caption>Öğretim üyesi = profesör + doçent + dr. öğretim üyesi, YÖKSİS 02.06.2026.
+          KPSS = programın mezunlarının 2025 Genel Yetenek/Genel Kültür puan ortalaması.
+          Boş hücre, o bölümün henüz KPSS'ye giren mezunu olmadığını gösteriyor.</caption>
+      </table>
+    </div>
+    <div class="not dikkat" style="margin-top:18px">
+      <h4>Bu tablonun söylediği şey</h4>
+      <p><strong>Matematik, akademik olarak en oturmuş seçenek:</strong> medyan 14 öğretim üyesi,
+        126 programın 60'ı akredite, 94'ünün mezunu var. Buna karşılık <strong>Veri Bilimi ve
+        Yapay Zeka bölümlerinin medyan 3 öğretim üyesi var, hiçbiri akredite değil ve henüz
+        hiç mezun vermemişler.</strong> Yazılım Geliştirme'de 29 programdan sadece 1'inin mezunu var.
+        Bu bölümler kâğıt üstünde adayın hedefine daha yakın; ama <em>kurumsal olarak</em> hâlâ
+        kuruluş aşamasında. Aileniz Matematik yönünde düşünüyorsa, veri bu eğilimi destekliyor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 5 · MATEMATİK: NE OKUNUR ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Matematik · 1/2 · Okuma süreci</span>
+    <h2>Dört yıl boyunca ne okunuyor</h2>
+    <p class="lede" style="margin-top:14px">Matematik bölümü lise matematiğinin devamı değil.
+      Lisede "hesaplama" öğrenilir; burada <strong>ispat</strong> öğrenilir. Bu, adayın baştan
+      bilmesi gereken en önemli şey.</p>
+    <div class="yillar" style="margin-top:20px">
+      <div class="yil">
+        <span class="no">1. sınıf</span>
+        <h4>Temeller ve şok</h4>
+        <ul>
+          <li>Analiz I–II (limit, türev, integral — ama ispatlı)</li>
+          <li>Soyut Matematik I–II (küme, bağıntı, grup, halka, cisim)</li>
+          <li>Lineer Cebir I–II (matris, vektör uzayı, altuzay, baz, boyut)</li>
+          <li>Analitik Geometri, Bilgisayara Giriş</li>
+        </ul>
+      </div>
+      <div class="yil">
+        <span class="no">2. sınıf</span>
+        <h4>Yapı kurma</h4>
+        <ul>
+          <li>Cebir</li>
+          <li>Diferansiyel Denklemler</li>
+          <li>Analitik Geometri II</li>
+          <li>Genelde ilk programlama/istatistik seçmelileri</li>
+        </ul>
+      </div>
+      <div class="yil">
+        <span class="no">3. sınıf</span>
+        <h4>Derinleşme</h4>
+        <ul>
+          <li>Reel Analiz</li>
+          <li>Soyut Cebir</li>
+          <li>Topolojiye Giriş</li>
+          <li>Diferansiyel Geometri</li>
+        </ul>
+      </div>
+      <div class="yil">
+        <span class="no">4. sınıf</span>
+        <h4>Yön seçme</h4>
+        <ul>
+          <li>Ağırlıklı seçmeli dersler</li>
+          <li>Bitirme projesi/tezi</li>
+          <li>Burada yön belirlenir: finans matematiği, uygulamalı matematik, sayısal analiz, kriptografi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="not dikkat" style="margin-top:18px">
+      <h4>Aday için dürüst bir uyarı</h4>
+      <p>AYT Matematik neti <strong class="num">40 soruda 8,25</strong>. Birinci sınıfın
+        Analiz ve Soyut Matematik dersleri lise matematiğinden belirgin şekilde ağır ve bu iki ders
+        matematik bölümlerinde en çok bütünlemeye kalınan derslerdir. Engel değil — ama ilk yıl
+        ciddi çalışma gerektireceğini baştan bilmek, ikinci dönem şaşırmaktan iyidir.
+        Karnesinde en isabetli testi <strong>Biyoloji</strong> (8 doğru, 3 yanlış) olduğu için
+        şunu da bir kez sormak lazım: matematiği sevdiği için mi seçiyor, sayısaldan başka yolu
+        kalmadığı için mi?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 6 · MATEMATİK: MEZUNİYET VE SONRASI ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Matematik · 2/2 · Mezuniyet ve sonrası</span>
+    <h2>Mezun olurken ve mezun olduktan sonra</h2>
+    <div class="kartlar k2" style="margin-top:20px">
+      <div class="kart">
+        <h4>Mezuniyet süreci</h4>
+        <p><strong>240 AKTS / ~140 kredi</strong>, sekiz yarıyıl. Genelde <strong>zorunlu staj
+          yok</strong> (mühendislikten en büyük farkı) — ama bu bir avantaj değil, dezavantaj:
+          aday stajı kendi bulmak zorunda.</p>
+        <p>Son sınıfta <strong>bitirme projesi</strong> veya tezi. Mezuniyet için genelde
+          2.00 genel ortalama şartı.</p>
+        <p class="kicik muted">Vakıf üniversitesindeyse: %50 bursun devamı çoğunlukla belirli bir
+          ortalamaya bağlı. Bu şart yazılı olarak sorulmalı.</p>
+      </div>
+      <div class="kart">
+        <h4>Mezunlar gerçekte ne yapıyor</h4>
+        <p><strong>Özel sektör:</strong> yazılım geliştirme, veri analistliği, bankacılık,
+          risk analizi, sigorta, aktüerlik, danışmanlık, ARGE, telekomünikasyon, muhasebe/operasyon.</p>
+        <p><strong>Kamu:</strong> KPSS ile bakanlıklar, TÜİK, SGK, bankalar, düzenleyici kurumlar.
+          Matematik mezunlarının KPSS ortalaması <strong class="num">69,5</strong> — aday bölümler
+          arasında en yüksekleri arasında.</p>
+        <p><strong>Öğretmenlik:</strong> lisansta öğretmenlik programına giremedi (300 bin barajı),
+          <em>ama</em> Matematik mezunu olarak pedagojik formasyon/tezsiz yüksek lisans yoluyla
+          öğretmenliğe dönebiliyor. Bu, adayın bugün kapalı olan bir kapıyı sonradan açması demek.</p>
+        <p><strong>Akademi:</strong> ALES + yüksek lisans → doktora → araştırma görevlisi.</p>
+      </div>
+    </div>
+    <div class="not iyi" style="margin-top:18px">
+      <h4>Matematik'in en değerli ve en az bilinen avantajı: çift anadal</h4>
+      <p>Matematik okuyup <strong>Bilgisayar Mühendisliği'nde çift anadal</strong> yapmak çoğu
+        üniversitede mümkün ve <strong>YKS barajına tabi değil</strong> — geçiş, üniversitenin kendi
+        not ortalaması şartına bağlı. Yani 300 bin barajının bugün kapattığı mühendislik kapısı,
+        iyi bir birinci sınıf ortalamasıyla ikinci yıldan itibaren yeniden açılabilir.
+        Tercih yapmadan önce ilgili üniversiteye tam olarak şunu sorun:
+        <em>Matematik'ten hangi bölümlere çift anadal veriliyor, ortalama şartı kaç, ek ücret var mı?</em>
+        Bu tek sorunun cevabı Matematik tercihinin değerini ciddi biçimde değiştirir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 7 · MATEMATİK VE BİLGİSAYAR BİLİMLERİ ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Bölüm tanıtımı</span>
+    <h2>Matematik ve Bilgisayar Bilimleri</h2>
+    <div class="cipler" style="margin-top:14px">
+      <span class="cip c-ana">11 program</span>
+      <span class="cip c-iyi">Medyan 16 öğretim üyesi — en yüksek</span>
+      <span class="cip c-not">Mezun KPSS 69,7</span>
+    </div>
+    <p class="lede" style="margin-top:18px">Bu sunumdaki bölümler arasında <strong>Adayın iki
+      hedefini birleştiren tek bölüm.</strong> Matematik diplomasının saygınlığını ve genişliğini
+      koruyor, ama müfredatın içine programlama gömülü — yani yazılıma geçmek için mezuniyetten
+      sonra kendi başına çabalaması gerekmiyor.</p>
+    <div class="kartlar k3" style="margin-top:20px">
+      <div class="kart">
+        <h4>Ne okunuyor</h4>
+        <p>Matematik çekirdeği (Analiz, Lineer Cebir, Soyut Matematik) + Programlamaya Giriş,
+          Veri Yapıları, Algoritmalar, Ayrık Matematik, Sayısal Analiz, Veritabanı.</p>
+      </div>
+      <div class="kart">
+        <h4>Mezuniyet</h4>
+        <p>Dört yıl, 240 AKTS. Bitirme projesi genelde yazılım geliştirme içeriyor — bu, iş
+          başvurusunda gösterilecek somut bir çıktı demek.</p>
+      </div>
+      <div class="kart">
+        <h4>Mezun ne yapıyor</h4>
+        <p>Yazılım geliştirici, veri analisti, iş zekâsı uzmanı, kriptografi/güvenlik,
+          finansal modelleme. Matematik mezunu sayıldığı için kamu ve akademi yolu da açık kalıyor.</p>
+      </div>
+    </div>
+    <div class="not" style="margin-top:18px">
+      <p>Sadece 11 program olduğu için nadir; ama medyan <strong>16 öğretim üyesiyle</strong>
+        bu listedeki en güçlü akademik kadroya sahip. Aileniz Matematik yönünde düşünüyor ve
+        aday yazılımcı olmak istiyorsa, <strong>en dengeli cevap büyük olasılıkla bu bölüm.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 8 · İSTATİSTİK ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Bölüm tanıtımı</span>
+    <h2>İstatistik</h2>
+    <div class="cipler" style="margin-top:14px">
+      <span class="cip c-ana">26 program</span>
+      <span class="cip c-iyi">Medyan 10 öğretim üyesi</span>
+      <span class="cip c-not">15 program akredite</span>
+      <span class="cip c-not">Mezun KPSS 67,1</span>
+    </div>
+    <p class="lede" style="margin-top:18px">Matematik ile Veri Bilimi'nin arasında duruyor.
+      Teorik temeli Matematik kadar sağlam, ama uygulaması baştan veriye dönük — ve bugün piyasada
+      "veri analisti" diye aranan işin klasik karşılığı bu bölüm.</p>
+    <div class="yillar" style="margin-top:20px">
+      <div class="yil"><span class="no">1–2. sınıf</span><h4>Temel</h4>
+        <ul><li>Analiz, Lineer Cebir</li><li>Olasılık I–II</li><li>İstatistiğe Giriş</li><li>Programlama (R/Python)</li></ul></div>
+      <div class="yil"><span class="no">3. sınıf</span><h4>Yöntem</h4>
+        <ul><li>Regresyon Analizi</li><li>Örnekleme, Deney Tasarımı</li><li>Zaman Serileri</li><li>Çok Değişkenli Analiz</li></ul></div>
+      <div class="yil"><span class="no">4. sınıf</span><h4>Uygulama</h4>
+        <ul><li>Veri madenciliği, makine öğrenmesi seçmelileri</li><li>Aktüeryal/biyoistatistik seçmelileri</li><li>Bitirme projesi</li></ul></div>
+      <div class="yil"><span class="no">Sonrası</span><h4>Nereye çıkıyor</h4>
+        <ul><li>Banka/sigorta risk ve analitik birimleri</li><li>TÜİK, SGK, bakanlıklar (KPSS)</li><li>Pazar araştırması, sağlık verisi</li><li>Veri analisti / veri bilimci</li></ul></div>
+    </div>
+    <div class="not" style="margin-top:18px">
+      <p>Adayın "bankacı veya finans" hedefi için Matematik'ten <strong>daha doğrudan</strong> bir
+        yol. Aynı zamanda yazılıma da köprü kuruyor: R ve Python müfredatın içinde.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 9 · AKTÜERYA: BÖLÜM ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Aktüerya Bilimleri · 1/2</span>
+    <h2>Az bilinen, en net iş tanımlı bölüm</h2>
+    <div class="cipler" style="margin-top:14px">
+      <span class="cip c-ana">Sadece 11 program</span>
+      <span class="cip c-iyi">Girişi Matematik'ten kolay</span>
+      <span class="cip c-orta">Medyan 5 öğretim üyesi</span>
+      <span class="cip c-not">Mezun KPSS 66,9</span>
+    </div>
+    <p class="lede" style="margin-top:18px">Aktüer, belirsizliğin fiyatını hesaplayan kişidir.
+      Bir sigorta şirketi "bu riski üstlenirsem kaç para isterim" sorusunu aktüere sorar.
+      Türkiye'de <strong>arz talebin altında</strong>: sadece 11 program mezun veriyor ve bölüm
+      az bilindiği için taban sıraları düşük kalıyor.</p>
+    <div class="kartlar k3" style="margin-top:20px">
+      <div class="kart">
+        <h4>Ne okunuyor</h4>
+        <p>Olasılık ve İstatistik, Finansal Matematik, Hayat/Hayat Dışı Sigorta Matematiği,
+          Risk Teorisi, Muhasebe, Ekonomi, Emeklilik Sistemleri, Stokastik Süreçler.</p>
+        <p class="kicik muted">Matematik kadar soyut değil; ilk yıldan itibaren sayılar bir işe bağlı.</p>
+      </div>
+      <div class="kart">
+        <h4>Mezun ne yapıyor</h4>
+        <p><strong>Özel sektör:</strong> sigorta ve reasürans şirketleri (prim fiyatlama, ürün
+          tasarımı, rezerv hesaplama, portföy riski), bireysel emeklilik, bankalarda risk yönetimi
+          ve kredi değerlendirme, danışmanlık.</p>
+        <p><strong>Kamu:</strong> SEDDK, BDDK, SGK ve diğer düzenleyici kurumlar.</p>
+      </div>
+      <div class="kart">
+        <h4>Neden bu bölüm bir fırsat</h4>
+        <p>Aynı üniversitede Matematik'e girmek için gereken sıra genelde daha yüksek.
+          Karabük'te Matematik <span class="num">492.574</span> isterken Aktüerya
+          <span class="num">847.440</span> ile öğrenci almış.</p>
+        <p class="kicik muted">Yani daha kolay giriliyor ve iş tanımı daha net. Az bilinmesi
+          bu durumda dezavantaj değil, avantaj.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 10 · AKTÜER OLMA SÜRECİ ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Aktüerya Bilimleri · 2/2</span>
+    <h2>"Aktüer" unvanı nasıl alınıyor</h2>
+    <p class="lede" style="margin-top:14px">Burada önemli bir ayrım var: bölümden mezun olmak
+      <em>aktüer olmak</em> değil. Unvan, SEDDK'nın sicilinden geliyor ve süreç dört sınav
+      seviyesi ile üç yıl deneyimden oluşuyor. Diplomanın üstüne inşa edilen, korumalı bir meslek.</p>
+    <div class="yillar" style="margin-top:20px">
+      <div class="yil"><span class="no">Adım 1</span><h4>Sayısal lisans diploması</h4>
+        <ul><li>Aktüerya Bilimleri, Matematik, İstatistik veya Ekonometri mezunu olmak</li>
+        <li><strong>Sınavlara lisans öğrencisi de başvurabiliyor</strong> — yani üniversitedeyken başlanabilir</li></ul></div>
+      <div class="yil"><span class="no">Adım 2</span><h4>Dört seviye sınav</h4>
+        <ul>
+          <li><b>1:</b> Temel Sigortacılık ve Ekonomi, Matematik, İstatistik ve Olasılık, Finansal Matematik</li>
+          <li><b>2:</b> Muhasebe ve Finansal Raporlama, Sigorta Matematiği, Risk Analizi, Finans Teorisi</li>
+          <li><b>3:</b> Hayat Dışı / Hayat / Sağlık Sigortaları, Emeklilik Sistemleri, Finans Yatırım ve Risk Yönetimi</li>
+          <li><b>4:</b> Türk Sigortacılık Uygulamaları ve Yasal Çerçeve</li>
+        </ul></div>
+      <div class="yil"><span class="no">Adım 3</span><h4>Üç yıl deneyim</h4>
+        <ul><li>Aktüerya alanında kamuda, özel sektörde veya akademide en az 3 yıl uygulamalı deneyim</li>
+        <li>Bu süre çalışırken geçiyor — ayrı bir bekleme dönemi değil</li></ul></div>
+      <div class="yil"><span class="no">Adım 4</span><h4>Sicile kayıt</h4>
+        <ul><li>SEDDK nezdindeki Aktüerler Sicili'ne kayıt</li>
+        <li>Resmî <strong>"aktüer"</strong> unvanı</li>
+        <li>Sınırlı sayıda kişinin taşıdığı, mevzuatla korunan bir unvan</li></ul></div>
+    </div>
+    <div class="not iyi" style="margin-top:18px">
+      <p><strong>Pratik sonuç:</strong> aday Aktüerya (veya Matematik/İstatistik) okursa, ikinci
+        sınıftan itibaren 1. seviye sınavlarına girmeye başlayabilir. Mezun olduğunda birkaç seviyeyi
+        geçmiş olarak işe başlarsa, üç yıllık deneyim süresi de çalışırken dolar — yani
+        <strong>25-26 yaşında sicile kayıtlı aktüer olmak</strong> gerçekçi bir hedef.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 11 · YAZILIM GELİŞTİRME ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Bölüm tanıtımı</span>
+    <h2>Yazılım Geliştirme</h2>
+    <div class="cipler" style="margin-top:14px">
+      <span class="cip c-ana">29 program</span>
+      <span class="cip c-iyi">Hedefe en doğrudan müfredat</span>
+      <span class="cip c-kotu">Medyan 3 öğretim üyesi</span>
+      <span class="cip c-kotu">0 program akredite</span>
+      <span class="cip c-kotu">29 programdan 1'inin mezunu var</span>
+    </div>
+    <p class="lede" style="margin-top:18px">Aday "yazılımcı olmak istiyorum" diyorsa, müfredat
+      olarak hedefe en yakın bölüm bu. Adı zaten işi söylüyor ve mühendislik barajına takılmıyor.
+      Ama madalyonun diğer yüzünü de göstermek zorundayım.</p>
+    <div class="kartlar k2" style="margin-top:20px">
+      <div class="kart" style="border-left:3px solid var(--good)">
+        <h4>Güçlü tarafı</h4>
+        <p>Müfredat baştan programlama üzerine: Programlamaya Giriş, Nesne Yönelimli Programlama,
+          Veri Yapıları ve Algoritmalar, Veritabanı Yönetimi, Web ve Mobil Geliştirme,
+          Yazılım Mimarisi, Test, Proje Yönetimi.</p>
+        <p>Sektör kaynakları tutarlı biçimde şunu söylüyor: yazılım işe alımında
+          <strong>"mühendis" unvanı şart değil</strong>; belirleyici olan projeler ve teknik beceri.
+          Şirketlerin filtrelediği şey açıköğretim ve iki yıllık diplomalar —
+          <strong>dört yıllık örgün ve alanla ilgili</strong> bir diploma bu filtreyi geçiyor.
+          Yazılım Geliştirme tam olarak bu tanıma uyuyor.</p>
+      </div>
+      <div class="kart" style="border-left:3px solid var(--risk)">
+        <h4>Zayıf tarafı — dürüst olmak gerekiyor</h4>
+        <p>Bölüm <strong>çok yeni</strong>. 29 programın medyan öğretim üyesi sayısı 3;
+          hiçbiri akredite değil; ve <strong>29 programdan yalnızca 1'inin KPSS'ye giren mezunu var</strong>.
+          Yani bu bölümün mezuniyet sonrası performansına dair henüz gerçek veri yok.</p>
+        <p>Pratikte bu şu riskleri taşıyor: kadro ince olduğu için ders çeşitliliği sınırlı olabilir,
+          müfredat oturmamış olabilir, mezun ağı ve şirket ilişkileri henüz kurulmamış olabilir.</p>
+        <p class="kicik muted">Bu bölümü tercih ederken sorulacak somut soru:
+          <em>bölümde kaç tam zamanlı öğretim üyesi var, ilk mezunlar hangi yıl verilecek?</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 12 · VERİ BİLİMİ ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Bölüm tanıtımı</span>
+    <h2>Veri Bilimi ve Analitiği</h2>
+    <div class="cipler" style="margin-top:14px">
+      <span class="cip c-ana">43 program</span>
+      <span class="cip c-iyi">Hem yazılım hem finans çıkışlı</span>
+      <span class="cip c-kotu">Medyan 3 öğretim üyesi</span>
+      <span class="cip c-kotu">0 akredite · henüz hiç mezun yok</span>
+    </div>
+    <p class="lede" style="margin-top:18px">Adayın iki hedefinin kesiştiği yer: hem yazılım hem
+      bankacılık/finans. Bankaların, sigorta şirketlerinin ve teknoloji firmalarının bugün en çok
+      aradığı profillerden biri. En hızlı büyüyen bölüm — 43 program açılmış.</p>
+    <div class="kartlar k3" style="margin-top:20px">
+      <div class="kart">
+        <h4>Ne okunuyor</h4>
+        <p><strong>Matematik temeli:</strong> Matematik I–II, Lineer Cebir, Ayrık Matematik,
+          İstatistik I–II.</p>
+        <p><strong>Teknik:</strong> Python ve R (temelden başlayarak), Veritabanı, Makine Öğrenmesi,
+          Derin Öğrenme, Büyük Veri Analitiği.</p>
+        <p><strong>Uygulama:</strong> Öngörücü Analitik, Stratejik Karar Destek Sistemleri,
+          Veri Biliminde Etik ve Hukuk.</p>
+      </div>
+      <div class="kart">
+        <h4>Mezun ne yapıyor</h4>
+        <p>Veri analisti, veri bilimci, iş zekâsı analisti, yapay zekâ uzmanı, araştırmacı,
+          proje yöneticisi.</p>
+        <p><strong>En büyük istihdam alanları:</strong> teknoloji, e-ticaret, finans ve bankacılık.
+          Ayrıca sağlık, enerji, telekomünikasyon, savunma sanayii ve kamu.</p>
+      </div>
+      <div class="kart" style="border-left:3px solid var(--risk)">
+        <h4>Aynı risk</h4>
+        <p>43 programın <strong>hiçbirinin</strong> henüz mezunu yok, hiçbiri akredite değil,
+          medyan 3 öğretim üyesi.</p>
+        <p>Bölümün <em>konusu</em> gerçek ve piyasada talep var — ama <em>bu programların</em>
+          mezununu piyasa henüz görmedi. Bu ikisini karıştırmamak lazım.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 13 · BİLGİSAYAR BİLİMLERİ VE BİLİŞİM SİSTEMLERİ ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Bölüm tanıtımı</span>
+    <h2>Bilgisayar Bilimleri · Bilişim Sistemleri · Yapay Zekâ</h2>
+    <p class="lede" style="margin-top:14px">Aynı ailenin üç kardeşi. Üçü de barajsız, üçü de
+      yazılıma çıkıyor; farkları vurgu noktalarında.</p>
+    <div class="kartlar k3" style="margin-top:20px">
+      <div class="kart">
+        <h4>Bilgisayar Bilimleri <span class="cip c-ana">12 program</span></h4>
+        <p>Dünyada "Computer Science" denen bölümün Türkiye karşılığı. <strong>Diploma adı
+          uluslararası olarak en iyi tanınan</strong> seçenek — yurt dışı yüksek lisans veya
+          yabancı şirket başvurusunda avantaj.</p>
+        <p>Algoritmalar, veri yapıları, işletim sistemleri, derleyiciler, yapay zekâ.
+          Teorik derinliği Yazılım Geliştirme'den fazla.</p>
+        <p class="kicik muted">Sadece 12 program; medyan 5 öğretim üyesi, 2 programın mezunu var.</p>
+      </div>
+      <div class="kart">
+        <h4>Bilişim Sistemleri ve Teknolojileri <span class="cip c-ana">49 program</span></h4>
+        <p>Yazılım ile iş dünyası arasındaki köprü. Programlama var, ama yanında sistem analizi,
+          iş süreçleri, ERP, proje yönetimi, siber güvenlik temelleri.</p>
+        <p>Bu ailede <strong>mezun verisi olan en olgun bölüm</strong>: 49 programdan 11'inin
+          mezunu var, 6'sı akredite.</p>
+      </div>
+      <div class="kart">
+        <h4>Yapay Zekâ ve Makine Öğrenmesi <span class="cip c-ana">26 program</span></h4>
+        <p>En yeni ve en moda olan. Makine öğrenmesi, derin öğrenme, doğal dil işleme,
+          görüntü işleme.</p>
+        <p class="kicik muted">Dikkat: 26 programın hiçbirinin mezunu yok, hiçbiri akredite değil,
+          medyan 3 öğretim üyesi. Bu alanda ders vermek nitelikli kadro gerektiriyor ve o kadro
+          henüz her üniversitede yok. Adının çekiciliği ile programın olgunluğunu ayırmak gerekiyor.</p>
+      </div>
+    </div>
+    <div class="not dikkat" style="margin-top:18px">
+      <p><strong>Yönetim Bilişim Sistemleri</strong> (219 program) da bu ailede sayılır ve mezun
+        verisi olan en oturmuş bölümlerden biridir — ama <strong>eşit ağırlık puanıyla</strong>
+        öğrenci alıyor. Aday AYT'de sözel testleri boş bıraktığı için EA sırası 926.689 ve bu
+        bölümlerin büyük kısmına yetmiyor. Pratikte aday için kapalı sayılır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 14 · DÖRT YIL NASIL GEÇER ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Ortak süreç</span>
+    <h2>Hangi bölüm olursa olsun, dört yıl böyle geçiyor</h2>
+    <div class="yillar" style="margin-top:20px">
+      <div class="yil"><span class="no">Kayıt</span><h4>Eylül 2026</h4>
+        <ul><li>Yerleştirme sonucu Ağustos sonu</li><li>E-kayıt veya üniversitede kayıt</li>
+        <li><strong>İngilizce program seçildiyse</strong> yeterlik sınavı; geçilemezse
+          <strong>+1 yıl hazırlık</strong> ve vakıfta bu genelde bir yıl daha ücret demek</li></ul></div>
+      <div class="yil"><span class="no">1–2. yıl</span><h4>Temel dersler</h4>
+        <ul><li>Yılda ~60 AKTS, dört yılda 240</li><li>Bu iki yıl elemeyi yapan dönem</li>
+        <li>Ortalama düşerse vakıfta <strong>burs iptal riski</strong></li>
+        <li><strong>Çift anadal başvurusu genelde 3. yarıyıl sonunda</strong> — ortalama şartı bu dönemde belirlenir</li></ul></div>
+      <div class="yil"><span class="no">3. yıl</span><h4>Yön ve staj</h4>
+        <ul><li>Seçmelilerle uzmanlaşma başlar</li><li>Yaz stajı — matematik/istatistikte
+          <strong>zorunlu olmadığı için kendi bulmak gerekir</strong></li>
+        <li>Erasmus başvuru dönemi</li></ul></div>
+      <div class="yil"><span class="no">4. yıl</span><h4>Çıkışa hazırlık</h4>
+        <ul><li>Bitirme projesi/tezi</li><li>KPSS'ye girecekse hazırlık</li>
+        <li>Akademi düşünüyorsa ALES + yüksek lisans başvurusu</li>
+        <li>Aktüerlik hedefliyorsa SEDDK sınav seviyeleri</li></ul></div>
+    </div>
+    <div class="not dikkat" style="margin-top:18px">
+      <h4>Bu dört yılda yapılacak tek en önemli şey</h4>
+      <p>Yazılım tarafında diplomanın adı ikincil; belirleyici olan <strong>portföy</strong>.
+        aday hangi bölüme girerse girsin, <strong>Python + SQL + Git</strong> ve bitmiş
+        2–3 gerçek proje, dört yılın sonunda diploma adından daha çok fark yaratır. Matematik veya
+        İstatistik okuyorsa bu daha da kritik, çünkü müfredat onu kendiliğinden yazılıma taşımıyor.
+        Finans tarafında karşılığı: ileri Excel, R veya Python, ve bir banka ya da sigorta
+        şirketinde yaz stajı.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 15 · MEZUNİYET SONRASI BEŞ YOL ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Mezuniyet sonrası</span>
+    <h2>Diplomayı aldıktan sonra beş yol var</h2>
+    <div class="kartlar k3" style="margin-top:20px">
+      <div class="kart vurgu">
+        <h4>1 · Özel sektör</h4>
+        <p>Yazılım, veri analitiği, bankacılık, sigorta, danışmanlık. Doğrudan mezuniyetten sonra.
+          Portföy ve staj belirleyici.</p>
+        <p class="kicik muted">TÜİK: bilişim ve iletişim teknolojileri alanında ilk iş bulma
+          süresi <strong>11,4 ay</strong> — lisansta en kısalardan.</p>
+      </div>
+      <div class="kart">
+        <h4>2 · Kamu — KPSS</h4>
+        <p>Bakanlıklar, TÜİK, SGK, kamu bankaları, düzenleyici kurumlar. Matematik mezunlarının
+          KPSS ortalaması <strong class="num">69,5</strong>; İstatistik <strong class="num">67,1</strong>.</p>
+        <p class="kicik muted">Bu sunumdaki tüm bölümler için açık bir yol.</p>
+      </div>
+      <div class="kart">
+        <h4>3 · Akademi</h4>
+        <p>ALES + yüksek lisans → doktora → araştırma görevlisi/öğretim üyesi.
+          Matematik ve İstatistik bu yolda en avantajlı; kadro ve program sayısı fazla.</p>
+      </div>
+      <div class="kart">
+        <h4>4 · Aktüerlik</h4>
+        <p>SEDDK'nın dört seviyeli sınavı + üç yıl deneyim + sicile kayıt. Aktüerya, Matematik,
+          İstatistik ve Ekonometri mezunlarına açık. Korumalı unvan.</p>
+      </div>
+      <div class="kart">
+        <h4>5 · Öğretmenlik <span class="cip c-iyi">bugün kapalı, sonra açık</span></h4>
+        <p>Aday bugün Öğretmenlik programlarına giremiyor (300 bin barajı). Ama
+          <strong>Matematik mezunu olarak</strong> pedagojik formasyon veya tezsiz yüksek lisans
+          yoluyla öğretmenliğe dönebiliyor.</p>
+        <p class="kicik muted">Yani bugün kapanan bir kapı, dört yıl sonra Matematik diplomasıyla
+          yeniden açılabiliyor. Bu, Matematik tercihinin sessiz avantajlarından biri.</p>
+      </div>
+      <div class="kart">
+        <h4>Ek · Yatay geçiş ve çift anadal</h4>
+        <p>Birinci yılın sonunda iyi ortalamayla daha iyi bir üniversiteye <strong>yatay
+          geçiş</strong>; ikinci yıldan itibaren <strong>çift anadal</strong> ile mühendisliğe geçiş.
+          İkisi de YKS barajından bağımsız, sadece not ortalamasına bağlı.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 16 · İSTİHDAM İSTATİSTİKLERİ ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">İstihdam istatistikleri · TÜİK 2025</span>
+    <h2>Mezunlar gerçekten iş buluyor mu?</h2>
+    <p class="lede" style="margin-top:14px">TÜİK'in Yükseköğretim İstihdam Göstergeleri, mezunları
+      kayıtlı istihdam üzerinden izliyor. Alan bazındaki tablo şöyle.</p>
+    <div class="kaydir" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr><th>Alan (lisans)</th><th>Kayıtlı istihdam oranı</th><th>Ortalama ilk iş bulma süresi</th><th>Alanıyla uyumlu çalışma</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mühendislik, imalat ve inşaat</td><td class="n">%82,1</td><td class="n">11,6 ay</td><td class="n">%63,6</td></tr>
+          <tr class="one"><td><strong>Bilişim ve iletişim teknolojileri</strong></td><td class="n">%76,7</td><td class="n">11,4 ay</td><td class="n">%56,1</td></tr>
+          <tr><td>Sağlık ve refah</td><td class="n">yüksek</td><td class="n">—</td><td class="n">%80,4</td></tr>
+          <tr><td>İş, yönetim ve hukuk</td><td class="n">—</td><td class="n">—</td><td class="n">%79,6</td></tr>
+          <tr><td>Eğitim</td><td class="n">—</td><td class="n">—</td><td class="n">%64,8</td></tr>
+          <tr><td><strong>TÜM LİSANS ORTALAMASI</strong></td><td class="n">%73,9</td><td class="n">14,2 ay</td><td class="n">—</td></tr>
+        </tbody>
+        <caption>TÜİK 2025 Yükseköğretim İstihdam Göstergeleri. 2024'te lisans istihdam oranı %75,
+          ilk iş bulma süresi 14,4 ay idi — yani oran hafif geriledi, süre hafif kısaldı.</caption>
+      </table>
+    </div>
+    <div class="kartlar k2" style="margin-top:18px">
+      <div class="kart" style="border-left:3px solid var(--good)">
+        <h4>İyi haber</h4>
+        <p>Adayın erişebildiği bilişim ailesi bölümleri (Yazılım Geliştirme, Veri Bilimi,
+          Bilgisayar Bilimleri, Bilişim Sistemleri) <strong>bilişim ve iletişim teknolojileri</strong>
+          alanına giriyor: <strong>%76,7 istihdam</strong> ve <strong>11,4 ay</strong> ile lisans
+          ortalamasının belirgin şekilde üstünde ve en hızlı iş bulan alanlardan.</p>
+      </div>
+      <div class="kart" style="border-left:3px solid var(--amber)">
+        <h4>Dürüst olmam gereken yer</h4>
+        <p>TÜİK'in yayımladığı öne çıkan alanlar listesinde <strong>"doğa bilimleri, matematik ve
+          istatistik" lisans düzeyinde ilk sıralarda yer almıyor</strong> — yani bu alanın istihdam
+          oranı %73,9 ortalamasının üstünde değil. Önlisans düzeyinde %71,9 ve 13,8 ay olarak
+          görünüyor. Matematik'in gücü <em>hızlı iş bulmak</em> değil,
+          <strong>çok sayıda farklı kapıyı açık tutmak</strong>.</p>
+        <p class="kicik muted">Bu, Matematik'i kötü bir seçim yapmaz — ama "matematik okursam iş
+          garanti" diye düşünülüyorsa veri bunu desteklemiyor. İş, mezuniyetten sonra ne yapıldığına bağlı.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 17 · DÖRT YIL SONRA ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">4 yıl sonra · 2030</span>
+    <h2>Aday 22 yaşında nerede olur?</h2>
+    <p class="lede" style="margin-top:14px">Bugünün piyasa ortalamalarıyla, bölüme ve mezuniyetten
+      sonra seçilen yola göre üç senaryo. Rakamlar 2026 piyasa değerleridir; dört yılda enflasyona
+      göre değişir, önemli olan bantlar arasındaki oran.</p>
+    <div class="kartlar k3" style="margin-top:20px">
+      <div class="kart">
+        <span class="birim">Yeni mezun · başlangıç</span>
+        <span class="rakam">25.000 ₺</span>
+        <p class="kicik muted">Matematik/İstatistik mezununun tipik başlangıcı. Portföyü ve stajı
+          olmayan, kamuya da girmemiş mezun bu bantta başlıyor.</p>
+      </div>
+      <div class="kart vurgu">
+        <span class="birim">Sektör ortalaması</span>
+        <span class="rakam">35.000 ₺</span>
+        <p class="kicik muted">Birkaç yıl deneyimle gelinen orta bant. Yazılım ve finansta bu banda
+          daha hızlı çıkılıyor; eğitim ve klasik alanlarda daha yavaş.</p>
+      </div>
+      <div class="kart">
+        <span class="birim">Deneyimli · üst bant</span>
+        <span class="rakam">65–70.000 ₺</span>
+        <p class="kicik muted">Kariyerinde ilerlemiş matematik/istatistik mezunu.
+          Aktüerya ve finansal danışmanlıkta bant 33.000–89.000 ₺ olarak raporlanıyor.</p>
+      </div>
+    </div>
+    <div class="kartlar k2" style="margin-top:18px">
+      <div class="kart">
+        <h4>Yazılım yolunu seçerse</h4>
+        <p>Dört yılda portföy kuran, staj yapan, Python/SQL/Git bilen bir mezun için bilişim alanı
+          <strong>%76,7 istihdam ve 11,4 ay</strong> ile en hızlı giriş yapılan alan. Üst banda
+          çıkış hızı en yüksek burada.</p>
+      </div>
+      <div class="kart">
+        <h4>Finans/aktüerlik yolunu seçerse</h4>
+        <p>SEDDK sınavlarına üniversitede başladıysa, 2030'da birkaç seviyeyi geçmiş ve üç yıllık
+          deneyim süresini doldurmaya başlamış olur. <strong>25-26 yaşında sicile kayıtlı aktüer</strong>
+          gerçekçi bir hedef ve bu, sınırlı sayıda kişinin taşıdığı korumalı bir unvan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 18 · İLKER'E ÖZEL KARAR TABLOSU ══════════ -->
+<section class="slayt">
+  <div class="ic">
+    <span class="eyebrow">Karar</span>
+    <h2>Hangi hedef, hangi bölüm</h2>
+    <div class="kaydir" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr><th>Adayın asıl istediği buysa…</th><th>En doğru bölüm</th><th>Neden</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Yazılımcı olmak</strong>, başka hiçbir şey değil</td>
+            <td>Yazılım Geliştirme</td>
+            <td>Müfredat baştan programlama. Riski: bölüm çok yeni, kadro ince, mezun verisi yok.</td>
+          </tr>
+          <tr class="one">
+            <td><strong>Yazılımcı olmak ama sağlam bir diploma da istemek</strong></td>
+            <td><strong>Matematik ve Bilgisayar Bilimleri</strong></td>
+            <td>Matematik diplomasının genişliği + müfredatta programlama. Bu listedeki en güçlü akademik kadro (medyan 16 öğretim üyesi).</td>
+          </tr>
+          <tr>
+            <td><strong>Bankacı / finans</strong></td>
+            <td>Aktüerya Bilimleri veya İstatistik</td>
+            <td>İkisi de doğrudan sektöre çıkıyor. Aktüerya ayrıca korumalı unvan ve Matematik'ten daha kolay giriliyor.</td>
+          </tr>
+          <tr class="one">
+            <td><strong>Henüz emin değil, kapıları açık tutmak</strong></td>
+            <td><strong>Matematik</strong></td>
+            <td>En geniş diploma: yazılım, finans, kamu, akademi, öğretmenlik (formasyonla) ve aktüerlik. Akademik olarak en oturmuş bölüm.</td>
+          </tr>
+          <tr>
+            <td><strong>Mühendis olmak</strong> (barajdan dolayı bugün olamıyor)</td>
+            <td>Matematik + çift anadal</td>
+            <td>Çift anadal YKS barajına tabi değil. İyi bir 1. sınıf ortalaması mühendislik kapısını yeniden açabilir.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="not" style="margin-top:18px">
+      <p>Ailenin şu andaki eğilimi <strong>Matematik</strong> yönünde ve veri bunu destekliyor:
+        126 program, medyan 14 öğretim üyesi, 60 akredite program, en yüksek mezun KPSS ortalaması.
+        Tabloda görüldüğü gibi Matematik "en hızlı iş bulunan" bölüm değil —
+        ama <strong>en çok kapıyı açık bırakan</strong> bölüm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 19 · KAPANIŞ ══════════ -->
+<section class="slayt">
+  <div class="ic dar">
+    <span class="eyebrow">Kapanış</span>
+    <h2>Adaya sorulacak üç soru</h2>
+    <div class="stack" style="--g:16px; margin-top:22px">
+      <div class="kart vurgu">
+        <h4>1 · Matematiği mi seviyorsun, yazılımcı olmayı mı istiyorsun?</h4>
+        <p>Bunlar aynı şey değil ve cevabı farklı bölümlere gidiyor. Matematik okuyup yazılımcı
+          olmak mümkün, ama o köprüyü aday kendi kuracak — müfredat kurmuyor.</p>
+      </div>
+      <div class="kart vurgu">
+        <h4>2 · Dört yıl boyunca soyut ispat yapmak sana ne hissettiriyor?</h4>
+        <p>Matematik bölümünün ilk iki yılı Analiz, Soyut Matematik ve Lineer Cebir'dir. Bunları
+          sevmeyen biri için dört yıl uzun bir süre. Bir üniversitenin ders programını açıp
+          birinci sınıf derslerine birlikte bakmak, bu soruyu somutlaştırır.</p>
+      </div>
+      <div class="kart vurgu">
+        <h4>3 · Kamu mu, özel sektör mü, akademi mi?</h4>
+        <p>Kamu ve akademi hedefliyorsa Matematik açık ara en iyi seçim. Özel sektör ve yazılım
+          hedefliyorsa Matematik ve Bilgisayar Bilimleri veya Veri Bilimi daha kısa yol.</p>
+      </div>
+      <div class="not dikkat">
+        <h4>Bu hafta yapılacak somut iş</h4>
+        <p>Tercih listesindeki ilk üç üniversiteyi arayıp şunları <strong>yazılı</strong> isteyin:
+          program bazlı net ücret, bursun devam koşulu (ortalama şartı), yıllık artış oranı,
+          İngilizce hazırlık zorunlu mu, <strong>Matematik'ten hangi bölümlere çift anadal
+          veriliyor ve ortalama şartı kaç</strong>, bölümde kaç tam zamanlı öğretim üyesi var.
+          Son iki soru bu sunumun en çok fark yaratacak sorularıdır.</p>
+      </div>
+      <p class="kicik muted">Hangi üniversiteye kaçıncı sırada yazılacağı, ücretler ve 174 programın
+        tamamı ayrı tercih raporunda. Tercihler <strong>10 Ağustos 2026, 23.59</strong>'da kapanıyor.</p>
+      <p style="margin-top:18px"><a href="index.html" style="color:var(--accent)"><strong>← Tercih raporuna dön</strong></a>
+        <span class="muted kicik">&nbsp;· 174 programın tamamı, ücretler, 24'lük tercih listesi</span></p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /dek -->
+
+<div id="arac">
+  <button id="geri" type="button" aria-label="Önceki slayt">←</button>
+  <span id="sayac" aria-live="polite">1 / 19</span>
+  <button id="ileri" type="button" aria-label="Sonraki slayt">→</button>
+  <button id="tema" type="button" aria-label="Temayı değiştir" title="Tema">◐</button>
+</div>
+
+<script>
+(function () {
+  var slaytlar = Array.prototype.slice.call(document.querySelectorAll(".slayt"));
+  var sayac = document.getElementById("sayac");
+  var cubuk = document.getElementById("ilerleme");
+  var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function aktif() {
+    var orta = window.innerHeight / 2, en = 0, enFark = Infinity;
+    for (var i = 0; i < slaytlar.length; i++) {
+      var r = slaytlar[i].getBoundingClientRect();
+      var fark = Math.abs(r.top + r.height / 2 - orta);
+      if (fark < enFark) { enFark = fark; en = i; }
+    }
+    return en;
+  }
+  function guncelle() {
+    var i = aktif();
+    sayac.textContent = (i + 1) + " / " + slaytlar.length;
+    cubuk.style.width = ((i + 1) / slaytlar.length * 100) + "%";
+  }
+  function git(i) {
+    i = Math.max(0, Math.min(slaytlar.length - 1, i));
+    slaytlar[i].scrollIntoView({ behavior: azHareket ? "auto" : "smooth", block: "start" });
+  }
+  document.getElementById("ileri").addEventListener("click", function () { git(aktif() + 1); });
+  document.getElementById("geri").addEventListener("click", function () { git(aktif() - 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === "ArrowDown" || k === "ArrowRight" || k === "PageDown" || k === " ") {
+      e.preventDefault(); git(aktif() + 1);
+    } else if (k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp") {
+      e.preventDefault(); git(aktif() - 1);
+    } else if (k === "Home") { e.preventDefault(); git(0); }
+    else if (k === "End") { e.preventDefault(); git(slaytlar.length - 1); }
+  });
+
+  var bekle = null;
+  window.addEventListener("scroll", function () {
+    if (bekle) return;
+    bekle = setTimeout(function () { bekle = null; guncelle(); }, 90);
+  }, { passive: true });
+  window.addEventListener("resize", guncelle);
+  guncelle();
+
+  /* tema: otomatik -> açık -> koyu */
+  var tb = document.getElementById("tema");
+  var sira = ["auto", "light", "dark"], simge = { auto: "◐", light: "☀", dark: "☾" };
+  var s;
+  try { s = localStorage.getItem("ilker-tema"); } catch (e) { s = null; }
+  if (sira.indexOf(s) < 0) s = "auto";
+  function temaUygula() {
+    if (s === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", s);
+    tb.textContent = simge[s];
+    try { localStorage.setItem("ilker-tema", s); } catch (e) {}
+  }
+  tb.addEventListener("click", function () {
+    s = sira[(sira.indexOf(s) + 1) % sira.length]; temaUygula();
+  });
+  temaUygula();
+})();
+</script>
+</body>
+</html>
